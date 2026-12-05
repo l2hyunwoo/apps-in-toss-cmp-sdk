@@ -1,0 +1,63 @@
+name: 공식 SDK 감시
+
+on:
+  schedule:
+    # 매주 월요일 09:00 KST
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 이슈를 만들지 않고 본문만 출력
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: 공식 SDK latest 비교
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Yarn 4 설치
+        run: corepack enable
+      - name: 공식 SDK latest 설치
+        env:
+          YARN_ENABLE_IMMUTABLE_INSTALLS: 'false'
+        run: yarn up @apps-in-toss/web-framework@latest
+      - name: export·레퍼런스 색인 비교
+        id: compare
+        run: |
+          node scripts/watch-official-sdk.mjs > "$RUNNER_TEMP/body.md"
+          echo "version=$(node -p "require('./node_modules/@apps-in-toss/web-framework/package.json').version")" >> "$GITHUB_OUTPUT"
+          if [ -s "$RUNNER_TEMP/body.md" ]; then cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"; else echo "차이 없음" >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: 이슈 열기
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ steps.compare.outputs.version }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/body.md" ]; then echo "차이 없음"; exit 0; fi
+          title="공식 SDK $VERSION 변경 감지"
+          gh label create official-sdk-update --color 0E8A16 --description "공식 SDK 변경 감지" 2>/dev/null || true
+          open=$(gh issue list --state open --label official-sdk-update --search "\"$title\" in:title" --json number --jq length)
+          if [ "$open" != "0" ]; then echo "이미 열린 이슈가 있습니다: $title"; exit 0; fi
+          gh issue create --title "$title" --label official-sdk-update --body-file "$RUNNER_TEMP/body.md"
+      - name: 브리지 테스트(latest)
+        run: node --test sdk/test/bridge.test.mjs sdk/test/bridge-methods.test.mjs sdk/test/mock.test.mjs sdk/test/permission-denial.test.mjs
