@@ -6,6 +6,10 @@
 // - Show declarations: true
 
 // Library unique name: <io.github.l2hyunwoo:sdk>
+open annotation class io.github.l2hyunwoo.ait/AppsInTossTransportApi : kotlin/Annotation { // io.github.l2hyunwoo.ait/AppsInTossTransportApi|null[0]
+    constructor <init>() // io.github.l2hyunwoo.ait/AppsInTossTransportApi.<init>|<init>(){}[0]
+}
+
 final enum class io.github.l2hyunwoo.ait/AccessLocation : kotlin/Enum<io.github.l2hyunwoo.ait/AccessLocation> { // io.github.l2hyunwoo.ait/AccessLocation|null[0]
     enum entry COARSE // io.github.l2hyunwoo.ait/AccessLocation.COARSE|null[0]
     enum entry FINE // io.github.l2hyunwoo.ait/AccessLocation.FINE|null[0]
@@ -506,8 +510,6 @@ sealed interface io.github.l2hyunwoo.ait/BannerEvent { // io.github.l2hyunwoo.ai
         abstract fun <get-slotId>(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.slotId.<get-slotId>|<get-slotId>(){}[0]
 
     final class Clicked : io.github.l2hyunwoo.ait/BannerEvent { // io.github.l2hyunwoo.ait/BannerEvent.Clicked|null[0]
-        constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String) // io.github.l2hyunwoo.ait/BannerEvent.Clicked.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
-
         final val adGroupId // io.github.l2hyunwoo.ait/BannerEvent.Clicked.adGroupId|{}adGroupId[0]
             final fun <get-adGroupId>(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Clicked.adGroupId.<get-adGroupId>|<get-adGroupId>(){}[0]
         final val creativeId // io.github.l2hyunwoo.ait/BannerEvent.Clicked.creativeId|{}creativeId[0]
@@ -521,15 +523,12 @@ sealed interface io.github.l2hyunwoo.ait/BannerEvent { // io.github.l2hyunwoo.ai
         final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Clicked.component2|component2(){}[0]
         final fun component3(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Clicked.component3|component3(){}[0]
         final fun component4(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Clicked.component4|component4(){}[0]
-        final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ...): io.github.l2hyunwoo.ait/BannerEvent.Clicked // io.github.l2hyunwoo.ait/BannerEvent.Clicked.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/BannerEvent.Clicked.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/BannerEvent.Clicked.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Clicked.toString|toString(){}[0]
     }
 
     final class FailedToRender : io.github.l2hyunwoo.ait/BannerEvent { // io.github.l2hyunwoo.ait/BannerEvent.FailedToRender|null[0]
-        constructor <init>(kotlin/String, kotlin/String, kotlin/Int) // io.github.l2hyunwoo.ait/BannerEvent.FailedToRender.<init>|<init>(kotlin.String;kotlin.String;kotlin.Int){}[0]
-
         final val adGroupId // io.github.l2hyunwoo.ait/BannerEvent.FailedToRender.adGroupId|{}adGroupId[0]
             final fun <get-adGroupId>(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.FailedToRender.adGroupId.<get-adGroupId>|<get-adGroupId>(){}[0]
         final val errorCode // io.github.l2hyunwoo.ait/BannerEvent.FailedToRender.errorCode|{}errorCode[0]
@@ -540,15 +539,12 @@ sealed interface io.github.l2hyunwoo.ait/BannerEvent { // io.github.l2hyunwoo.ai
         final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.FailedToRender.component1|component1(){}[0]
         final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.FailedToRender.component2|component2(){}[0]
         final fun component3(): kotlin/Int // io.github.l2hyunwoo.ait/BannerEvent.FailedToRender.component3|component3(){}[0]
-        final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/Int = ...): io.github.l2hyunwoo.ait/BannerEvent.FailedToRender // io.github.l2hyunwoo.ait/BannerEvent.FailedToRender.copy|copy(kotlin.String;kotlin.String;kotlin.Int){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/BannerEvent.FailedToRender.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/BannerEvent.FailedToRender.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.FailedToRender.toString|toString(){}[0]
     }
 
     final class Impression : io.github.l2hyunwoo.ait/BannerEvent { // io.github.l2hyunwoo.ait/BannerEvent.Impression|null[0]
-        constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String) // io.github.l2hyunwoo.ait/BannerEvent.Impression.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
-
         final val adGroupId // io.github.l2hyunwoo.ait/BannerEvent.Impression.adGroupId|{}adGroupId[0]
             final fun <get-adGroupId>(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Impression.adGroupId.<get-adGroupId>|<get-adGroupId>(){}[0]
         final val creativeId // io.github.l2hyunwoo.ait/BannerEvent.Impression.creativeId|{}creativeId[0]
@@ -562,15 +558,12 @@ sealed interface io.github.l2hyunwoo.ait/BannerEvent { // io.github.l2hyunwoo.ai
         final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Impression.component2|component2(){}[0]
         final fun component3(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Impression.component3|component3(){}[0]
         final fun component4(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Impression.component4|component4(){}[0]
-        final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ...): io.github.l2hyunwoo.ait/BannerEvent.Impression // io.github.l2hyunwoo.ait/BannerEvent.Impression.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/BannerEvent.Impression.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/BannerEvent.Impression.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Impression.toString|toString(){}[0]
     }
 
     final class NoFill : io.github.l2hyunwoo.ait/BannerEvent { // io.github.l2hyunwoo.ait/BannerEvent.NoFill|null[0]
-        constructor <init>(kotlin/String, kotlin/String) // io.github.l2hyunwoo.ait/BannerEvent.NoFill.<init>|<init>(kotlin.String;kotlin.String){}[0]
-
         final val adGroupId // io.github.l2hyunwoo.ait/BannerEvent.NoFill.adGroupId|{}adGroupId[0]
             final fun <get-adGroupId>(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.NoFill.adGroupId.<get-adGroupId>|<get-adGroupId>(){}[0]
         final val slotId // io.github.l2hyunwoo.ait/BannerEvent.NoFill.slotId|{}slotId[0]
@@ -578,15 +571,12 @@ sealed interface io.github.l2hyunwoo.ait/BannerEvent { // io.github.l2hyunwoo.ai
 
         final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.NoFill.component1|component1(){}[0]
         final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.NoFill.component2|component2(){}[0]
-        final fun copy(kotlin/String = ..., kotlin/String = ...): io.github.l2hyunwoo.ait/BannerEvent.NoFill // io.github.l2hyunwoo.ait/BannerEvent.NoFill.copy|copy(kotlin.String;kotlin.String){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/BannerEvent.NoFill.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/BannerEvent.NoFill.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.NoFill.toString|toString(){}[0]
     }
 
     final class Rendered : io.github.l2hyunwoo.ait/BannerEvent { // io.github.l2hyunwoo.ait/BannerEvent.Rendered|null[0]
-        constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String) // io.github.l2hyunwoo.ait/BannerEvent.Rendered.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
-
         final val adGroupId // io.github.l2hyunwoo.ait/BannerEvent.Rendered.adGroupId|{}adGroupId[0]
             final fun <get-adGroupId>(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Rendered.adGroupId.<get-adGroupId>|<get-adGroupId>(){}[0]
         final val creativeId // io.github.l2hyunwoo.ait/BannerEvent.Rendered.creativeId|{}creativeId[0]
@@ -600,15 +590,12 @@ sealed interface io.github.l2hyunwoo.ait/BannerEvent { // io.github.l2hyunwoo.ai
         final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Rendered.component2|component2(){}[0]
         final fun component3(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Rendered.component3|component3(){}[0]
         final fun component4(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Rendered.component4|component4(){}[0]
-        final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ...): io.github.l2hyunwoo.ait/BannerEvent.Rendered // io.github.l2hyunwoo.ait/BannerEvent.Rendered.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/BannerEvent.Rendered.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/BannerEvent.Rendered.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Rendered.toString|toString(){}[0]
     }
 
     final class Viewable : io.github.l2hyunwoo.ait/BannerEvent { // io.github.l2hyunwoo.ait/BannerEvent.Viewable|null[0]
-        constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String) // io.github.l2hyunwoo.ait/BannerEvent.Viewable.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
-
         final val adGroupId // io.github.l2hyunwoo.ait/BannerEvent.Viewable.adGroupId|{}adGroupId[0]
             final fun <get-adGroupId>(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Viewable.adGroupId.<get-adGroupId>|<get-adGroupId>(){}[0]
         final val creativeId // io.github.l2hyunwoo.ait/BannerEvent.Viewable.creativeId|{}creativeId[0]
@@ -622,7 +609,6 @@ sealed interface io.github.l2hyunwoo.ait/BannerEvent { // io.github.l2hyunwoo.ai
         final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Viewable.component2|component2(){}[0]
         final fun component3(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Viewable.component3|component3(){}[0]
         final fun component4(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Viewable.component4|component4(){}[0]
-        final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ...): io.github.l2hyunwoo.ait/BannerEvent.Viewable // io.github.l2hyunwoo.ait/BannerEvent.Viewable.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.String){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/BannerEvent.Viewable.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/BannerEvent.Viewable.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/BannerEvent.Viewable.toString|toString(){}[0]
@@ -631,26 +617,20 @@ sealed interface io.github.l2hyunwoo.ait/BannerEvent { // io.github.l2hyunwoo.ai
 
 sealed interface io.github.l2hyunwoo.ait/ConsentedDataResult { // io.github.l2hyunwoo.ait/ConsentedDataResult|null[0]
     final class Consented : io.github.l2hyunwoo.ait/ConsentedDataResult { // io.github.l2hyunwoo.ait/ConsentedDataResult.Consented|null[0]
-        constructor <init>(kotlin.collections/Map<kotlin/String, kotlin/String>) // io.github.l2hyunwoo.ait/ConsentedDataResult.Consented.<init>|<init>(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
-
         final val data // io.github.l2hyunwoo.ait/ConsentedDataResult.Consented.data|{}data[0]
             final fun <get-data>(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.l2hyunwoo.ait/ConsentedDataResult.Consented.data.<get-data>|<get-data>(){}[0]
 
         final fun component1(): kotlin.collections/Map<kotlin/String, kotlin/String> // io.github.l2hyunwoo.ait/ConsentedDataResult.Consented.component1|component1(){}[0]
-        final fun copy(kotlin.collections/Map<kotlin/String, kotlin/String> = ...): io.github.l2hyunwoo.ait/ConsentedDataResult.Consented // io.github.l2hyunwoo.ait/ConsentedDataResult.Consented.copy|copy(kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/ConsentedDataResult.Consented.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/ConsentedDataResult.Consented.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/ConsentedDataResult.Consented.toString|toString(){}[0]
     }
 
     final class Failed : io.github.l2hyunwoo.ait/ConsentedDataResult { // io.github.l2hyunwoo.ait/ConsentedDataResult.Failed|null[0]
-        constructor <init>(io.github.l2hyunwoo.ait/ConsentedDataError) // io.github.l2hyunwoo.ait/ConsentedDataResult.Failed.<init>|<init>(io.github.l2hyunwoo.ait.ConsentedDataError){}[0]
-
         final val code // io.github.l2hyunwoo.ait/ConsentedDataResult.Failed.code|{}code[0]
             final fun <get-code>(): io.github.l2hyunwoo.ait/ConsentedDataError // io.github.l2hyunwoo.ait/ConsentedDataResult.Failed.code.<get-code>|<get-code>(){}[0]
 
         final fun component1(): io.github.l2hyunwoo.ait/ConsentedDataError // io.github.l2hyunwoo.ait/ConsentedDataResult.Failed.component1|component1(){}[0]
-        final fun copy(io.github.l2hyunwoo.ait/ConsentedDataError = ...): io.github.l2hyunwoo.ait/ConsentedDataResult.Failed // io.github.l2hyunwoo.ait/ConsentedDataResult.Failed.copy|copy(io.github.l2hyunwoo.ait.ConsentedDataError){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/ConsentedDataResult.Failed.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/ConsentedDataResult.Failed.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/ConsentedDataResult.Failed.toString|toString(){}[0]
@@ -659,8 +639,6 @@ sealed interface io.github.l2hyunwoo.ait/ConsentedDataResult { // io.github.l2hy
 
 sealed interface io.github.l2hyunwoo.ait/FullScreenAdEvent { // io.github.l2hyunwoo.ait/FullScreenAdEvent|null[0]
     final class UserEarnedReward : io.github.l2hyunwoo.ait/FullScreenAdEvent { // io.github.l2hyunwoo.ait/FullScreenAdEvent.UserEarnedReward|null[0]
-        constructor <init>(kotlin/String, kotlin/Double) // io.github.l2hyunwoo.ait/FullScreenAdEvent.UserEarnedReward.<init>|<init>(kotlin.String;kotlin.Double){}[0]
-
         final val unitAmount // io.github.l2hyunwoo.ait/FullScreenAdEvent.UserEarnedReward.unitAmount|{}unitAmount[0]
             final fun <get-unitAmount>(): kotlin/Double // io.github.l2hyunwoo.ait/FullScreenAdEvent.UserEarnedReward.unitAmount.<get-unitAmount>|<get-unitAmount>(){}[0]
         final val unitType // io.github.l2hyunwoo.ait/FullScreenAdEvent.UserEarnedReward.unitType|{}unitType[0]
@@ -668,7 +646,6 @@ sealed interface io.github.l2hyunwoo.ait/FullScreenAdEvent { // io.github.l2hyun
 
         final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/FullScreenAdEvent.UserEarnedReward.component1|component1(){}[0]
         final fun component2(): kotlin/Double // io.github.l2hyunwoo.ait/FullScreenAdEvent.UserEarnedReward.component2|component2(){}[0]
-        final fun copy(kotlin/String = ..., kotlin/Double = ...): io.github.l2hyunwoo.ait/FullScreenAdEvent.UserEarnedReward // io.github.l2hyunwoo.ait/FullScreenAdEvent.UserEarnedReward.copy|copy(kotlin.String;kotlin.Double){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/FullScreenAdEvent.UserEarnedReward.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/FullScreenAdEvent.UserEarnedReward.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/FullScreenAdEvent.UserEarnedReward.toString|toString(){}[0]
@@ -713,8 +690,6 @@ sealed interface io.github.l2hyunwoo.ait/FullScreenAdEvent { // io.github.l2hyun
 
 sealed interface io.github.l2hyunwoo.ait/GameProfile { // io.github.l2hyunwoo.ait/GameProfile|null[0]
     final class Found : io.github.l2hyunwoo.ait/GameProfile { // io.github.l2hyunwoo.ait/GameProfile.Found|null[0]
-        constructor <init>(kotlin/String, kotlin/String) // io.github.l2hyunwoo.ait/GameProfile.Found.<init>|<init>(kotlin.String;kotlin.String){}[0]
-
         final val nickname // io.github.l2hyunwoo.ait/GameProfile.Found.nickname|{}nickname[0]
             final fun <get-nickname>(): kotlin/String // io.github.l2hyunwoo.ait/GameProfile.Found.nickname.<get-nickname>|<get-nickname>(){}[0]
         final val profileImageUri // io.github.l2hyunwoo.ait/GameProfile.Found.profileImageUri|{}profileImageUri[0]
@@ -722,20 +697,16 @@ sealed interface io.github.l2hyunwoo.ait/GameProfile { // io.github.l2hyunwoo.ai
 
         final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/GameProfile.Found.component1|component1(){}[0]
         final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/GameProfile.Found.component2|component2(){}[0]
-        final fun copy(kotlin/String = ..., kotlin/String = ...): io.github.l2hyunwoo.ait/GameProfile.Found // io.github.l2hyunwoo.ait/GameProfile.Found.copy|copy(kotlin.String;kotlin.String){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/GameProfile.Found.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/GameProfile.Found.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/GameProfile.Found.toString|toString(){}[0]
     }
 
     final class Unknown : io.github.l2hyunwoo.ait/GameProfile { // io.github.l2hyunwoo.ait/GameProfile.Unknown|null[0]
-        constructor <init>(kotlin/String) // io.github.l2hyunwoo.ait/GameProfile.Unknown.<init>|<init>(kotlin.String){}[0]
-
         final val statusCode // io.github.l2hyunwoo.ait/GameProfile.Unknown.statusCode|{}statusCode[0]
             final fun <get-statusCode>(): kotlin/String // io.github.l2hyunwoo.ait/GameProfile.Unknown.statusCode.<get-statusCode>|<get-statusCode>(){}[0]
 
         final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/GameProfile.Unknown.component1|component1(){}[0]
-        final fun copy(kotlin/String = ...): io.github.l2hyunwoo.ait/GameProfile.Unknown // io.github.l2hyunwoo.ait/GameProfile.Unknown.copy|copy(kotlin.String){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/GameProfile.Unknown.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/GameProfile.Unknown.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/GameProfile.Unknown.toString|toString(){}[0]
@@ -750,13 +721,10 @@ sealed interface io.github.l2hyunwoo.ait/GameProfile { // io.github.l2hyunwoo.ai
 
 sealed interface io.github.l2hyunwoo.ait/HostEvent { // io.github.l2hyunwoo.ait/HostEvent|null[0]
     final class SafeArea : io.github.l2hyunwoo.ait/HostEvent { // io.github.l2hyunwoo.ait/HostEvent.SafeArea|null[0]
-        constructor <init>(io.github.l2hyunwoo.ait/SafeAreaInsets) // io.github.l2hyunwoo.ait/HostEvent.SafeArea.<init>|<init>(io.github.l2hyunwoo.ait.SafeAreaInsets){}[0]
-
         final val insets // io.github.l2hyunwoo.ait/HostEvent.SafeArea.insets|{}insets[0]
             final fun <get-insets>(): io.github.l2hyunwoo.ait/SafeAreaInsets // io.github.l2hyunwoo.ait/HostEvent.SafeArea.insets.<get-insets>|<get-insets>(){}[0]
 
         final fun component1(): io.github.l2hyunwoo.ait/SafeAreaInsets // io.github.l2hyunwoo.ait/HostEvent.SafeArea.component1|component1(){}[0]
-        final fun copy(io.github.l2hyunwoo.ait/SafeAreaInsets = ...): io.github.l2hyunwoo.ait/HostEvent.SafeArea // io.github.l2hyunwoo.ait/HostEvent.SafeArea.copy|copy(io.github.l2hyunwoo.ait.SafeAreaInsets){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/HostEvent.SafeArea.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/HostEvent.SafeArea.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/HostEvent.SafeArea.toString|toString(){}[0]
@@ -798,26 +766,20 @@ sealed interface io.github.l2hyunwoo.ait/NavigationBarBackground { // io.github.
 
 sealed interface io.github.l2hyunwoo.ait/PromotionRewardResult { // io.github.l2hyunwoo.ait/PromotionRewardResult|null[0]
     final class Failed : io.github.l2hyunwoo.ait/PromotionRewardResult { // io.github.l2hyunwoo.ait/PromotionRewardResult.Failed|null[0]
-        constructor <init>(kotlin/String) // io.github.l2hyunwoo.ait/PromotionRewardResult.Failed.<init>|<init>(kotlin.String){}[0]
-
         final val errorCode // io.github.l2hyunwoo.ait/PromotionRewardResult.Failed.errorCode|{}errorCode[0]
             final fun <get-errorCode>(): kotlin/String // io.github.l2hyunwoo.ait/PromotionRewardResult.Failed.errorCode.<get-errorCode>|<get-errorCode>(){}[0]
 
         final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/PromotionRewardResult.Failed.component1|component1(){}[0]
-        final fun copy(kotlin/String = ...): io.github.l2hyunwoo.ait/PromotionRewardResult.Failed // io.github.l2hyunwoo.ait/PromotionRewardResult.Failed.copy|copy(kotlin.String){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/PromotionRewardResult.Failed.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/PromotionRewardResult.Failed.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/PromotionRewardResult.Failed.toString|toString(){}[0]
     }
 
     final class Granted : io.github.l2hyunwoo.ait/PromotionRewardResult { // io.github.l2hyunwoo.ait/PromotionRewardResult.Granted|null[0]
-        constructor <init>(kotlin/String) // io.github.l2hyunwoo.ait/PromotionRewardResult.Granted.<init>|<init>(kotlin.String){}[0]
-
         final val key // io.github.l2hyunwoo.ait/PromotionRewardResult.Granted.key|{}key[0]
             final fun <get-key>(): kotlin/String // io.github.l2hyunwoo.ait/PromotionRewardResult.Granted.key.<get-key>|<get-key>(){}[0]
 
         final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/PromotionRewardResult.Granted.component1|component1(){}[0]
-        final fun copy(kotlin/String = ...): io.github.l2hyunwoo.ait/PromotionRewardResult.Granted // io.github.l2hyunwoo.ait/PromotionRewardResult.Granted.copy|copy(kotlin.String){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/PromotionRewardResult.Granted.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/PromotionRewardResult.Granted.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/PromotionRewardResult.Granted.toString|toString(){}[0]
@@ -826,26 +788,20 @@ sealed interface io.github.l2hyunwoo.ait/PromotionRewardResult { // io.github.l2
 
 sealed interface io.github.l2hyunwoo.ait/PurchaseResult { // io.github.l2hyunwoo.ait/PurchaseResult|null[0]
     final class Failure : io.github.l2hyunwoo.ait/PurchaseResult { // io.github.l2hyunwoo.ait/PurchaseResult.Failure|null[0]
-        constructor <init>(io.github.l2hyunwoo.ait/PurchaseError) // io.github.l2hyunwoo.ait/PurchaseResult.Failure.<init>|<init>(io.github.l2hyunwoo.ait.PurchaseError){}[0]
-
         final val error // io.github.l2hyunwoo.ait/PurchaseResult.Failure.error|{}error[0]
             final fun <get-error>(): io.github.l2hyunwoo.ait/PurchaseError // io.github.l2hyunwoo.ait/PurchaseResult.Failure.error.<get-error>|<get-error>(){}[0]
 
         final fun component1(): io.github.l2hyunwoo.ait/PurchaseError // io.github.l2hyunwoo.ait/PurchaseResult.Failure.component1|component1(){}[0]
-        final fun copy(io.github.l2hyunwoo.ait/PurchaseError = ...): io.github.l2hyunwoo.ait/PurchaseResult.Failure // io.github.l2hyunwoo.ait/PurchaseResult.Failure.copy|copy(io.github.l2hyunwoo.ait.PurchaseError){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/PurchaseResult.Failure.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/PurchaseResult.Failure.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/PurchaseResult.Failure.toString|toString(){}[0]
     }
 
     final class Success : io.github.l2hyunwoo.ait/PurchaseResult { // io.github.l2hyunwoo.ait/PurchaseResult.Success|null[0]
-        constructor <init>(io.github.l2hyunwoo.ait/PurchaseOrder) // io.github.l2hyunwoo.ait/PurchaseResult.Success.<init>|<init>(io.github.l2hyunwoo.ait.PurchaseOrder){}[0]
-
         final val order // io.github.l2hyunwoo.ait/PurchaseResult.Success.order|{}order[0]
             final fun <get-order>(): io.github.l2hyunwoo.ait/PurchaseOrder // io.github.l2hyunwoo.ait/PurchaseResult.Success.order.<get-order>|<get-order>(){}[0]
 
         final fun component1(): io.github.l2hyunwoo.ait/PurchaseOrder // io.github.l2hyunwoo.ait/PurchaseResult.Success.component1|component1(){}[0]
-        final fun copy(io.github.l2hyunwoo.ait/PurchaseOrder = ...): io.github.l2hyunwoo.ait/PurchaseResult.Success // io.github.l2hyunwoo.ait/PurchaseResult.Success.copy|copy(io.github.l2hyunwoo.ait.PurchaseOrder){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/PurchaseResult.Success.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/PurchaseResult.Success.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/PurchaseResult.Success.toString|toString(){}[0]
@@ -859,8 +815,6 @@ final class io.github.l2hyunwoo.ait/AdMobApi { // io.github.l2hyunwoo.ait/AdMobA
 }
 
 final class io.github.l2hyunwoo.ait/AdMobLoadResult { // io.github.l2hyunwoo.ait/AdMobLoadResult|null[0]
-    constructor <init>(kotlin/String, kotlin/String, io.github.l2hyunwoo.ait/AdMobResponseInfo) // io.github.l2hyunwoo.ait/AdMobLoadResult.<init>|<init>(kotlin.String;kotlin.String;io.github.l2hyunwoo.ait.AdMobResponseInfo){}[0]
-
     final val adGroupId // io.github.l2hyunwoo.ait/AdMobLoadResult.adGroupId|{}adGroupId[0]
         final fun <get-adGroupId>(): kotlin/String // io.github.l2hyunwoo.ait/AdMobLoadResult.adGroupId.<get-adGroupId>|<get-adGroupId>(){}[0]
     final val adUnitId // io.github.l2hyunwoo.ait/AdMobLoadResult.adUnitId|{}adUnitId[0]
@@ -871,15 +825,12 @@ final class io.github.l2hyunwoo.ait/AdMobLoadResult { // io.github.l2hyunwoo.ait
     final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/AdMobLoadResult.component1|component1(){}[0]
     final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/AdMobLoadResult.component2|component2(){}[0]
     final fun component3(): io.github.l2hyunwoo.ait/AdMobResponseInfo // io.github.l2hyunwoo.ait/AdMobLoadResult.component3|component3(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ..., io.github.l2hyunwoo.ait/AdMobResponseInfo = ...): io.github.l2hyunwoo.ait/AdMobLoadResult // io.github.l2hyunwoo.ait/AdMobLoadResult.copy|copy(kotlin.String;kotlin.String;io.github.l2hyunwoo.ait.AdMobResponseInfo){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/AdMobLoadResult.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/AdMobLoadResult.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/AdMobLoadResult.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/AdMobResponseInfo { // io.github.l2hyunwoo.ait/AdMobResponseInfo|null[0]
-    constructor <init>(kotlin.collections/List<io.github.l2hyunwoo.ait/AdNetworkInfo>, io.github.l2hyunwoo.ait/AdNetworkInfo?, kotlin/String?) // io.github.l2hyunwoo.ait/AdMobResponseInfo.<init>|<init>(kotlin.collections.List<io.github.l2hyunwoo.ait.AdNetworkInfo>;io.github.l2hyunwoo.ait.AdNetworkInfo?;kotlin.String?){}[0]
-
     final val adNetworkInfoArray // io.github.l2hyunwoo.ait/AdMobResponseInfo.adNetworkInfoArray|{}adNetworkInfoArray[0]
         final fun <get-adNetworkInfoArray>(): kotlin.collections/List<io.github.l2hyunwoo.ait/AdNetworkInfo> // io.github.l2hyunwoo.ait/AdMobResponseInfo.adNetworkInfoArray.<get-adNetworkInfoArray>|<get-adNetworkInfoArray>(){}[0]
     final val loadedAdNetworkInfo // io.github.l2hyunwoo.ait/AdMobResponseInfo.loadedAdNetworkInfo|{}loadedAdNetworkInfo[0]
@@ -890,15 +841,12 @@ final class io.github.l2hyunwoo.ait/AdMobResponseInfo { // io.github.l2hyunwoo.a
     final fun component1(): kotlin.collections/List<io.github.l2hyunwoo.ait/AdNetworkInfo> // io.github.l2hyunwoo.ait/AdMobResponseInfo.component1|component1(){}[0]
     final fun component2(): io.github.l2hyunwoo.ait/AdNetworkInfo? // io.github.l2hyunwoo.ait/AdMobResponseInfo.component2|component2(){}[0]
     final fun component3(): kotlin/String? // io.github.l2hyunwoo.ait/AdMobResponseInfo.component3|component3(){}[0]
-    final fun copy(kotlin.collections/List<io.github.l2hyunwoo.ait/AdNetworkInfo> = ..., io.github.l2hyunwoo.ait/AdNetworkInfo? = ..., kotlin/String? = ...): io.github.l2hyunwoo.ait/AdMobResponseInfo // io.github.l2hyunwoo.ait/AdMobResponseInfo.copy|copy(kotlin.collections.List<io.github.l2hyunwoo.ait.AdNetworkInfo>;io.github.l2hyunwoo.ait.AdNetworkInfo?;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/AdMobResponseInfo.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/AdMobResponseInfo.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/AdMobResponseInfo.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/AdNetworkInfo { // io.github.l2hyunwoo.ait/AdNetworkInfo|null[0]
-    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String, kotlin/String?) // io.github.l2hyunwoo.ait/AdNetworkInfo.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String?){}[0]
-
     final val adNetworkClassName // io.github.l2hyunwoo.ait/AdNetworkInfo.adNetworkClassName|{}adNetworkClassName[0]
         final fun <get-adNetworkClassName>(): kotlin/String? // io.github.l2hyunwoo.ait/AdNetworkInfo.adNetworkClassName.<get-adNetworkClassName>|<get-adNetworkClassName>(){}[0]
     final val adSourceId // io.github.l2hyunwoo.ait/AdNetworkInfo.adSourceId|{}adSourceId[0]
@@ -915,7 +863,6 @@ final class io.github.l2hyunwoo.ait/AdNetworkInfo { // io.github.l2hyunwoo.ait/A
     final fun component3(): kotlin/String // io.github.l2hyunwoo.ait/AdNetworkInfo.component3|component3(){}[0]
     final fun component4(): kotlin/String // io.github.l2hyunwoo.ait/AdNetworkInfo.component4|component4(){}[0]
     final fun component5(): kotlin/String? // io.github.l2hyunwoo.ait/AdNetworkInfo.component5|component5(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String? = ...): io.github.l2hyunwoo.ait/AdNetworkInfo // io.github.l2hyunwoo.ait/AdNetworkInfo.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/AdNetworkInfo.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/AdNetworkInfo.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/AdNetworkInfo.toString|toString(){}[0]
@@ -932,8 +879,6 @@ final class io.github.l2hyunwoo.ait/AdsApi { // io.github.l2hyunwoo.ait/AdsApi|n
 }
 
 final class io.github.l2hyunwoo.ait/AlbumItemResponse { // io.github.l2hyunwoo.ait/AlbumItemResponse|null[0]
-    constructor <init>(kotlin/String, kotlin/String, io.github.l2hyunwoo.ait/AlbumItemType) // io.github.l2hyunwoo.ait/AlbumItemResponse.<init>|<init>(kotlin.String;kotlin.String;io.github.l2hyunwoo.ait.AlbumItemType){}[0]
-
     final val dataUri // io.github.l2hyunwoo.ait/AlbumItemResponse.dataUri|{}dataUri[0]
         final fun <get-dataUri>(): kotlin/String // io.github.l2hyunwoo.ait/AlbumItemResponse.dataUri.<get-dataUri>|<get-dataUri>(){}[0]
     final val id // io.github.l2hyunwoo.ait/AlbumItemResponse.id|{}id[0]
@@ -944,7 +889,6 @@ final class io.github.l2hyunwoo.ait/AlbumItemResponse { // io.github.l2hyunwoo.a
     final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/AlbumItemResponse.component1|component1(){}[0]
     final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/AlbumItemResponse.component2|component2(){}[0]
     final fun component3(): io.github.l2hyunwoo.ait/AlbumItemType // io.github.l2hyunwoo.ait/AlbumItemResponse.component3|component3(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ..., io.github.l2hyunwoo.ait/AlbumItemType = ...): io.github.l2hyunwoo.ait/AlbumItemResponse // io.github.l2hyunwoo.ait/AlbumItemResponse.copy|copy(kotlin.String;kotlin.String;io.github.l2hyunwoo.ait.AlbumItemType){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/AlbumItemResponse.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/AlbumItemResponse.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/AlbumItemResponse.toString|toString(){}[0]
@@ -958,8 +902,6 @@ final class io.github.l2hyunwoo.ait/AnalyticsApi { // io.github.l2hyunwoo.ait/An
 }
 
 final class io.github.l2hyunwoo.ait/AnonymousKeyAuthCode { // io.github.l2hyunwoo.ait/AnonymousKeyAuthCode|null[0]
-    constructor <init>(kotlin/String, kotlin/Int) // io.github.l2hyunwoo.ait/AnonymousKeyAuthCode.<init>|<init>(kotlin.String;kotlin.Int){}[0]
-
     final val code // io.github.l2hyunwoo.ait/AnonymousKeyAuthCode.code|{}code[0]
         final fun <get-code>(): kotlin/String // io.github.l2hyunwoo.ait/AnonymousKeyAuthCode.code.<get-code>|<get-code>(){}[0]
     final val expiresIn // io.github.l2hyunwoo.ait/AnonymousKeyAuthCode.expiresIn|{}expiresIn[0]
@@ -967,7 +909,6 @@ final class io.github.l2hyunwoo.ait/AnonymousKeyAuthCode { // io.github.l2hyunwo
 
     final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/AnonymousKeyAuthCode.component1|component1(){}[0]
     final fun component2(): kotlin/Int // io.github.l2hyunwoo.ait/AnonymousKeyAuthCode.component2|component2(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/Int = ...): io.github.l2hyunwoo.ait/AnonymousKeyAuthCode // io.github.l2hyunwoo.ait/AnonymousKeyAuthCode.copy|copy(kotlin.String;kotlin.Int){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/AnonymousKeyAuthCode.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/AnonymousKeyAuthCode.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/AnonymousKeyAuthCode.toString|toString(){}[0]
@@ -1077,8 +1018,6 @@ final class io.github.l2hyunwoo.ait/ClipboardApi { // io.github.l2hyunwoo.ait/Cl
 }
 
 final class io.github.l2hyunwoo.ait/CompletedOrRefundedOrder { // io.github.l2hyunwoo.ait/CompletedOrRefundedOrder|null[0]
-    constructor <init>(kotlin/String, kotlin/String, io.github.l2hyunwoo.ait/OrderStatus, kotlin/String) // io.github.l2hyunwoo.ait/CompletedOrRefundedOrder.<init>|<init>(kotlin.String;kotlin.String;io.github.l2hyunwoo.ait.OrderStatus;kotlin.String){}[0]
-
     final val date // io.github.l2hyunwoo.ait/CompletedOrRefundedOrder.date|{}date[0]
         final fun <get-date>(): kotlin/String // io.github.l2hyunwoo.ait/CompletedOrRefundedOrder.date.<get-date>|<get-date>(){}[0]
     final val orderId // io.github.l2hyunwoo.ait/CompletedOrRefundedOrder.orderId|{}orderId[0]
@@ -1092,15 +1031,12 @@ final class io.github.l2hyunwoo.ait/CompletedOrRefundedOrder { // io.github.l2hy
     final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/CompletedOrRefundedOrder.component2|component2(){}[0]
     final fun component3(): io.github.l2hyunwoo.ait/OrderStatus // io.github.l2hyunwoo.ait/CompletedOrRefundedOrder.component3|component3(){}[0]
     final fun component4(): kotlin/String // io.github.l2hyunwoo.ait/CompletedOrRefundedOrder.component4|component4(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ..., io.github.l2hyunwoo.ait/OrderStatus = ..., kotlin/String = ...): io.github.l2hyunwoo.ait/CompletedOrRefundedOrder // io.github.l2hyunwoo.ait/CompletedOrRefundedOrder.copy|copy(kotlin.String;kotlin.String;io.github.l2hyunwoo.ait.OrderStatus;kotlin.String){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/CompletedOrRefundedOrder.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/CompletedOrRefundedOrder.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/CompletedOrRefundedOrder.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/CompletedOrRefundedOrders { // io.github.l2hyunwoo.ait/CompletedOrRefundedOrders|null[0]
-    constructor <init>(kotlin/Boolean, kotlin/String?, kotlin.collections/List<io.github.l2hyunwoo.ait/CompletedOrRefundedOrder>) // io.github.l2hyunwoo.ait/CompletedOrRefundedOrders.<init>|<init>(kotlin.Boolean;kotlin.String?;kotlin.collections.List<io.github.l2hyunwoo.ait.CompletedOrRefundedOrder>){}[0]
-
     final val hasNext // io.github.l2hyunwoo.ait/CompletedOrRefundedOrders.hasNext|{}hasNext[0]
         final fun <get-hasNext>(): kotlin/Boolean // io.github.l2hyunwoo.ait/CompletedOrRefundedOrders.hasNext.<get-hasNext>|<get-hasNext>(){}[0]
     final val nextKey // io.github.l2hyunwoo.ait/CompletedOrRefundedOrders.nextKey|{}nextKey[0]
@@ -1111,15 +1047,12 @@ final class io.github.l2hyunwoo.ait/CompletedOrRefundedOrders { // io.github.l2h
     final fun component1(): kotlin/Boolean // io.github.l2hyunwoo.ait/CompletedOrRefundedOrders.component1|component1(){}[0]
     final fun component2(): kotlin/String? // io.github.l2hyunwoo.ait/CompletedOrRefundedOrders.component2|component2(){}[0]
     final fun component3(): kotlin.collections/List<io.github.l2hyunwoo.ait/CompletedOrRefundedOrder> // io.github.l2hyunwoo.ait/CompletedOrRefundedOrders.component3|component3(){}[0]
-    final fun copy(kotlin/Boolean = ..., kotlin/String? = ..., kotlin.collections/List<io.github.l2hyunwoo.ait/CompletedOrRefundedOrder> = ...): io.github.l2hyunwoo.ait/CompletedOrRefundedOrders // io.github.l2hyunwoo.ait/CompletedOrRefundedOrders.copy|copy(kotlin.Boolean;kotlin.String?;kotlin.collections.List<io.github.l2hyunwoo.ait.CompletedOrRefundedOrder>){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/CompletedOrRefundedOrders.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/CompletedOrRefundedOrders.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/CompletedOrRefundedOrders.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/ContactEntity { // io.github.l2hyunwoo.ait/ContactEntity|null[0]
-    constructor <init>(kotlin/String, kotlin/String) // io.github.l2hyunwoo.ait/ContactEntity.<init>|<init>(kotlin.String;kotlin.String){}[0]
-
     final val name // io.github.l2hyunwoo.ait/ContactEntity.name|{}name[0]
         final fun <get-name>(): kotlin/String // io.github.l2hyunwoo.ait/ContactEntity.name.<get-name>|<get-name>(){}[0]
     final val phoneNumber // io.github.l2hyunwoo.ait/ContactEntity.phoneNumber|{}phoneNumber[0]
@@ -1127,15 +1060,12 @@ final class io.github.l2hyunwoo.ait/ContactEntity { // io.github.l2hyunwoo.ait/C
 
     final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/ContactEntity.component1|component1(){}[0]
     final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/ContactEntity.component2|component2(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ...): io.github.l2hyunwoo.ait/ContactEntity // io.github.l2hyunwoo.ait/ContactEntity.copy|copy(kotlin.String;kotlin.String){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/ContactEntity.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/ContactEntity.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/ContactEntity.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/ContactResult { // io.github.l2hyunwoo.ait/ContactResult|null[0]
-    constructor <init>(kotlin.collections/List<io.github.l2hyunwoo.ait/ContactEntity>, kotlin/Int?, kotlin/Boolean) // io.github.l2hyunwoo.ait/ContactResult.<init>|<init>(kotlin.collections.List<io.github.l2hyunwoo.ait.ContactEntity>;kotlin.Int?;kotlin.Boolean){}[0]
-
     final val done // io.github.l2hyunwoo.ait/ContactResult.done|{}done[0]
         final fun <get-done>(): kotlin/Boolean // io.github.l2hyunwoo.ait/ContactResult.done.<get-done>|<get-done>(){}[0]
     final val nextOffset // io.github.l2hyunwoo.ait/ContactResult.nextOffset|{}nextOffset[0]
@@ -1146,7 +1076,6 @@ final class io.github.l2hyunwoo.ait/ContactResult { // io.github.l2hyunwoo.ait/C
     final fun component1(): kotlin.collections/List<io.github.l2hyunwoo.ait/ContactEntity> // io.github.l2hyunwoo.ait/ContactResult.component1|component1(){}[0]
     final fun component2(): kotlin/Int? // io.github.l2hyunwoo.ait/ContactResult.component2|component2(){}[0]
     final fun component3(): kotlin/Boolean // io.github.l2hyunwoo.ait/ContactResult.component3|component3(){}[0]
-    final fun copy(kotlin.collections/List<io.github.l2hyunwoo.ait/ContactEntity> = ..., kotlin/Int? = ..., kotlin/Boolean = ...): io.github.l2hyunwoo.ait/ContactResult // io.github.l2hyunwoo.ait/ContactResult.copy|copy(kotlin.collections.List<io.github.l2hyunwoo.ait.ContactEntity>;kotlin.Int?;kotlin.Boolean){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/ContactResult.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/ContactResult.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/ContactResult.toString|toString(){}[0]
@@ -1157,8 +1086,6 @@ final class io.github.l2hyunwoo.ait/ContactsApi { // io.github.l2hyunwoo.ait/Con
 }
 
 final class io.github.l2hyunwoo.ait/DeclaredAgeRange { // io.github.l2hyunwoo.ait/DeclaredAgeRange|null[0]
-    constructor <init>(io.github.l2hyunwoo.ait/DeclaredAgeRangeStatus, kotlin/Int?, kotlin/Int?, kotlin/String?, kotlin.collections/List<kotlin/String>, kotlin/Boolean?, kotlin/String?) // io.github.l2hyunwoo.ait/DeclaredAgeRange.<init>|<init>(io.github.l2hyunwoo.ait.DeclaredAgeRangeStatus;kotlin.Int?;kotlin.Int?;kotlin.String?;kotlin.collections.List<kotlin.String>;kotlin.Boolean?;kotlin.String?){}[0]
-
     final val activeParentalControls // io.github.l2hyunwoo.ait/DeclaredAgeRange.activeParentalControls|{}activeParentalControls[0]
         final fun <get-activeParentalControls>(): kotlin.collections/List<kotlin/String> // io.github.l2hyunwoo.ait/DeclaredAgeRange.activeParentalControls.<get-activeParentalControls>|<get-activeParentalControls>(){}[0]
     final val ageRangeDeclaration // io.github.l2hyunwoo.ait/DeclaredAgeRange.ageRangeDeclaration|{}ageRangeDeclaration[0]
@@ -1181,7 +1108,6 @@ final class io.github.l2hyunwoo.ait/DeclaredAgeRange { // io.github.l2hyunwoo.ai
     final fun component5(): kotlin.collections/List<kotlin/String> // io.github.l2hyunwoo.ait/DeclaredAgeRange.component5|component5(){}[0]
     final fun component6(): kotlin/Boolean? // io.github.l2hyunwoo.ait/DeclaredAgeRange.component6|component6(){}[0]
     final fun component7(): kotlin/String? // io.github.l2hyunwoo.ait/DeclaredAgeRange.component7|component7(){}[0]
-    final fun copy(io.github.l2hyunwoo.ait/DeclaredAgeRangeStatus = ..., kotlin/Int? = ..., kotlin/Int? = ..., kotlin/String? = ..., kotlin.collections/List<kotlin/String> = ..., kotlin/Boolean? = ..., kotlin/String? = ...): io.github.l2hyunwoo.ait/DeclaredAgeRange // io.github.l2hyunwoo.ait/DeclaredAgeRange.copy|copy(io.github.l2hyunwoo.ait.DeclaredAgeRangeStatus;kotlin.Int?;kotlin.Int?;kotlin.String?;kotlin.collections.List<kotlin.String>;kotlin.Boolean?;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/DeclaredAgeRange.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/DeclaredAgeRange.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/DeclaredAgeRange.toString|toString(){}[0]
@@ -1215,8 +1141,6 @@ final class io.github.l2hyunwoo.ait/FileApi { // io.github.l2hyunwoo.ait/FileApi
 }
 
 final class io.github.l2hyunwoo.ait/FoldableDisplayInfo { // io.github.l2hyunwoo.ait/FoldableDisplayInfo|null[0]
-    constructor <init>(kotlin/Boolean, io.github.l2hyunwoo.ait/HingeState) // io.github.l2hyunwoo.ait/FoldableDisplayInfo.<init>|<init>(kotlin.Boolean;io.github.l2hyunwoo.ait.HingeState){}[0]
-
     final val hingeState // io.github.l2hyunwoo.ait/FoldableDisplayInfo.hingeState|{}hingeState[0]
         final fun <get-hingeState>(): io.github.l2hyunwoo.ait/HingeState // io.github.l2hyunwoo.ait/FoldableDisplayInfo.hingeState.<get-hingeState>|<get-hingeState>(){}[0]
     final val isFoldableDisplay // io.github.l2hyunwoo.ait/FoldableDisplayInfo.isFoldableDisplay|{}isFoldableDisplay[0]
@@ -1224,7 +1148,6 @@ final class io.github.l2hyunwoo.ait/FoldableDisplayInfo { // io.github.l2hyunwoo
 
     final fun component1(): kotlin/Boolean // io.github.l2hyunwoo.ait/FoldableDisplayInfo.component1|component1(){}[0]
     final fun component2(): io.github.l2hyunwoo.ait/HingeState // io.github.l2hyunwoo.ait/FoldableDisplayInfo.component2|component2(){}[0]
-    final fun copy(kotlin/Boolean = ..., io.github.l2hyunwoo.ait/HingeState = ...): io.github.l2hyunwoo.ait/FoldableDisplayInfo // io.github.l2hyunwoo.ait/FoldableDisplayInfo.copy|copy(kotlin.Boolean;io.github.l2hyunwoo.ait.HingeState){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/FoldableDisplayInfo.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/FoldableDisplayInfo.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/FoldableDisplayInfo.toString|toString(){}[0]
@@ -1238,8 +1161,6 @@ final class io.github.l2hyunwoo.ait/GameApi { // io.github.l2hyunwoo.ait/GameApi
 }
 
 final class io.github.l2hyunwoo.ait/HingeState { // io.github.l2hyunwoo.ait/HingeState|null[0]
-    constructor <init>(kotlin/Boolean, kotlin/Double?, io.github.l2hyunwoo.ait/HingeStatus) // io.github.l2hyunwoo.ait/HingeState.<init>|<init>(kotlin.Boolean;kotlin.Double?;io.github.l2hyunwoo.ait.HingeStatus){}[0]
-
     final val angleRadians // io.github.l2hyunwoo.ait/HingeState.angleRadians|{}angleRadians[0]
         final fun <get-angleRadians>(): kotlin/Double? // io.github.l2hyunwoo.ait/HingeState.angleRadians.<get-angleRadians>|<get-angleRadians>(){}[0]
     final val available // io.github.l2hyunwoo.ait/HingeState.available|{}available[0]
@@ -1250,7 +1171,6 @@ final class io.github.l2hyunwoo.ait/HingeState { // io.github.l2hyunwoo.ait/Hing
     final fun component1(): kotlin/Boolean // io.github.l2hyunwoo.ait/HingeState.component1|component1(){}[0]
     final fun component2(): kotlin/Double? // io.github.l2hyunwoo.ait/HingeState.component2|component2(){}[0]
     final fun component3(): io.github.l2hyunwoo.ait/HingeStatus // io.github.l2hyunwoo.ait/HingeState.component3|component3(){}[0]
-    final fun copy(kotlin/Boolean = ..., kotlin/Double? = ..., io.github.l2hyunwoo.ait/HingeStatus = ...): io.github.l2hyunwoo.ait/HingeState // io.github.l2hyunwoo.ait/HingeState.copy|copy(kotlin.Boolean;kotlin.Double?;io.github.l2hyunwoo.ait.HingeStatus){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/HingeState.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/HingeState.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/HingeState.toString|toString(){}[0]
@@ -1267,8 +1187,6 @@ final class io.github.l2hyunwoo.ait/IapApi { // io.github.l2hyunwoo.ait/IapApi|n
 }
 
 final class io.github.l2hyunwoo.ait/IapOffer { // io.github.l2hyunwoo.ait/IapOffer|null[0]
-    constructor <init>(io.github.l2hyunwoo.ait/IapOfferType, kotlin/String, kotlin/String, kotlin/String?) // io.github.l2hyunwoo.ait/IapOffer.<init>|<init>(io.github.l2hyunwoo.ait.IapOfferType;kotlin.String;kotlin.String;kotlin.String?){}[0]
-
     final val displayAmount // io.github.l2hyunwoo.ait/IapOffer.displayAmount|{}displayAmount[0]
         final fun <get-displayAmount>(): kotlin/String? // io.github.l2hyunwoo.ait/IapOffer.displayAmount.<get-displayAmount>|<get-displayAmount>(){}[0]
     final val offerId // io.github.l2hyunwoo.ait/IapOffer.offerId|{}offerId[0]
@@ -1282,15 +1200,12 @@ final class io.github.l2hyunwoo.ait/IapOffer { // io.github.l2hyunwoo.ait/IapOff
     final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/IapOffer.component2|component2(){}[0]
     final fun component3(): kotlin/String // io.github.l2hyunwoo.ait/IapOffer.component3|component3(){}[0]
     final fun component4(): kotlin/String? // io.github.l2hyunwoo.ait/IapOffer.component4|component4(){}[0]
-    final fun copy(io.github.l2hyunwoo.ait/IapOfferType = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String? = ...): io.github.l2hyunwoo.ait/IapOffer // io.github.l2hyunwoo.ait/IapOffer.copy|copy(io.github.l2hyunwoo.ait.IapOfferType;kotlin.String;kotlin.String;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/IapOffer.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/IapOffer.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/IapOffer.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/IapProduct { // io.github.l2hyunwoo.ait/IapProduct|null[0]
-    constructor <init>(kotlin/String, io.github.l2hyunwoo.ait/IapProductType, kotlin/String, kotlin/String, kotlin/String, kotlin/String, io.github.l2hyunwoo.ait/RenewalCycle?, kotlin.collections/List<io.github.l2hyunwoo.ait/IapOffer>) // io.github.l2hyunwoo.ait/IapProduct.<init>|<init>(kotlin.String;io.github.l2hyunwoo.ait.IapProductType;kotlin.String;kotlin.String;kotlin.String;kotlin.String;io.github.l2hyunwoo.ait.RenewalCycle?;kotlin.collections.List<io.github.l2hyunwoo.ait.IapOffer>){}[0]
-
     final val description // io.github.l2hyunwoo.ait/IapProduct.description|{}description[0]
         final fun <get-description>(): kotlin/String // io.github.l2hyunwoo.ait/IapProduct.description.<get-description>|<get-description>(){}[0]
     final val displayAmount // io.github.l2hyunwoo.ait/IapProduct.displayAmount|{}displayAmount[0]
@@ -1316,15 +1231,12 @@ final class io.github.l2hyunwoo.ait/IapProduct { // io.github.l2hyunwoo.ait/IapP
     final fun component6(): kotlin/String // io.github.l2hyunwoo.ait/IapProduct.component6|component6(){}[0]
     final fun component7(): io.github.l2hyunwoo.ait/RenewalCycle? // io.github.l2hyunwoo.ait/IapProduct.component7|component7(){}[0]
     final fun component8(): kotlin.collections/List<io.github.l2hyunwoo.ait/IapOffer> // io.github.l2hyunwoo.ait/IapProduct.component8|component8(){}[0]
-    final fun copy(kotlin/String = ..., io.github.l2hyunwoo.ait/IapProductType = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., io.github.l2hyunwoo.ait/RenewalCycle? = ..., kotlin.collections/List<io.github.l2hyunwoo.ait/IapOffer> = ...): io.github.l2hyunwoo.ait/IapProduct // io.github.l2hyunwoo.ait/IapProduct.copy|copy(kotlin.String;io.github.l2hyunwoo.ait.IapProductType;kotlin.String;kotlin.String;kotlin.String;kotlin.String;io.github.l2hyunwoo.ait.RenewalCycle?;kotlin.collections.List<io.github.l2hyunwoo.ait.IapOffer>){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/IapProduct.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/IapProduct.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/IapProduct.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/ImageResponse { // io.github.l2hyunwoo.ait/ImageResponse|null[0]
-    constructor <init>(kotlin/String, kotlin/String) // io.github.l2hyunwoo.ait/ImageResponse.<init>|<init>(kotlin.String;kotlin.String){}[0]
-
     final val dataUri // io.github.l2hyunwoo.ait/ImageResponse.dataUri|{}dataUri[0]
         final fun <get-dataUri>(): kotlin/String // io.github.l2hyunwoo.ait/ImageResponse.dataUri.<get-dataUri>|<get-dataUri>(){}[0]
     final val id // io.github.l2hyunwoo.ait/ImageResponse.id|{}id[0]
@@ -1332,15 +1244,12 @@ final class io.github.l2hyunwoo.ait/ImageResponse { // io.github.l2hyunwoo.ait/I
 
     final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/ImageResponse.component1|component1(){}[0]
     final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/ImageResponse.component2|component2(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ...): io.github.l2hyunwoo.ait/ImageResponse // io.github.l2hyunwoo.ait/ImageResponse.copy|copy(kotlin.String;kotlin.String){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/ImageResponse.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/ImageResponse.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/ImageResponse.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/IndexedDbDatabase { // io.github.l2hyunwoo.ait/IndexedDbDatabase|null[0]
-    constructor <init>(kotlin/String, kotlin/Long, kotlin.collections/List<io.github.l2hyunwoo.ait/IndexedDbObjectStore>) // io.github.l2hyunwoo.ait/IndexedDbDatabase.<init>|<init>(kotlin.String;kotlin.Long;kotlin.collections.List<io.github.l2hyunwoo.ait.IndexedDbObjectStore>){}[0]
-
     final val name // io.github.l2hyunwoo.ait/IndexedDbDatabase.name|{}name[0]
         final fun <get-name>(): kotlin/String // io.github.l2hyunwoo.ait/IndexedDbDatabase.name.<get-name>|<get-name>(){}[0]
     final val objectStores // io.github.l2hyunwoo.ait/IndexedDbDatabase.objectStores|{}objectStores[0]
@@ -1351,15 +1260,12 @@ final class io.github.l2hyunwoo.ait/IndexedDbDatabase { // io.github.l2hyunwoo.a
     final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/IndexedDbDatabase.component1|component1(){}[0]
     final fun component2(): kotlin/Long // io.github.l2hyunwoo.ait/IndexedDbDatabase.component2|component2(){}[0]
     final fun component3(): kotlin.collections/List<io.github.l2hyunwoo.ait/IndexedDbObjectStore> // io.github.l2hyunwoo.ait/IndexedDbDatabase.component3|component3(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/Long = ..., kotlin.collections/List<io.github.l2hyunwoo.ait/IndexedDbObjectStore> = ...): io.github.l2hyunwoo.ait/IndexedDbDatabase // io.github.l2hyunwoo.ait/IndexedDbDatabase.copy|copy(kotlin.String;kotlin.Long;kotlin.collections.List<io.github.l2hyunwoo.ait.IndexedDbObjectStore>){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/IndexedDbDatabase.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/IndexedDbDatabase.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/IndexedDbDatabase.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/IndexedDbIndex { // io.github.l2hyunwoo.ait/IndexedDbIndex|null[0]
-    constructor <init>(kotlin/String, kotlin/String, kotlin/Boolean, kotlin/Boolean) // io.github.l2hyunwoo.ait/IndexedDbIndex.<init>|<init>(kotlin.String;kotlin.String;kotlin.Boolean;kotlin.Boolean){}[0]
-
     final val keyPathJson // io.github.l2hyunwoo.ait/IndexedDbIndex.keyPathJson|{}keyPathJson[0]
         final fun <get-keyPathJson>(): kotlin/String // io.github.l2hyunwoo.ait/IndexedDbIndex.keyPathJson.<get-keyPathJson>|<get-keyPathJson>(){}[0]
     final val multiEntry // io.github.l2hyunwoo.ait/IndexedDbIndex.multiEntry|{}multiEntry[0]
@@ -1373,15 +1279,12 @@ final class io.github.l2hyunwoo.ait/IndexedDbIndex { // io.github.l2hyunwoo.ait/
     final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/IndexedDbIndex.component2|component2(){}[0]
     final fun component3(): kotlin/Boolean // io.github.l2hyunwoo.ait/IndexedDbIndex.component3|component3(){}[0]
     final fun component4(): kotlin/Boolean // io.github.l2hyunwoo.ait/IndexedDbIndex.component4|component4(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/Boolean = ..., kotlin/Boolean = ...): io.github.l2hyunwoo.ait/IndexedDbIndex // io.github.l2hyunwoo.ait/IndexedDbIndex.copy|copy(kotlin.String;kotlin.String;kotlin.Boolean;kotlin.Boolean){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/IndexedDbIndex.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/IndexedDbIndex.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/IndexedDbIndex.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/IndexedDbObjectStore { // io.github.l2hyunwoo.ait/IndexedDbObjectStore|null[0]
-    constructor <init>(kotlin/String, kotlin/String?, kotlin/Boolean, kotlin.collections/List<io.github.l2hyunwoo.ait/IndexedDbIndex>, kotlin.collections/List<io.github.l2hyunwoo.ait/IndexedDbRecord>) // io.github.l2hyunwoo.ait/IndexedDbObjectStore.<init>|<init>(kotlin.String;kotlin.String?;kotlin.Boolean;kotlin.collections.List<io.github.l2hyunwoo.ait.IndexedDbIndex>;kotlin.collections.List<io.github.l2hyunwoo.ait.IndexedDbRecord>){}[0]
-
     final val autoIncrement // io.github.l2hyunwoo.ait/IndexedDbObjectStore.autoIncrement|{}autoIncrement[0]
         final fun <get-autoIncrement>(): kotlin/Boolean // io.github.l2hyunwoo.ait/IndexedDbObjectStore.autoIncrement.<get-autoIncrement>|<get-autoIncrement>(){}[0]
     final val indexes // io.github.l2hyunwoo.ait/IndexedDbObjectStore.indexes|{}indexes[0]
@@ -1398,15 +1301,12 @@ final class io.github.l2hyunwoo.ait/IndexedDbObjectStore { // io.github.l2hyunwo
     final fun component3(): kotlin/Boolean // io.github.l2hyunwoo.ait/IndexedDbObjectStore.component3|component3(){}[0]
     final fun component4(): kotlin.collections/List<io.github.l2hyunwoo.ait/IndexedDbIndex> // io.github.l2hyunwoo.ait/IndexedDbObjectStore.component4|component4(){}[0]
     final fun component5(): kotlin.collections/List<io.github.l2hyunwoo.ait/IndexedDbRecord> // io.github.l2hyunwoo.ait/IndexedDbObjectStore.component5|component5(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/Boolean = ..., kotlin.collections/List<io.github.l2hyunwoo.ait/IndexedDbIndex> = ..., kotlin.collections/List<io.github.l2hyunwoo.ait/IndexedDbRecord> = ...): io.github.l2hyunwoo.ait/IndexedDbObjectStore // io.github.l2hyunwoo.ait/IndexedDbObjectStore.copy|copy(kotlin.String;kotlin.String?;kotlin.Boolean;kotlin.collections.List<io.github.l2hyunwoo.ait.IndexedDbIndex>;kotlin.collections.List<io.github.l2hyunwoo.ait.IndexedDbRecord>){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/IndexedDbObjectStore.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/IndexedDbObjectStore.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/IndexedDbObjectStore.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/IndexedDbRecord { // io.github.l2hyunwoo.ait/IndexedDbRecord|null[0]
-    constructor <init>(kotlin/String, kotlin/String, kotlin/String) // io.github.l2hyunwoo.ait/IndexedDbRecord.<init>|<init>(kotlin.String;kotlin.String;kotlin.String){}[0]
-
     final val keyJson // io.github.l2hyunwoo.ait/IndexedDbRecord.keyJson|{}keyJson[0]
         final fun <get-keyJson>(): kotlin/String // io.github.l2hyunwoo.ait/IndexedDbRecord.keyJson.<get-keyJson>|<get-keyJson>(){}[0]
     final val primaryKeyJson // io.github.l2hyunwoo.ait/IndexedDbRecord.primaryKeyJson|{}primaryKeyJson[0]
@@ -1417,15 +1317,12 @@ final class io.github.l2hyunwoo.ait/IndexedDbRecord { // io.github.l2hyunwoo.ait
     final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/IndexedDbRecord.component1|component1(){}[0]
     final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/IndexedDbRecord.component2|component2(){}[0]
     final fun component3(): kotlin/String // io.github.l2hyunwoo.ait/IndexedDbRecord.component3|component3(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ...): io.github.l2hyunwoo.ait/IndexedDbRecord // io.github.l2hyunwoo.ait/IndexedDbRecord.copy|copy(kotlin.String;kotlin.String;kotlin.String){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/IndexedDbRecord.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/IndexedDbRecord.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/IndexedDbRecord.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/Location { // io.github.l2hyunwoo.ait/Location|null[0]
-    constructor <init>(io.github.l2hyunwoo.ait/AccessLocation?, kotlin/Double, io.github.l2hyunwoo.ait/LocationCoords) // io.github.l2hyunwoo.ait/Location.<init>|<init>(io.github.l2hyunwoo.ait.AccessLocation?;kotlin.Double;io.github.l2hyunwoo.ait.LocationCoords){}[0]
-
     final val accessLocation // io.github.l2hyunwoo.ait/Location.accessLocation|{}accessLocation[0]
         final fun <get-accessLocation>(): io.github.l2hyunwoo.ait/AccessLocation? // io.github.l2hyunwoo.ait/Location.accessLocation.<get-accessLocation>|<get-accessLocation>(){}[0]
     final val coords // io.github.l2hyunwoo.ait/Location.coords|{}coords[0]
@@ -1436,7 +1333,6 @@ final class io.github.l2hyunwoo.ait/Location { // io.github.l2hyunwoo.ait/Locati
     final fun component1(): io.github.l2hyunwoo.ait/AccessLocation? // io.github.l2hyunwoo.ait/Location.component1|component1(){}[0]
     final fun component2(): kotlin/Double // io.github.l2hyunwoo.ait/Location.component2|component2(){}[0]
     final fun component3(): io.github.l2hyunwoo.ait/LocationCoords // io.github.l2hyunwoo.ait/Location.component3|component3(){}[0]
-    final fun copy(io.github.l2hyunwoo.ait/AccessLocation? = ..., kotlin/Double = ..., io.github.l2hyunwoo.ait/LocationCoords = ...): io.github.l2hyunwoo.ait/Location // io.github.l2hyunwoo.ait/Location.copy|copy(io.github.l2hyunwoo.ait.AccessLocation?;kotlin.Double;io.github.l2hyunwoo.ait.LocationCoords){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/Location.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/Location.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/Location.toString|toString(){}[0]
@@ -1448,8 +1344,6 @@ final class io.github.l2hyunwoo.ait/LocationApi { // io.github.l2hyunwoo.ait/Loc
 }
 
 final class io.github.l2hyunwoo.ait/LocationCoords { // io.github.l2hyunwoo.ait/LocationCoords|null[0]
-    constructor <init>(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double) // io.github.l2hyunwoo.ait/LocationCoords.<init>|<init>(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
-
     final val accuracy // io.github.l2hyunwoo.ait/LocationCoords.accuracy|{}accuracy[0]
         final fun <get-accuracy>(): kotlin/Double // io.github.l2hyunwoo.ait/LocationCoords.accuracy.<get-accuracy>|<get-accuracy>(){}[0]
     final val altitude // io.github.l2hyunwoo.ait/LocationCoords.altitude|{}altitude[0]
@@ -1469,7 +1363,6 @@ final class io.github.l2hyunwoo.ait/LocationCoords { // io.github.l2hyunwoo.ait/
     final fun component4(): kotlin/Double // io.github.l2hyunwoo.ait/LocationCoords.component4|component4(){}[0]
     final fun component5(): kotlin/Double // io.github.l2hyunwoo.ait/LocationCoords.component5|component5(){}[0]
     final fun component6(): kotlin/Double // io.github.l2hyunwoo.ait/LocationCoords.component6|component6(){}[0]
-    final fun copy(kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ...): io.github.l2hyunwoo.ait/LocationCoords // io.github.l2hyunwoo.ait/LocationCoords.copy|copy(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/LocationCoords.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/LocationCoords.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/LocationCoords.toString|toString(){}[0]
@@ -1497,8 +1390,6 @@ final class io.github.l2hyunwoo.ait/NotificationApi { // io.github.l2hyunwoo.ait
 }
 
 final class io.github.l2hyunwoo.ait/OpfsFile { // io.github.l2hyunwoo.ait/OpfsFile|null[0]
-    constructor <init>(kotlin/String, kotlin/String, kotlin/Long, kotlin/String) // io.github.l2hyunwoo.ait/OpfsFile.<init>|<init>(kotlin.String;kotlin.String;kotlin.Long;kotlin.String){}[0]
-
     final val data // io.github.l2hyunwoo.ait/OpfsFile.data|{}data[0]
         final fun <get-data>(): kotlin/String // io.github.l2hyunwoo.ait/OpfsFile.data.<get-data>|<get-data>(){}[0]
     final val lastModified // io.github.l2hyunwoo.ait/OpfsFile.lastModified|{}lastModified[0]
@@ -1512,15 +1403,12 @@ final class io.github.l2hyunwoo.ait/OpfsFile { // io.github.l2hyunwoo.ait/OpfsFi
     final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/OpfsFile.component2|component2(){}[0]
     final fun component3(): kotlin/Long // io.github.l2hyunwoo.ait/OpfsFile.component3|component3(){}[0]
     final fun component4(): kotlin/String // io.github.l2hyunwoo.ait/OpfsFile.component4|component4(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/Long = ..., kotlin/String = ...): io.github.l2hyunwoo.ait/OpfsFile // io.github.l2hyunwoo.ait/OpfsFile.copy|copy(kotlin.String;kotlin.String;kotlin.Long;kotlin.String){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/OpfsFile.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/OpfsFile.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/OpfsFile.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/OpfsSnapshot { // io.github.l2hyunwoo.ait/OpfsSnapshot|null[0]
-    constructor <init>(kotlin.collections/List<kotlin/String>, kotlin.collections/List<io.github.l2hyunwoo.ait/OpfsFile>) // io.github.l2hyunwoo.ait/OpfsSnapshot.<init>|<init>(kotlin.collections.List<kotlin.String>;kotlin.collections.List<io.github.l2hyunwoo.ait.OpfsFile>){}[0]
-
     final val directories // io.github.l2hyunwoo.ait/OpfsSnapshot.directories|{}directories[0]
         final fun <get-directories>(): kotlin.collections/List<kotlin/String> // io.github.l2hyunwoo.ait/OpfsSnapshot.directories.<get-directories>|<get-directories>(){}[0]
     final val files // io.github.l2hyunwoo.ait/OpfsSnapshot.files|{}files[0]
@@ -1528,15 +1416,12 @@ final class io.github.l2hyunwoo.ait/OpfsSnapshot { // io.github.l2hyunwoo.ait/Op
 
     final fun component1(): kotlin.collections/List<kotlin/String> // io.github.l2hyunwoo.ait/OpfsSnapshot.component1|component1(){}[0]
     final fun component2(): kotlin.collections/List<io.github.l2hyunwoo.ait/OpfsFile> // io.github.l2hyunwoo.ait/OpfsSnapshot.component2|component2(){}[0]
-    final fun copy(kotlin.collections/List<kotlin/String> = ..., kotlin.collections/List<io.github.l2hyunwoo.ait/OpfsFile> = ...): io.github.l2hyunwoo.ait/OpfsSnapshot // io.github.l2hyunwoo.ait/OpfsSnapshot.copy|copy(kotlin.collections.List<kotlin.String>;kotlin.collections.List<io.github.l2hyunwoo.ait.OpfsFile>){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/OpfsSnapshot.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/OpfsSnapshot.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/OpfsSnapshot.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/OriginStorage { // io.github.l2hyunwoo.ait/OriginStorage|null[0]
-    constructor <init>(io.github.l2hyunwoo.ait/OriginStorageDump, io.github.l2hyunwoo.ait/OriginStorageDump) // io.github.l2hyunwoo.ait/OriginStorage.<init>|<init>(io.github.l2hyunwoo.ait.OriginStorageDump;io.github.l2hyunwoo.ait.OriginStorageDump){}[0]
-
     final val current // io.github.l2hyunwoo.ait/OriginStorage.current|{}current[0]
         final fun <get-current>(): io.github.l2hyunwoo.ait/OriginStorageDump // io.github.l2hyunwoo.ait/OriginStorage.current.<get-current>|<get-current>(){}[0]
     final val previous // io.github.l2hyunwoo.ait/OriginStorage.previous|{}previous[0]
@@ -1544,15 +1429,12 @@ final class io.github.l2hyunwoo.ait/OriginStorage { // io.github.l2hyunwoo.ait/O
 
     final fun component1(): io.github.l2hyunwoo.ait/OriginStorageDump // io.github.l2hyunwoo.ait/OriginStorage.component1|component1(){}[0]
     final fun component2(): io.github.l2hyunwoo.ait/OriginStorageDump // io.github.l2hyunwoo.ait/OriginStorage.component2|component2(){}[0]
-    final fun copy(io.github.l2hyunwoo.ait/OriginStorageDump = ..., io.github.l2hyunwoo.ait/OriginStorageDump = ...): io.github.l2hyunwoo.ait/OriginStorage // io.github.l2hyunwoo.ait/OriginStorage.copy|copy(io.github.l2hyunwoo.ait.OriginStorageDump;io.github.l2hyunwoo.ait.OriginStorageDump){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/OriginStorage.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/OriginStorage.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/OriginStorage.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/OriginStorageDump { // io.github.l2hyunwoo.ait/OriginStorageDump|null[0]
-    constructor <init>(kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String?>, kotlin.collections/List<io.github.l2hyunwoo.ait/IndexedDbDatabase>, io.github.l2hyunwoo.ait/OpfsSnapshot, kotlin.collections/List<io.github.l2hyunwoo.ait/OriginStorageError>) // io.github.l2hyunwoo.ait/OriginStorageDump.<init>|<init>(kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String?>;kotlin.collections.List<io.github.l2hyunwoo.ait.IndexedDbDatabase>;io.github.l2hyunwoo.ait.OpfsSnapshot;kotlin.collections.List<io.github.l2hyunwoo.ait.OriginStorageError>){}[0]
-
     final val errors // io.github.l2hyunwoo.ait/OriginStorageDump.errors|{}errors[0]
         final fun <get-errors>(): kotlin.collections/List<io.github.l2hyunwoo.ait/OriginStorageError> // io.github.l2hyunwoo.ait/OriginStorageDump.errors.<get-errors>|<get-errors>(){}[0]
     final val indexedDB // io.github.l2hyunwoo.ait/OriginStorageDump.indexedDB|{}indexedDB[0]
@@ -1569,15 +1451,12 @@ final class io.github.l2hyunwoo.ait/OriginStorageDump { // io.github.l2hyunwoo.a
     final fun component3(): kotlin.collections/List<io.github.l2hyunwoo.ait/IndexedDbDatabase> // io.github.l2hyunwoo.ait/OriginStorageDump.component3|component3(){}[0]
     final fun component4(): io.github.l2hyunwoo.ait/OpfsSnapshot // io.github.l2hyunwoo.ait/OriginStorageDump.component4|component4(){}[0]
     final fun component5(): kotlin.collections/List<io.github.l2hyunwoo.ait/OriginStorageError> // io.github.l2hyunwoo.ait/OriginStorageDump.component5|component5(){}[0]
-    final fun copy(kotlin/String = ..., kotlin.collections/Map<kotlin/String, kotlin/String?> = ..., kotlin.collections/List<io.github.l2hyunwoo.ait/IndexedDbDatabase> = ..., io.github.l2hyunwoo.ait/OpfsSnapshot = ..., kotlin.collections/List<io.github.l2hyunwoo.ait/OriginStorageError> = ...): io.github.l2hyunwoo.ait/OriginStorageDump // io.github.l2hyunwoo.ait/OriginStorageDump.copy|copy(kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String?>;kotlin.collections.List<io.github.l2hyunwoo.ait.IndexedDbDatabase>;io.github.l2hyunwoo.ait.OpfsSnapshot;kotlin.collections.List<io.github.l2hyunwoo.ait.OriginStorageError>){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/OriginStorageDump.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/OriginStorageDump.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/OriginStorageDump.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/OriginStorageError { // io.github.l2hyunwoo.ait/OriginStorageError|null[0]
-    constructor <init>(kotlin/String, kotlin/String) // io.github.l2hyunwoo.ait/OriginStorageError.<init>|<init>(kotlin.String;kotlin.String){}[0]
-
     final val message // io.github.l2hyunwoo.ait/OriginStorageError.message|{}message[0]
         final fun <get-message>(): kotlin/String // io.github.l2hyunwoo.ait/OriginStorageError.message.<get-message>|<get-message>(){}[0]
     final val storage // io.github.l2hyunwoo.ait/OriginStorageError.storage|{}storage[0]
@@ -1585,15 +1464,12 @@ final class io.github.l2hyunwoo.ait/OriginStorageError { // io.github.l2hyunwoo.
 
     final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/OriginStorageError.component1|component1(){}[0]
     final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/OriginStorageError.component2|component2(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ...): io.github.l2hyunwoo.ait/OriginStorageError // io.github.l2hyunwoo.ait/OriginStorageError.copy|copy(kotlin.String;kotlin.String){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/OriginStorageError.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/OriginStorageError.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/OriginStorageError.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/PendingOrder { // io.github.l2hyunwoo.ait/PendingOrder|null[0]
-    constructor <init>(kotlin/String, kotlin/String, kotlin/String) // io.github.l2hyunwoo.ait/PendingOrder.<init>|<init>(kotlin.String;kotlin.String;kotlin.String){}[0]
-
     final val orderId // io.github.l2hyunwoo.ait/PendingOrder.orderId|{}orderId[0]
         final fun <get-orderId>(): kotlin/String // io.github.l2hyunwoo.ait/PendingOrder.orderId.<get-orderId>|<get-orderId>(){}[0]
     final val paymentCompletedDate // io.github.l2hyunwoo.ait/PendingOrder.paymentCompletedDate|{}paymentCompletedDate[0]
@@ -1604,7 +1480,6 @@ final class io.github.l2hyunwoo.ait/PendingOrder { // io.github.l2hyunwoo.ait/Pe
     final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/PendingOrder.component1|component1(){}[0]
     final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/PendingOrder.component2|component2(){}[0]
     final fun component3(): kotlin/String // io.github.l2hyunwoo.ait/PendingOrder.component3|component3(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ...): io.github.l2hyunwoo.ait/PendingOrder // io.github.l2hyunwoo.ait/PendingOrder.copy|copy(kotlin.String;kotlin.String;kotlin.String){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/PendingOrder.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/PendingOrder.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/PendingOrder.toString|toString(){}[0]
@@ -1621,8 +1496,6 @@ final class io.github.l2hyunwoo.ait/PromotionApi { // io.github.l2hyunwoo.ait/Pr
 }
 
 final class io.github.l2hyunwoo.ait/PurchaseOrder { // io.github.l2hyunwoo.ait/PurchaseOrder|null[0]
-    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/Double, kotlin/String, kotlin/Int, kotlin/String?) // io.github.l2hyunwoo.ait/PurchaseOrder.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.Double;kotlin.String;kotlin.Int;kotlin.String?){}[0]
-
     final val amount // io.github.l2hyunwoo.ait/PurchaseOrder.amount|{}amount[0]
         final fun <get-amount>(): kotlin/Double // io.github.l2hyunwoo.ait/PurchaseOrder.amount.<get-amount>|<get-amount>(){}[0]
     final val currency // io.github.l2hyunwoo.ait/PurchaseOrder.currency|{}currency[0]
@@ -1645,7 +1518,6 @@ final class io.github.l2hyunwoo.ait/PurchaseOrder { // io.github.l2hyunwoo.ait/P
     final fun component5(): kotlin/String // io.github.l2hyunwoo.ait/PurchaseOrder.component5|component5(){}[0]
     final fun component6(): kotlin/Int // io.github.l2hyunwoo.ait/PurchaseOrder.component6|component6(){}[0]
     final fun component7(): kotlin/String? // io.github.l2hyunwoo.ait/PurchaseOrder.component7|component7(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/String = ..., kotlin/Double = ..., kotlin/String = ..., kotlin/Int = ..., kotlin/String? = ...): io.github.l2hyunwoo.ait/PurchaseOrder // io.github.l2hyunwoo.ait/PurchaseOrder.copy|copy(kotlin.String;kotlin.String;kotlin.String;kotlin.Double;kotlin.String;kotlin.Int;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/PurchaseOrder.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/PurchaseOrder.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/PurchaseOrder.toString|toString(){}[0]
@@ -1656,8 +1528,6 @@ final class io.github.l2hyunwoo.ait/ReviewApi { // io.github.l2hyunwoo.ait/Revie
 }
 
 final class io.github.l2hyunwoo.ait/SafeAreaInsets { // io.github.l2hyunwoo.ait/SafeAreaInsets|null[0]
-    constructor <init>(kotlin/Double, kotlin/Double, kotlin/Double, kotlin/Double) // io.github.l2hyunwoo.ait/SafeAreaInsets.<init>|<init>(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
-
     final val bottom // io.github.l2hyunwoo.ait/SafeAreaInsets.bottom|{}bottom[0]
         final fun <get-bottom>(): kotlin/Double // io.github.l2hyunwoo.ait/SafeAreaInsets.bottom.<get-bottom>|<get-bottom>(){}[0]
     final val left // io.github.l2hyunwoo.ait/SafeAreaInsets.left|{}left[0]
@@ -1671,7 +1541,6 @@ final class io.github.l2hyunwoo.ait/SafeAreaInsets { // io.github.l2hyunwoo.ait/
     final fun component2(): kotlin/Double // io.github.l2hyunwoo.ait/SafeAreaInsets.component2|component2(){}[0]
     final fun component3(): kotlin/Double // io.github.l2hyunwoo.ait/SafeAreaInsets.component3|component3(){}[0]
     final fun component4(): kotlin/Double // io.github.l2hyunwoo.ait/SafeAreaInsets.component4|component4(){}[0]
-    final fun copy(kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ..., kotlin/Double = ...): io.github.l2hyunwoo.ait/SafeAreaInsets // io.github.l2hyunwoo.ait/SafeAreaInsets.copy|copy(kotlin.Double;kotlin.Double;kotlin.Double;kotlin.Double){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/SafeAreaInsets.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/SafeAreaInsets.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/SafeAreaInsets.toString|toString(){}[0]
@@ -1700,8 +1569,6 @@ final class io.github.l2hyunwoo.ait/StorageApi { // io.github.l2hyunwoo.ait/Stor
 }
 
 final class io.github.l2hyunwoo.ait/SubscriptionInfo { // io.github.l2hyunwoo.ait/SubscriptionInfo|null[0]
-    constructor <init>(kotlin/Long, kotlin/String, kotlin/String?, kotlin/Boolean, kotlin/String?, kotlin/Boolean) // io.github.l2hyunwoo.ait/SubscriptionInfo.<init>|<init>(kotlin.Long;kotlin.String;kotlin.String?;kotlin.Boolean;kotlin.String?;kotlin.Boolean){}[0]
-
     final val catalogId // io.github.l2hyunwoo.ait/SubscriptionInfo.catalogId|{}catalogId[0]
         final fun <get-catalogId>(): kotlin/Long // io.github.l2hyunwoo.ait/SubscriptionInfo.catalogId.<get-catalogId>|<get-catalogId>(){}[0]
     final val expiresAt // io.github.l2hyunwoo.ait/SubscriptionInfo.expiresAt|{}expiresAt[0]
@@ -1721,7 +1588,6 @@ final class io.github.l2hyunwoo.ait/SubscriptionInfo { // io.github.l2hyunwoo.ai
     final fun component4(): kotlin/Boolean // io.github.l2hyunwoo.ait/SubscriptionInfo.component4|component4(){}[0]
     final fun component5(): kotlin/String? // io.github.l2hyunwoo.ait/SubscriptionInfo.component5|component5(){}[0]
     final fun component6(): kotlin/Boolean // io.github.l2hyunwoo.ait/SubscriptionInfo.component6|component6(){}[0]
-    final fun copy(kotlin/Long = ..., kotlin/String = ..., kotlin/String? = ..., kotlin/Boolean = ..., kotlin/String? = ..., kotlin/Boolean = ...): io.github.l2hyunwoo.ait/SubscriptionInfo // io.github.l2hyunwoo.ait/SubscriptionInfo.copy|copy(kotlin.Long;kotlin.String;kotlin.String?;kotlin.Boolean;kotlin.String?;kotlin.Boolean){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/SubscriptionInfo.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/SubscriptionInfo.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/SubscriptionInfo.toString|toString(){}[0]
@@ -1735,8 +1601,6 @@ final class io.github.l2hyunwoo.ait/TossAdsApi { // io.github.l2hyunwoo.ait/Toss
 }
 
 final class io.github.l2hyunwoo.ait/TossLoginAuthorization { // io.github.l2hyunwoo.ait/TossLoginAuthorization|null[0]
-    constructor <init>(kotlin/String, kotlin/String) // io.github.l2hyunwoo.ait/TossLoginAuthorization.<init>|<init>(kotlin.String;kotlin.String){}[0]
-
     final val authorizationCode // io.github.l2hyunwoo.ait/TossLoginAuthorization.authorizationCode|{}authorizationCode[0]
         final fun <get-authorizationCode>(): kotlin/String // io.github.l2hyunwoo.ait/TossLoginAuthorization.authorizationCode.<get-authorizationCode>|<get-authorizationCode>(){}[0]
     final val referrer // io.github.l2hyunwoo.ait/TossLoginAuthorization.referrer|{}referrer[0]
@@ -1744,7 +1608,6 @@ final class io.github.l2hyunwoo.ait/TossLoginAuthorization { // io.github.l2hyun
 
     final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/TossLoginAuthorization.component1|component1(){}[0]
     final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/TossLoginAuthorization.component2|component2(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ...): io.github.l2hyunwoo.ait/TossLoginAuthorization // io.github.l2hyunwoo.ait/TossLoginAuthorization.copy|copy(kotlin.String;kotlin.String){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/TossLoginAuthorization.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/TossLoginAuthorization.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/TossLoginAuthorization.toString|toString(){}[0]
@@ -1756,8 +1619,6 @@ final class io.github.l2hyunwoo.ait/TossPayApi { // io.github.l2hyunwoo.ait/Toss
 }
 
 final class io.github.l2hyunwoo.ait/TossPayAuthorization { // io.github.l2hyunwoo.ait/TossPayAuthorization|null[0]
-    constructor <init>(kotlin/Boolean, kotlin/String?) // io.github.l2hyunwoo.ait/TossPayAuthorization.<init>|<init>(kotlin.Boolean;kotlin.String?){}[0]
-
     final val reason // io.github.l2hyunwoo.ait/TossPayAuthorization.reason|{}reason[0]
         final fun <get-reason>(): kotlin/String? // io.github.l2hyunwoo.ait/TossPayAuthorization.reason.<get-reason>|<get-reason>(){}[0]
     final val success // io.github.l2hyunwoo.ait/TossPayAuthorization.success|{}success[0]
@@ -1765,7 +1626,6 @@ final class io.github.l2hyunwoo.ait/TossPayAuthorization { // io.github.l2hyunwo
 
     final fun component1(): kotlin/Boolean // io.github.l2hyunwoo.ait/TossPayAuthorization.component1|component1(){}[0]
     final fun component2(): kotlin/String? // io.github.l2hyunwoo.ait/TossPayAuthorization.component2|component2(){}[0]
-    final fun copy(kotlin/Boolean = ..., kotlin/String? = ...): io.github.l2hyunwoo.ait/TossPayAuthorization // io.github.l2hyunwoo.ait/TossPayAuthorization.copy|copy(kotlin.Boolean;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/TossPayAuthorization.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/TossPayAuthorization.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/TossPayAuthorization.toString|toString(){}[0]

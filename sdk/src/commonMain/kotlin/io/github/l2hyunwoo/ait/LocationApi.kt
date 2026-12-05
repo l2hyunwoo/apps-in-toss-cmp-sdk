@@ -66,8 +66,11 @@ public enum class Accuracy(internal val value: Int) {
 }
 
 /** [accessLocation]은 Android에서만 전달된다. [timestamp]는 epoch 밀리초다. */
-public data class Location(val accessLocation: AccessLocation?, val timestamp: Double, val coords: LocationCoords)
-public data class LocationCoords(
+@ConsistentCopyVisibility
+public data class Location internal constructor(val accessLocation: AccessLocation?, val timestamp: Double, val coords: LocationCoords)
+
+@ConsistentCopyVisibility
+public data class LocationCoords internal constructor(
     val latitude: Double,
     val longitude: Double,
     val altitude: Double,

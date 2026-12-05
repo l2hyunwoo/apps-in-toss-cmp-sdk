@@ -28,5 +28,8 @@ public class ContactsApi internal constructor(private val client: AppsInTossClie
     }
 }
 
-public data class ContactEntity(val name: String, val phoneNumber: String)
-public data class ContactResult(val result: List<ContactEntity>, val nextOffset: Int?, val done: Boolean)
+@ConsistentCopyVisibility
+public data class ContactEntity internal constructor(val name: String, val phoneNumber: String)
+
+@ConsistentCopyVisibility
+public data class ContactResult internal constructor(val result: List<ContactEntity>, val nextOffset: Int?, val done: Boolean)

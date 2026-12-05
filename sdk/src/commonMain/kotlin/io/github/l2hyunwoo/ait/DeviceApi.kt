@@ -86,7 +86,8 @@ public enum class HapticType(internal val wire: String) {
 }
 
 /** [DeviceApi.getFoldableDisplayInfo]의 결과다. */
-public data class FoldableDisplayInfo(
+@ConsistentCopyVisibility
+public data class FoldableDisplayInfo internal constructor(
     /** 폴더블 디스플레이를 감지하면 true다. */
     val isFoldableDisplay: Boolean,
     /** 조회 시점의 힌지 상태다. */
@@ -94,7 +95,8 @@ public data class FoldableDisplayInfo(
 )
 
 /** 힌지 각도와 기기가 접힌 정도다. */
-public data class HingeState(
+@ConsistentCopyVisibility
+public data class HingeState internal constructor(
     /** 힌지 상태를 감지할 수 있으면 true다. */
     val available: Boolean,
     /** 힌지 각도(라디안)다. 알 수 없으면 null이다. */

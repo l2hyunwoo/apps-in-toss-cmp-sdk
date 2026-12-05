@@ -147,12 +147,23 @@ public sealed interface BannerEvent {
     public val slotId: String
     public val adGroupId: String
 
-    public data class Rendered(override val slotId: String, override val adGroupId: String, val creativeId: String, val requestId: String) : BannerEvent
-    public data class Viewable(override val slotId: String, override val adGroupId: String, val creativeId: String, val requestId: String) : BannerEvent
-    public data class Clicked(override val slotId: String, override val adGroupId: String, val creativeId: String, val requestId: String) : BannerEvent
-    public data class Impression(override val slotId: String, override val adGroupId: String, val creativeId: String, val requestId: String) : BannerEvent
-    public data class FailedToRender(override val slotId: String, override val adGroupId: String, val errorCode: Int) : BannerEvent
-    public data class NoFill(override val slotId: String, override val adGroupId: String) : BannerEvent
+    @ConsistentCopyVisibility
+    public data class Rendered internal constructor(override val slotId: String, override val adGroupId: String, val creativeId: String, val requestId: String) : BannerEvent
+
+    @ConsistentCopyVisibility
+    public data class Viewable internal constructor(override val slotId: String, override val adGroupId: String, val creativeId: String, val requestId: String) : BannerEvent
+
+    @ConsistentCopyVisibility
+    public data class Clicked internal constructor(override val slotId: String, override val adGroupId: String, val creativeId: String, val requestId: String) : BannerEvent
+
+    @ConsistentCopyVisibility
+    public data class Impression internal constructor(override val slotId: String, override val adGroupId: String, val creativeId: String, val requestId: String) : BannerEvent
+
+    @ConsistentCopyVisibility
+    public data class FailedToRender internal constructor(override val slotId: String, override val adGroupId: String, val errorCode: Int) : BannerEvent
+
+    @ConsistentCopyVisibility
+    public data class NoFill internal constructor(override val slotId: String, override val adGroupId: String) : BannerEvent
 }
 
 public sealed interface FullScreenAdEvent {
@@ -162,12 +173,19 @@ public sealed interface FullScreenAdEvent {
     public data object Clicked : FullScreenAdEvent
     public data object Dismissed : FullScreenAdEvent
     public data object FailedToShow : FullScreenAdEvent
-    public data class UserEarnedReward(val unitType: String, val unitAmount: Double) : FullScreenAdEvent
+
+    @ConsistentCopyVisibility
+    public data class UserEarnedReward internal constructor(val unitType: String, val unitAmount: Double) : FullScreenAdEvent
 }
 
-public data class AdMobLoadResult(val adGroupId: String, val adUnitId: String, val responseInfo: AdMobResponseInfo)
-public data class AdMobResponseInfo(val adNetworkInfoArray: List<AdNetworkInfo>, val loadedAdNetworkInfo: AdNetworkInfo?, val responseId: String?)
-public data class AdNetworkInfo(
+@ConsistentCopyVisibility
+public data class AdMobLoadResult internal constructor(val adGroupId: String, val adUnitId: String, val responseInfo: AdMobResponseInfo)
+
+@ConsistentCopyVisibility
+public data class AdMobResponseInfo internal constructor(val adNetworkInfoArray: List<AdNetworkInfo>, val loadedAdNetworkInfo: AdNetworkInfo?, val responseId: String?)
+
+@ConsistentCopyVisibility
+public data class AdNetworkInfo internal constructor(
     val adSourceId: String,
     val adSourceName: String,
     val adSourceInstanceId: String,

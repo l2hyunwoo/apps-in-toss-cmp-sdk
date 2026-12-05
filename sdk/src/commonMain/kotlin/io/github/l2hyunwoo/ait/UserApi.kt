@@ -65,12 +65,16 @@ public class UserApi internal constructor(private val client: AppsInTossClient) 
 }
 
 /** [expiresIn]초가 지나기 전에 [code]를 서버로 보낸다. 한 번만 쓸 수 있다. */
-public data class AnonymousKeyAuthCode(val code: String, val expiresIn: Int)
+@ConsistentCopyVisibility
+public data class AnonymousKeyAuthCode internal constructor(val code: String, val expiresIn: Int)
 
 public sealed interface ConsentedDataResult {
     /** 키는 `USER_NAME` 같은 공식 `ConsentedUserDataKey` 이름이다. 값이 없는 항목은 빠진다. */
-    public data class Consented(val data: Map<String, String>) : ConsentedDataResult
-    public data class Failed(val code: ConsentedDataError) : ConsentedDataResult
+    @ConsistentCopyVisibility
+    public data class Consented internal constructor(val data: Map<String, String>) : ConsentedDataResult
+
+    @ConsistentCopyVisibility
+    public data class Failed internal constructor(val code: ConsentedDataError) : ConsentedDataResult
 }
 
 public enum class ConsentedDataError {
@@ -83,7 +87,8 @@ public enum class ConsentedDataError {
     CONSENTED_USER_DATA_INVALID_DATA,
 }
 
-public data class DeclaredAgeRange(
+@ConsistentCopyVisibility
+public data class DeclaredAgeRange internal constructor(
     val status: DeclaredAgeRangeStatus,
     val lowerBound: Int?,
     val upperBound: Int?,

@@ -60,8 +60,11 @@ public class MediaApi internal constructor(private val client: AppsInTossClient)
     private fun JsonObject.image() = ImageResponse(string("id"), string("dataUri"))
 }
 
-public data class ImageResponse(val id: String, val dataUri: String)
-public data class AlbumItemResponse(val id: String, val dataUri: String, val type: AlbumItemType)
+@ConsistentCopyVisibility
+public data class ImageResponse internal constructor(val id: String, val dataUri: String)
+
+@ConsistentCopyVisibility
+public data class AlbumItemResponse internal constructor(val id: String, val dataUri: String, val type: AlbumItemType)
 public enum class AlbumItemType {
     PHOTO,
     VIDEO,

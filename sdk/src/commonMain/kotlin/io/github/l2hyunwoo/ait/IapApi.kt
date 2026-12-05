@@ -138,8 +138,11 @@ private fun JsonObject.toProduct(): IapProduct {
 }
 
 public sealed interface PurchaseResult {
-    public data class Success(val order: PurchaseOrder) : PurchaseResult
-    public data class Failure(val error: PurchaseError) : PurchaseResult
+    @ConsistentCopyVisibility
+    public data class Success internal constructor(val order: PurchaseOrder) : PurchaseResult
+
+    @ConsistentCopyVisibility
+    public data class Failure internal constructor(val error: PurchaseError) : PurchaseResult
 }
 
 /** 문서화된 주문 오류 코드다. [PRODUCT_NOT_GRANTED_BY_PARTNER]는 지급이 false이거나 실패한 뒤에 온다. */
@@ -157,7 +160,8 @@ public enum class PurchaseError {
     PRODUCT_NOT_GRANTED_BY_PARTNER,
 }
 
-public data class PurchaseOrder(
+@ConsistentCopyVisibility
+public data class PurchaseOrder internal constructor(
     val orderId: String,
     val displayName: String,
     val displayAmount: String,
@@ -193,7 +197,8 @@ public enum class IapOfferType {
 }
 
 /** [renewalCycle]은 [IapProductType.SUBSCRIPTION]에서만 값이 있다. */
-public data class IapProduct(
+@ConsistentCopyVisibility
+public data class IapProduct internal constructor(
     val sku: String,
     val type: IapProductType,
     val displayName: String,
@@ -205,9 +210,11 @@ public data class IapProduct(
 )
 
 /** [IapOfferType.FREE_TRIAL]에서는 [displayAmount]가 null이다. */
-public data class IapOffer(val type: IapOfferType, val offerId: String, val period: String, val displayAmount: String?)
+@ConsistentCopyVisibility
+public data class IapOffer internal constructor(val type: IapOfferType, val offerId: String, val period: String, val displayAmount: String?)
 
-public data class PendingOrder(val orderId: String, val sku: String, val paymentCompletedDate: String)
+@ConsistentCopyVisibility
+public data class PendingOrder internal constructor(val orderId: String, val sku: String, val paymentCompletedDate: String)
 
 public enum class OrderStatus {
     COMPLETED,
@@ -216,11 +223,16 @@ public enum class OrderStatus {
     /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
     UNKNOWN,
 }
-public data class CompletedOrRefundedOrder(val orderId: String, val sku: String, val status: OrderStatus, val date: String)
-public data class CompletedOrRefundedOrders(val hasNext: Boolean, val nextKey: String?, val orders: List<CompletedOrRefundedOrder>)
+
+@ConsistentCopyVisibility
+public data class CompletedOrRefundedOrder internal constructor(val orderId: String, val sku: String, val status: OrderStatus, val date: String)
+
+@ConsistentCopyVisibility
+public data class CompletedOrRefundedOrders internal constructor(val hasNext: Boolean, val nextKey: String?, val orders: List<CompletedOrRefundedOrder>)
 
 /** 공식 타입이 문서에 없는 값도 허용하므로 [status]는 문자열로 둔다. */
-public data class SubscriptionInfo(
+@ConsistentCopyVisibility
+public data class SubscriptionInfo internal constructor(
     val catalogId: Long,
     val status: String,
     val expiresAt: String?,

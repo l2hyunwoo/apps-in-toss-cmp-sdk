@@ -40,11 +40,13 @@ public class GameApi internal constructor(private val client: AppsInTossClient) 
 }
 
 public sealed interface GameProfile {
-    public data class Found(val nickname: String, val profileImageUri: String) : GameProfile
+    @ConsistentCopyVisibility
+    public data class Found internal constructor(val nickname: String, val profileImageUri: String) : GameProfile
     public data object NotFound : GameProfile
 
     /** 이 SDK가 모르는 공식 [statusCode]다. 공식 SDK가 새 상태를 추가하면 받을 수 있다. */
-    public data class Unknown(val statusCode: String) : GameProfile
+    @ConsistentCopyVisibility
+    public data class Unknown internal constructor(val statusCode: String) : GameProfile
 }
 
 public enum class LeaderboardSubmitResult {

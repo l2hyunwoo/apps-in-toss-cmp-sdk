@@ -8,6 +8,7 @@ import kotlinx.coroutines.test.*
 import kotlinx.serialization.json.*
 
 /** 가짜 bridge다. 호출을 기록하고, 테스트가 호출을 완료하거나 stream 이벤트를 넣게 한다. */
+@OptIn(AppsInTossTransportApi::class)
 internal class FakeTransport(override val host: RuntimeHost = RuntimeHost.SANDBOX) : AppsInTossTransport {
     val calls = mutableListOf<Pair<String, String>>()
     var reply: String? = "null"

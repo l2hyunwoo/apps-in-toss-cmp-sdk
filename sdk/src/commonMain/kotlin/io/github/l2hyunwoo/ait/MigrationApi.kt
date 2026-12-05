@@ -17,9 +17,11 @@ public class MigrationApi internal constructor(private val client: AppsInTossCli
     }
 }
 
-public data class OriginStorage(val previous: OriginStorageDump, val current: OriginStorageDump)
+@ConsistentCopyVisibility
+public data class OriginStorage internal constructor(val previous: OriginStorageDump, val current: OriginStorageDump)
 
-public data class OriginStorageDump(
+@ConsistentCopyVisibility
+public data class OriginStorageDump internal constructor(
     val origin: String,
     val localStorage: Map<String, String?>,
     val indexedDB: List<IndexedDbDatabase>,
@@ -27,10 +29,12 @@ public data class OriginStorageDump(
     val errors: List<OriginStorageError>,
 )
 
-public data class IndexedDbDatabase(val name: String, val version: Long, val objectStores: List<IndexedDbObjectStore>)
+@ConsistentCopyVisibility
+public data class IndexedDbDatabase internal constructor(val name: String, val version: Long, val objectStores: List<IndexedDbObjectStore>)
 
 /** [keyPathJson]은 key path(문자열 또는 배열)의 JSON 텍스트이고, out-of-line key이면 null이다. */
-public data class IndexedDbObjectStore(
+@ConsistentCopyVisibility
+public data class IndexedDbObjectStore internal constructor(
     val name: String,
     val keyPathJson: String?,
     val autoIncrement: Boolean,
@@ -38,18 +42,23 @@ public data class IndexedDbObjectStore(
     val records: List<IndexedDbRecord>,
 )
 
-public data class IndexedDbIndex(val name: String, val keyPathJson: String, val multiEntry: Boolean, val unique: Boolean)
+@ConsistentCopyVisibility
+public data class IndexedDbIndex internal constructor(val name: String, val keyPathJson: String, val multiEntry: Boolean, val unique: Boolean)
 
 /** 키와 값은 JSON 텍스트다. 앱의 타입으로 디코딩한다. */
-public data class IndexedDbRecord(val keyJson: String, val primaryKeyJson: String, val valueJson: String)
+@ConsistentCopyVisibility
+public data class IndexedDbRecord internal constructor(val keyJson: String, val primaryKeyJson: String, val valueJson: String)
 
-public data class OpfsSnapshot(val directories: List<String>, val files: List<OpfsFile>)
+@ConsistentCopyVisibility
+public data class OpfsSnapshot internal constructor(val directories: List<String>, val files: List<OpfsFile>)
 
 /** [data]는 base64로 된 파일 내용이다. [lastModified]는 Unix epoch 밀리초다. */
-public data class OpfsFile(val path: String, val type: String, val lastModified: Long, val data: String)
+@ConsistentCopyVisibility
+public data class OpfsFile internal constructor(val path: String, val type: String, val lastModified: Long, val data: String)
 
 /** [storage]는 `localStorage`, `indexedDB`, `opfs` 중 하나다. */
-public data class OriginStorageError(val storage: String, val message: String)
+@ConsistentCopyVisibility
+public data class OriginStorageError internal constructor(val storage: String, val message: String)
 
 private fun JsonObject.toDump(): OriginStorageDump {
     val opfs = getValue("opfs").jsonObject
