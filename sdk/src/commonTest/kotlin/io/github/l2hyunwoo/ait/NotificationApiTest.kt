@@ -18,7 +18,7 @@ class NotificationApiTest {
     }
 
     @Test fun `동의 요청은 잘못된 입력과 이벤트를 거부한다`() = runTest {
-        val t = FakeTransport().apply { streamStarted = { onEvent("""{"type":"maybe"}""") } }
+        val t = FakeTransport().apply { streamStarted = { onEvent("""{"type":1}""") } }
         val c = AppsInTossClient(t)
         assertFailsWith<IllegalArgumentException> { c.notification.requestAgreement(" ") }
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.notification.requestAgreement("t") }.code)

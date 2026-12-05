@@ -21,11 +21,11 @@ class PermissionsApiTest {
     @Test fun `형식이 잘못된 상태를 거부한다`() = runTest {
         val t = FakeTransport()
         val c = AppsInTossClient(t)
-        for (reply in listOf("\"notDetermined\"", "\"ALLOWED\"", "1")) {
+        for (reply in listOf("1", "null")) {
             t.reply = reply
             assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.permissions.requestPermission(Permission.CAMERA) }.code)
         }
-        t.reply = "\"granted\""
+        t.reply = "true"
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.permissions.getPermission(Permission.CAMERA) }.code)
     }
 }

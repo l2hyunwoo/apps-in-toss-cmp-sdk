@@ -1,6 +1,7 @@
 public final class io/github/l2hyunwoo/ait/AccessLocation : java/lang/Enum {
 	public static final field COARSE Lio/github/l2hyunwoo/ait/AccessLocation;
 	public static final field FINE Lio/github/l2hyunwoo/ait/AccessLocation;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/AccessLocation;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/AccessLocation;
 	public static fun values ()[Lio/github/l2hyunwoo/ait/AccessLocation;
@@ -98,6 +99,7 @@ public final class io/github/l2hyunwoo/ait/AlbumItemResponse {
 
 public final class io/github/l2hyunwoo/ait/AlbumItemType : java/lang/Enum {
 	public static final field PHOTO Lio/github/l2hyunwoo/ait/AlbumItemType;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/AlbumItemType;
 	public static final field VIDEO Lio/github/l2hyunwoo/ait/AlbumItemType;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/AlbumItemType;
@@ -130,6 +132,7 @@ public final class io/github/l2hyunwoo/ait/AnonymousKeyAuthCode {
 
 public final class io/github/l2hyunwoo/ait/AppUpdateDialogResult : java/lang/Enum {
 	public static final field CLOSE Lio/github/l2hyunwoo/ait/AppUpdateDialogResult;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/AppUpdateDialogResult;
 	public static final field UPDATE Lio/github/l2hyunwoo/ait/AppUpdateDialogResult;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/AppUpdateDialogResult;
@@ -534,6 +537,7 @@ public final class io/github/l2hyunwoo/ait/DeclaredAgeRangeStatus : java/lang/En
 	public static final field INVALID_REQUEST Lio/github/l2hyunwoo/ait/DeclaredAgeRangeStatus;
 	public static final field NOT_AVAILABLE Lio/github/l2hyunwoo/ait/DeclaredAgeRangeStatus;
 	public static final field SHARING Lio/github/l2hyunwoo/ait/DeclaredAgeRangeStatus;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/DeclaredAgeRangeStatus;
 	public static final field UNSUPPORTED_OS Lio/github/l2hyunwoo/ait/DeclaredAgeRangeStatus;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/DeclaredAgeRangeStatus;
@@ -560,6 +564,7 @@ public final class io/github/l2hyunwoo/ait/DeviceOrientation : java/lang/Enum {
 public final class io/github/l2hyunwoo/ait/DeviceOs : java/lang/Enum {
 	public static final field ANDROID Lio/github/l2hyunwoo/ait/DeviceOs;
 	public static final field IOS Lio/github/l2hyunwoo/ait/DeviceOs;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/DeviceOs;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/DeviceOs;
 	public static fun values ()[Lio/github/l2hyunwoo/ait/DeviceOs;
@@ -700,6 +705,17 @@ public final class io/github/l2hyunwoo/ait/GameProfile$NotFound : io/github/l2hy
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class io/github/l2hyunwoo/ait/GameProfile$Unknown : io/github/l2hyunwoo/ait/GameProfile {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/GameProfile$Unknown;
+	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/GameProfile$Unknown;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/GameProfile$Unknown;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStatusCode ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class io/github/l2hyunwoo/ait/HapticType : java/lang/Enum {
 	public static final field BASIC_MEDIUM Lio/github/l2hyunwoo/ait/HapticType;
 	public static final field BASIC_WEAK Lio/github/l2hyunwoo/ait/HapticType;
@@ -802,6 +818,7 @@ public final class io/github/l2hyunwoo/ait/IapOfferType : java/lang/Enum {
 	public static final field FREE_TRIAL Lio/github/l2hyunwoo/ait/IapOfferType;
 	public static final field NEW_SUBSCRIPTION Lio/github/l2hyunwoo/ait/IapOfferType;
 	public static final field RETURNING Lio/github/l2hyunwoo/ait/IapOfferType;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/IapOfferType;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/IapOfferType;
 	public static fun values ()[Lio/github/l2hyunwoo/ait/IapOfferType;
@@ -836,6 +853,7 @@ public final class io/github/l2hyunwoo/ait/IapProductType : java/lang/Enum {
 	public static final field CONSUMABLE Lio/github/l2hyunwoo/ait/IapProductType;
 	public static final field NON_CONSUMABLE Lio/github/l2hyunwoo/ait/IapProductType;
 	public static final field SUBSCRIPTION Lio/github/l2hyunwoo/ait/IapProductType;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/IapProductType;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/IapProductType;
 	public static fun values ()[Lio/github/l2hyunwoo/ait/IapProductType;
@@ -924,6 +942,7 @@ public final class io/github/l2hyunwoo/ait/LeaderboardSubmitResult : java/lang/E
 	public static final field LEADERBOARD_NOT_FOUND Lio/github/l2hyunwoo/ait/LeaderboardSubmitResult;
 	public static final field PROFILE_NOT_FOUND Lio/github/l2hyunwoo/ait/LeaderboardSubmitResult;
 	public static final field SUCCESS Lio/github/l2hyunwoo/ait/LeaderboardSubmitResult;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/LeaderboardSubmitResult;
 	public static final field UNPARSABLE_SCORE Lio/github/l2hyunwoo/ait/LeaderboardSubmitResult;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/LeaderboardSubmitResult;
@@ -1054,6 +1073,7 @@ public final class io/github/l2hyunwoo/ait/NotificationAgreementResult : java/la
 	public static final field AGREEMENT_REJECTED Lio/github/l2hyunwoo/ait/NotificationAgreementResult;
 	public static final field ALREADY_AGREED Lio/github/l2hyunwoo/ait/NotificationAgreementResult;
 	public static final field NEW_AGREEMENT Lio/github/l2hyunwoo/ait/NotificationAgreementResult;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/NotificationAgreementResult;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/NotificationAgreementResult;
 	public static fun values ()[Lio/github/l2hyunwoo/ait/NotificationAgreementResult;
@@ -1066,6 +1086,7 @@ public final class io/github/l2hyunwoo/ait/NotificationApi {
 public final class io/github/l2hyunwoo/ait/OperationalEnvironment : java/lang/Enum {
 	public static final field SANDBOX Lio/github/l2hyunwoo/ait/OperationalEnvironment;
 	public static final field TOSS Lio/github/l2hyunwoo/ait/OperationalEnvironment;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/OperationalEnvironment;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/OperationalEnvironment;
 	public static fun values ()[Lio/github/l2hyunwoo/ait/OperationalEnvironment;
@@ -1104,6 +1125,7 @@ public final class io/github/l2hyunwoo/ait/OpfsSnapshot {
 public final class io/github/l2hyunwoo/ait/OrderStatus : java/lang/Enum {
 	public static final field COMPLETED Lio/github/l2hyunwoo/ait/OrderStatus;
 	public static final field REFUNDED Lio/github/l2hyunwoo/ait/OrderStatus;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/OrderStatus;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/OrderStatus;
 	public static fun values ()[Lio/github/l2hyunwoo/ait/OrderStatus;
@@ -1187,6 +1209,7 @@ public final class io/github/l2hyunwoo/ait/Permission : java/lang/Enum {
 public final class io/github/l2hyunwoo/ait/PermissionDialogResult : java/lang/Enum {
 	public static final field ALLOWED Lio/github/l2hyunwoo/ait/PermissionDialogResult;
 	public static final field DENIED Lio/github/l2hyunwoo/ait/PermissionDialogResult;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/PermissionDialogResult;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/PermissionDialogResult;
 	public static fun values ()[Lio/github/l2hyunwoo/ait/PermissionDialogResult;
@@ -1217,6 +1240,7 @@ public final class io/github/l2hyunwoo/ait/PermissionStatus : java/lang/Enum {
 	public static final field ALLOWED Lio/github/l2hyunwoo/ait/PermissionStatus;
 	public static final field DENIED Lio/github/l2hyunwoo/ait/PermissionStatus;
 	public static final field NOT_DETERMINED Lio/github/l2hyunwoo/ait/PermissionStatus;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/PermissionStatus;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/PermissionStatus;
 	public static fun values ()[Lio/github/l2hyunwoo/ait/PermissionStatus;
@@ -1324,6 +1348,7 @@ public final class io/github/l2hyunwoo/ait/PurchaseResult$Success : io/github/l2
 
 public final class io/github/l2hyunwoo/ait/RenewalCycle : java/lang/Enum {
 	public static final field MONTHLY Lio/github/l2hyunwoo/ait/RenewalCycle;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/RenewalCycle;
 	public static final field WEEKLY Lio/github/l2hyunwoo/ait/RenewalCycle;
 	public static final field YEARLY Lio/github/l2hyunwoo/ait/RenewalCycle;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;

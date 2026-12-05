@@ -50,7 +50,7 @@ public class UserApi internal constructor(private val client: AppsInTossClient) 
         return decode("declared age range") {
             val obj = Json.parseToJsonElement(result).jsonObject
             DeclaredAgeRange(
-                status = DeclaredAgeRangeStatus.valueOf(obj.string("status")),
+                status = DeclaredAgeRangeStatus.entries.decodeOr(DeclaredAgeRangeStatus.UNKNOWN, obj.string("status")),
                 lowerBound = obj.optional("lowerBound")?.int,
                 upperBound = obj.optional("upperBound")?.int,
                 ageRangeDeclaration = obj.optional("ageRangeDeclaration")?.also { require(it.isString) }?.content,
@@ -93,4 +93,14 @@ public data class DeclaredAgeRange(
     val errorCode: String?,
 )
 
-public enum class DeclaredAgeRangeStatus { SHARING, DECLINED_SHARING, UNSUPPORTED_OS, NOT_AVAILABLE, INVALID_REQUEST, FAILED }
+public enum class DeclaredAgeRangeStatus {
+    SHARING,
+    DECLINED_SHARING,
+    UNSUPPORTED_OS,
+    NOT_AVAILABLE,
+    INVALID_REQUEST,
+    FAILED,
+
+    /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
+    UNKNOWN,
+}

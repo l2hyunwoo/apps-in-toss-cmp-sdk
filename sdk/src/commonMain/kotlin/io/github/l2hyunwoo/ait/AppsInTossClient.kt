@@ -168,4 +168,7 @@ internal inline fun <T> decode(name: String, block: () -> T): T = try {
     throw AppsInTossException(ErrorCode.INVALID_RESPONSE, "Invalid $name response")
 }
 
+/** 공식 문자열 값은 버전마다 늘 수 있으므로 모르는 값은 예외 대신 [unknown]으로 받는다. */
+internal fun <E : Enum<E>> Iterable<E>.decodeOr(unknown: E, value: String, wire: (E) -> String = { it.name }): E = firstOrNull { it != unknown && wire(it) == value } ?: unknown
+
 internal fun JsonObject.string(key: String): String = getValue(key).jsonPrimitive.also { require(it.isString) }.content

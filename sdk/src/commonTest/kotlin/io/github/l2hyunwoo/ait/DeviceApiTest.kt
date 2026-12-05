@@ -26,7 +26,7 @@ class DeviceApiTest {
     }
 
     @Test fun `형식이 잘못된 값은 INVALID_RESPONSE다`() = runTest {
-        transport.reply = "\"windows\""
+        transport.reply = "1"
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { device.os() }.code)
         transport.reply = "1"
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { device.locale() }.code)

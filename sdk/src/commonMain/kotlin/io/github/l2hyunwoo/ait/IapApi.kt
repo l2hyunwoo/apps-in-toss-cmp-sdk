@@ -60,7 +60,7 @@ public class IapApi internal constructor(private val client: AppsInTossClient) {
                 nextKey = obj.optionalString("nextKey"),
                 orders = obj.getValue("orders").jsonArray.map {
                     val order = it.jsonObject
-                    CompletedOrRefundedOrder(order.string("orderId"), order.string("sku"), OrderStatus.valueOf(order.string("status")), order.string("date"))
+                    CompletedOrRefundedOrder(order.string("orderId"), order.string("sku"), OrderStatus.entries.decodeOr(OrderStatus.UNKNOWN, order.string("status")), order.string("date"))
                 },
             )
         }
@@ -115,7 +115,7 @@ private fun JsonObject.toOrder() = PurchaseOrder(
 )
 
 private fun JsonObject.toProduct(): IapProduct {
-    val type = IapProductType.valueOf(string("type"))
+    val type = IapProductType.entries.decodeOr(IapProductType.UNKNOWN, string("type"))
     return IapProduct(
         sku = string("sku"),
         type = type,
@@ -123,11 +123,16 @@ private fun JsonObject.toProduct(): IapProduct {
         displayAmount = string("displayAmount"),
         iconUrl = string("iconUrl"),
         description = string("description"),
-        renewalCycle = if (type == IapProductType.SUBSCRIPTION) RenewalCycle.valueOf(string("renewalCycle")) else null,
+        renewalCycle = if (type == IapProductType.SUBSCRIPTION) RenewalCycle.entries.decodeOr(RenewalCycle.UNKNOWN, string("renewalCycle")) else null,
         offers = this["offers"]?.takeUnless { it is JsonNull }?.jsonArray?.map {
             val offer = it.jsonObject
-            val offerType = IapOfferType.valueOf(offer.string("type"))
-            IapOffer(offerType, offer.string("offerId"), offer.string("period"), if (offerType == IapOfferType.FREE_TRIAL) null else offer.string("displayAmount"))
+            val offerType = IapOfferType.entries.decodeOr(IapOfferType.UNKNOWN, offer.string("type"))
+            val displayAmount = when (offerType) {
+                IapOfferType.FREE_TRIAL -> null
+                IapOfferType.UNKNOWN -> offer.optionalString("displayAmount")
+                else -> offer.string("displayAmount")
+            }
+            IapOffer(offerType, offer.string("offerId"), offer.string("period"), displayAmount)
         }.orEmpty(),
     )
 }
@@ -162,9 +167,30 @@ public data class PurchaseOrder(
     val miniAppIconUrl: String?,
 )
 
-public enum class IapProductType { CONSUMABLE, NON_CONSUMABLE, SUBSCRIPTION }
-public enum class RenewalCycle { WEEKLY, MONTHLY, YEARLY }
-public enum class IapOfferType { FREE_TRIAL, NEW_SUBSCRIPTION, RETURNING }
+public enum class IapProductType {
+    CONSUMABLE,
+    NON_CONSUMABLE,
+    SUBSCRIPTION,
+
+    /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
+    UNKNOWN,
+}
+public enum class RenewalCycle {
+    WEEKLY,
+    MONTHLY,
+    YEARLY,
+
+    /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
+    UNKNOWN,
+}
+public enum class IapOfferType {
+    FREE_TRIAL,
+    NEW_SUBSCRIPTION,
+    RETURNING,
+
+    /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
+    UNKNOWN,
+}
 
 /** [renewalCycle]은 [IapProductType.SUBSCRIPTION]에서만 값이 있다. */
 public data class IapProduct(
@@ -183,7 +209,13 @@ public data class IapOffer(val type: IapOfferType, val offerId: String, val peri
 
 public data class PendingOrder(val orderId: String, val sku: String, val paymentCompletedDate: String)
 
-public enum class OrderStatus { COMPLETED, REFUNDED }
+public enum class OrderStatus {
+    COMPLETED,
+    REFUNDED,
+
+    /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
+    UNKNOWN,
+}
 public data class CompletedOrRefundedOrder(val orderId: String, val sku: String, val status: OrderStatus, val date: String)
 public data class CompletedOrRefundedOrders(val hasNext: Boolean, val nextKey: String?, val orders: List<CompletedOrRefundedOrder>)
 

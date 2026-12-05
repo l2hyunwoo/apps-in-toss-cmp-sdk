@@ -44,20 +44,26 @@ public enum class PermissionStatus(private val wire: String) {
     NOT_DETERMINED("notDetermined"),
     DENIED("denied"),
     ALLOWED("allowed"),
+
+    /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
+    UNKNOWN("unknown"),
     ;
 
     internal companion object {
-        fun decode(value: JsonPrimitive) = entries.first { value.isString && it.wire == value.content }
+        fun decode(value: JsonPrimitive) = entries.decodeOr(UNKNOWN, value.also { require(it.isString) }.content) { it.wire }
     }
 }
 
 public enum class PermissionDialogResult {
     ALLOWED,
     DENIED,
+
+    /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
+    UNKNOWN,
     ;
 
     internal companion object {
-        fun decode(value: JsonPrimitive) = entries.first { value.isString && it.name.lowercase() == value.content }
+        fun decode(value: JsonPrimitive) = entries.decodeOr(UNKNOWN, value.also { require(it.isString) }.content) { it.name.lowercase() }
     }
 }
 

@@ -16,7 +16,7 @@ public class DeviceApi internal constructor(private val client: AppsInTossClient
     /** [Capability.DEVICE_INFO]가 필요하다. */
     public suspend fun os(): DeviceOs {
         val os = value("os")
-        return decode("device os") { DeviceOs.entries.first { it.wire == os } }
+        return decode("device os") { DeviceOs.entries.decodeOr(DeviceOs.UNKNOWN, os) { it.wire } }
     }
 
     /** [url]을 기기의 기본 브라우저나 맞는 앱에서 연다. [Capability.OPEN_URL]가 필요하다. */
@@ -64,7 +64,13 @@ public class DeviceApi internal constructor(private val client: AppsInTossClient
     }
 }
 
-public enum class DeviceOs(internal val wire: String) { IOS("ios"), ANDROID("android") }
+public enum class DeviceOs(internal val wire: String) {
+    IOS("ios"),
+    ANDROID("android"),
+
+    /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
+    UNKNOWN("unknown"),
+}
 
 public enum class HapticType(internal val wire: String) {
     TICK_WEAK("tickWeak"),

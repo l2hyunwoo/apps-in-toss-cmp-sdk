@@ -35,7 +35,7 @@ public class LocationApi internal constructor(private val client: AppsInTossClie
     private fun JsonObject.location(): Location {
         val coords = getValue("coords").jsonObject
         return Location(
-            accessLocation = (this["accessLocation"] as? JsonPrimitive)?.takeUnless { it is JsonNull }?.let { AccessLocation.valueOf(it.also { p -> require(p.isString) }.content) },
+            accessLocation = (this["accessLocation"] as? JsonPrimitive)?.takeUnless { it is JsonNull }?.let { AccessLocation.entries.decodeOr(AccessLocation.UNKNOWN, it.also { p -> require(p.isString) }.content) },
             timestamp = number("timestamp"),
             coords = LocationCoords(
                 latitude = coords.number("latitude"),
@@ -75,4 +75,10 @@ public data class LocationCoords(
     val altitudeAccuracy: Double,
     val heading: Double,
 )
-public enum class AccessLocation { FINE, COARSE }
+public enum class AccessLocation {
+    FINE,
+    COARSE,
+
+    /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
+    UNKNOWN,
+}
