@@ -1,4 +1,8 @@
 {
+  "Device.getFoldableDisplayInfo": {
+    "bridge": "foldableDisplayInfo",
+    "capability": "FOLDABLE_DISPLAY"
+  },
   "Device.locale": {
     "bridge": "deviceValue",
     "capability": "DEVICE_INFO"
@@ -10,6 +14,10 @@
   "Device.os": {
     "bridge": "deviceValue",
     "capability": "DEVICE_INFO"
+  },
+  "Device.subscribeHingeState": {
+    "bridge": "hingeStates",
+    "capability": "HINGE_STATE"
   },
   "Device.triggerHaptic": {
     "bridge": "haptic",

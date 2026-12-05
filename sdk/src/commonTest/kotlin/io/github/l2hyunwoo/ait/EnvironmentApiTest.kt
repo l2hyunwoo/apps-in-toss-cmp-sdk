@@ -52,4 +52,25 @@ class EnvironmentApiTest {
         assertFailsWith<IllegalArgumentException> { environment.isMinVersionSupported("5.0.0", "sometimes") }
         assertTrue(transport.calls.isEmpty())
     }
+
+    @Test fun `업데이트 다이얼로그는 넘긴 옵션만 보내고 결과를 디코딩한다`() = runTest {
+        transport.reply = "\"update\""
+        assertEquals(AppUpdateDialogResult.UPDATE, environment.openAppUpdateDialog())
+        transport.reply = "\"close\""
+        assertEquals(AppUpdateDialogResult.CLOSE, environment.openAppUpdateDialog("새 버전", "업데이트해 주세요", closeOnDimmerClick = false))
+        assertEquals(
+            listOf(
+                "appUpdateDialog" to "{}",
+                "appUpdateDialog" to """{"title":"새 버전","description":"업데이트해 주세요","closeOnDimmerClick":false}""",
+            ),
+            transport.calls,
+        )
+    }
+
+    @Test fun `업데이트 다이얼로그의 알 수 없는 결과는 INVALID_RESPONSE다`() = runTest {
+        for (reply in listOf("\"later\"", "true", "null")) {
+            transport.reply = reply
+            assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException>(reply) { environment.openAppUpdateDialog() }.code)
+        }
+    }
 }

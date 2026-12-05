@@ -4,6 +4,7 @@ const environment = (settle, extra = {}) => ({
     environment: 'sandbox', deviceId: 'device', groupId: 'group', tossAppVersion: '5.270.0', deploymentId: 'local', initialURL: 'intoss://app',
     getNetworkStatus: async () => settle('WIFI'),
     getServerTime: Object.assign(async () => settle(1767225600000), {isSupported: () => true}),
+    openAppUpdateDialog: async options => settle({options, result: 'update'}),
     ...extra,
   },
   isMinVersionSupported: () => settle(true),
@@ -37,6 +38,13 @@ export default {
     isMinVersionSupported: {payload: {android: '5.0.0', ios: 'always'}, invalid: [{}, {android: '5.0', ios: 'never'}, {android: ['5.0.0'], ios: 'never'}], run: check('isMinVersionSupported', {android: '5.0.0', ios: 'always'}, 'ENVIRONMENT_INFO', true)},
     networkStatus: {payload: {}, run: check('networkStatus', {}, 'NETWORK_STATUS', 'WIFI')},
     serverTime: {payload: {}, run: check('serverTime', {}, 'SERVER_TIME', 1767225600000)},
+    // fake는 받은 옵션을 결과와 함께 돌려준다. 생략한 필드는 공식 옵션에 들어가지 않는다.
+    appUpdateDialog: {
+      payload: {title: '업데이트', closeOnDimmerClick: false},
+      invalid: [{title: 1}, {description: ['x']}, {closeOnDimmerClick: 'no'}],
+      run: check('appUpdateDialog', {title: '업데이트', closeOnDimmerClick: false}, 'APP_UPDATE_DIALOG', {options: {title: '업데이트', closeOnDimmerClick: false}, result: 'update'}),
+    },
   },
   streams: {},
+  absentInMin: ['APP_UPDATE_DIALOG'],
 };

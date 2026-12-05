@@ -43,6 +43,17 @@ final enum class io.github.l2hyunwoo.ait/AlbumItemType : kotlin/Enum<io.github.l
     final fun values(): kotlin/Array<io.github.l2hyunwoo.ait/AlbumItemType> // io.github.l2hyunwoo.ait/AlbumItemType.values|values#static(){}[0]
 }
 
+final enum class io.github.l2hyunwoo.ait/AppUpdateDialogResult : kotlin/Enum<io.github.l2hyunwoo.ait/AppUpdateDialogResult> { // io.github.l2hyunwoo.ait/AppUpdateDialogResult|null[0]
+    enum entry CLOSE // io.github.l2hyunwoo.ait/AppUpdateDialogResult.CLOSE|null[0]
+    enum entry UPDATE // io.github.l2hyunwoo.ait/AppUpdateDialogResult.UPDATE|null[0]
+
+    final val entries // io.github.l2hyunwoo.ait/AppUpdateDialogResult.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.l2hyunwoo.ait/AppUpdateDialogResult> // io.github.l2hyunwoo.ait/AppUpdateDialogResult.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.l2hyunwoo.ait/AppUpdateDialogResult // io.github.l2hyunwoo.ait/AppUpdateDialogResult.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.l2hyunwoo.ait/AppUpdateDialogResult> // io.github.l2hyunwoo.ait/AppUpdateDialogResult.values|values#static(){}[0]
+}
+
 final enum class io.github.l2hyunwoo.ait/BannerTheme : kotlin/Enum<io.github.l2hyunwoo.ait/BannerTheme> { // io.github.l2hyunwoo.ait/BannerTheme|null[0]
     enum entry AUTO // io.github.l2hyunwoo.ait/BannerTheme.AUTO|null[0]
     enum entry DARK // io.github.l2hyunwoo.ait/BannerTheme.DARK|null[0]
@@ -81,6 +92,7 @@ final enum class io.github.l2hyunwoo.ait/Capability : kotlin/Enum<io.github.l2hy
     enum entry ADMOB // io.github.l2hyunwoo.ait/Capability.ADMOB|null[0]
     enum entry ALBUM // io.github.l2hyunwoo.ait/Capability.ALBUM|null[0]
     enum entry ANALYTICS // io.github.l2hyunwoo.ait/Capability.ANALYTICS|null[0]
+    enum entry APP_UPDATE_DIALOG // io.github.l2hyunwoo.ait/Capability.APP_UPDATE_DIALOG|null[0]
     enum entry BANNER_AD // io.github.l2hyunwoo.ait/Capability.BANNER_AD|null[0]
     enum entry CAMERA // io.github.l2hyunwoo.ait/Capability.CAMERA|null[0]
     enum entry CLIPBOARD // io.github.l2hyunwoo.ait/Capability.CLIPBOARD|null[0]
@@ -90,10 +102,12 @@ final enum class io.github.l2hyunwoo.ait/Capability : kotlin/Enum<io.github.l2hy
     enum entry DECLARED_AGE_RANGE // io.github.l2hyunwoo.ait/Capability.DECLARED_AGE_RANGE|null[0]
     enum entry DEVICE_INFO // io.github.l2hyunwoo.ait/Capability.DEVICE_INFO|null[0]
     enum entry ENVIRONMENT_INFO // io.github.l2hyunwoo.ait/Capability.ENVIRONMENT_INFO|null[0]
+    enum entry FOLDABLE_DISPLAY // io.github.l2hyunwoo.ait/Capability.FOLDABLE_DISPLAY|null[0]
     enum entry FULL_SCREEN_AD // io.github.l2hyunwoo.ait/Capability.FULL_SCREEN_AD|null[0]
     enum entry GAME_INFO_OVERLAY // io.github.l2hyunwoo.ait/Capability.GAME_INFO_OVERLAY|null[0]
     enum entry GAME_PROFILE // io.github.l2hyunwoo.ait/Capability.GAME_PROFILE|null[0]
     enum entry HAPTIC // io.github.l2hyunwoo.ait/Capability.HAPTIC|null[0]
+    enum entry HINGE_STATE // io.github.l2hyunwoo.ait/Capability.HINGE_STATE|null[0]
     enum entry HOST_EVENTS // io.github.l2hyunwoo.ait/Capability.HOST_EVENTS|null[0]
     enum entry IAP // io.github.l2hyunwoo.ait/Capability.IAP|null[0]
     enum entry IAP_SUBSCRIPTION // io.github.l2hyunwoo.ait/Capability.IAP_SUBSCRIPTION|null[0]
@@ -223,6 +237,19 @@ final enum class io.github.l2hyunwoo.ait/HapticType : kotlin/Enum<io.github.l2hy
 
     final fun valueOf(kotlin/String): io.github.l2hyunwoo.ait/HapticType // io.github.l2hyunwoo.ait/HapticType.valueOf|valueOf#static(kotlin.String){}[0]
     final fun values(): kotlin/Array<io.github.l2hyunwoo.ait/HapticType> // io.github.l2hyunwoo.ait/HapticType.values|values#static(){}[0]
+}
+
+final enum class io.github.l2hyunwoo.ait/HingeStatus : kotlin/Enum<io.github.l2hyunwoo.ait/HingeStatus> { // io.github.l2hyunwoo.ait/HingeStatus|null[0]
+    enum entry CLOSED // io.github.l2hyunwoo.ait/HingeStatus.CLOSED|null[0]
+    enum entry FULLY_OPEN // io.github.l2hyunwoo.ait/HingeStatus.FULLY_OPEN|null[0]
+    enum entry PARTIALLY_OPEN // io.github.l2hyunwoo.ait/HingeStatus.PARTIALLY_OPEN|null[0]
+    enum entry UNKNOWN // io.github.l2hyunwoo.ait/HingeStatus.UNKNOWN|null[0]
+
+    final val entries // io.github.l2hyunwoo.ait/HingeStatus.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.l2hyunwoo.ait/HingeStatus> // io.github.l2hyunwoo.ait/HingeStatus.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.l2hyunwoo.ait/HingeStatus // io.github.l2hyunwoo.ait/HingeStatus.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.l2hyunwoo.ait/HingeStatus> // io.github.l2hyunwoo.ait/HingeStatus.values|values#static(){}[0]
 }
 
 final enum class io.github.l2hyunwoo.ait/IapOfferType : kotlin/Enum<io.github.l2hyunwoo.ait/IapOfferType> { // io.github.l2hyunwoo.ait/IapOfferType|null[0]
@@ -1134,6 +1161,8 @@ final class io.github.l2hyunwoo.ait/DeclaredAgeRange { // io.github.l2hyunwoo.ai
 }
 
 final class io.github.l2hyunwoo.ait/DeviceApi { // io.github.l2hyunwoo.ait/DeviceApi|null[0]
+    final fun hingeStates(): kotlinx.coroutines.flow/Flow<io.github.l2hyunwoo.ait/HingeState> // io.github.l2hyunwoo.ait/DeviceApi.hingeStates|hingeStates(){}[0]
+    final suspend fun getFoldableDisplayInfo(): io.github.l2hyunwoo.ait/FoldableDisplayInfo // io.github.l2hyunwoo.ait/DeviceApi.getFoldableDisplayInfo|getFoldableDisplayInfo(){}[0]
     final suspend fun locale(): kotlin/String // io.github.l2hyunwoo.ait/DeviceApi.locale|locale(){}[0]
     final suspend fun openURL(kotlin/String) // io.github.l2hyunwoo.ait/DeviceApi.openURL|openURL(kotlin.String){}[0]
     final suspend fun os(): io.github.l2hyunwoo.ait/DeviceOs // io.github.l2hyunwoo.ait/DeviceApi.os|os(){}[0]
@@ -1149,6 +1178,7 @@ final class io.github.l2hyunwoo.ait/EnvironmentApi { // io.github.l2hyunwoo.ait/
     final suspend fun groupId(): kotlin/String // io.github.l2hyunwoo.ait/EnvironmentApi.groupId|groupId(){}[0]
     final suspend fun initialURL(): kotlin/String // io.github.l2hyunwoo.ait/EnvironmentApi.initialURL|initialURL(){}[0]
     final suspend fun isMinVersionSupported(kotlin/String, kotlin/String): kotlin/Boolean // io.github.l2hyunwoo.ait/EnvironmentApi.isMinVersionSupported|isMinVersionSupported(kotlin.String;kotlin.String){}[0]
+    final suspend fun openAppUpdateDialog(kotlin/String? = ..., kotlin/String? = ..., kotlin/Boolean? = ...): io.github.l2hyunwoo.ait/AppUpdateDialogResult // io.github.l2hyunwoo.ait/EnvironmentApi.openAppUpdateDialog|openAppUpdateDialog(kotlin.String?;kotlin.String?;kotlin.Boolean?){}[0]
     final suspend fun tossAppVersion(): kotlin/String // io.github.l2hyunwoo.ait/EnvironmentApi.tossAppVersion|tossAppVersion(){}[0]
 }
 
@@ -1157,11 +1187,46 @@ final class io.github.l2hyunwoo.ait/FileApi { // io.github.l2hyunwoo.ait/FileApi
     final suspend fun saveBase64(kotlin/String, kotlin/String, kotlin/String) // io.github.l2hyunwoo.ait/FileApi.saveBase64|saveBase64(kotlin.String;kotlin.String;kotlin.String){}[0]
 }
 
+final class io.github.l2hyunwoo.ait/FoldableDisplayInfo { // io.github.l2hyunwoo.ait/FoldableDisplayInfo|null[0]
+    constructor <init>(kotlin/Boolean, io.github.l2hyunwoo.ait/HingeState) // io.github.l2hyunwoo.ait/FoldableDisplayInfo.<init>|<init>(kotlin.Boolean;io.github.l2hyunwoo.ait.HingeState){}[0]
+
+    final val hingeState // io.github.l2hyunwoo.ait/FoldableDisplayInfo.hingeState|{}hingeState[0]
+        final fun <get-hingeState>(): io.github.l2hyunwoo.ait/HingeState // io.github.l2hyunwoo.ait/FoldableDisplayInfo.hingeState.<get-hingeState>|<get-hingeState>(){}[0]
+    final val isFoldableDisplay // io.github.l2hyunwoo.ait/FoldableDisplayInfo.isFoldableDisplay|{}isFoldableDisplay[0]
+        final fun <get-isFoldableDisplay>(): kotlin/Boolean // io.github.l2hyunwoo.ait/FoldableDisplayInfo.isFoldableDisplay.<get-isFoldableDisplay>|<get-isFoldableDisplay>(){}[0]
+
+    final fun component1(): kotlin/Boolean // io.github.l2hyunwoo.ait/FoldableDisplayInfo.component1|component1(){}[0]
+    final fun component2(): io.github.l2hyunwoo.ait/HingeState // io.github.l2hyunwoo.ait/FoldableDisplayInfo.component2|component2(){}[0]
+    final fun copy(kotlin/Boolean = ..., io.github.l2hyunwoo.ait/HingeState = ...): io.github.l2hyunwoo.ait/FoldableDisplayInfo // io.github.l2hyunwoo.ait/FoldableDisplayInfo.copy|copy(kotlin.Boolean;io.github.l2hyunwoo.ait.HingeState){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/FoldableDisplayInfo.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/FoldableDisplayInfo.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/FoldableDisplayInfo.toString|toString(){}[0]
+}
+
 final class io.github.l2hyunwoo.ait/GameApi { // io.github.l2hyunwoo.ait/GameApi|null[0]
     final fun subscribeInfoOverlayHidden(): kotlinx.coroutines.flow/Flow<kotlin/Unit> // io.github.l2hyunwoo.ait/GameApi.subscribeInfoOverlayHidden|subscribeInfoOverlayHidden(){}[0]
     final suspend fun getUserProfile(): io.github.l2hyunwoo.ait/GameProfile // io.github.l2hyunwoo.ait/GameApi.getUserProfile|getUserProfile(){}[0]
     final suspend fun openLeaderboard() // io.github.l2hyunwoo.ait/GameApi.openLeaderboard|openLeaderboard(){}[0]
     final suspend fun setLeaderboardScore(kotlin/Double): io.github.l2hyunwoo.ait/LeaderboardSubmitResult // io.github.l2hyunwoo.ait/GameApi.setLeaderboardScore|setLeaderboardScore(kotlin.Double){}[0]
+}
+
+final class io.github.l2hyunwoo.ait/HingeState { // io.github.l2hyunwoo.ait/HingeState|null[0]
+    constructor <init>(kotlin/Boolean, kotlin/Double?, io.github.l2hyunwoo.ait/HingeStatus) // io.github.l2hyunwoo.ait/HingeState.<init>|<init>(kotlin.Boolean;kotlin.Double?;io.github.l2hyunwoo.ait.HingeStatus){}[0]
+
+    final val angleRadians // io.github.l2hyunwoo.ait/HingeState.angleRadians|{}angleRadians[0]
+        final fun <get-angleRadians>(): kotlin/Double? // io.github.l2hyunwoo.ait/HingeState.angleRadians.<get-angleRadians>|<get-angleRadians>(){}[0]
+    final val available // io.github.l2hyunwoo.ait/HingeState.available|{}available[0]
+        final fun <get-available>(): kotlin/Boolean // io.github.l2hyunwoo.ait/HingeState.available.<get-available>|<get-available>(){}[0]
+    final val status // io.github.l2hyunwoo.ait/HingeState.status|{}status[0]
+        final fun <get-status>(): io.github.l2hyunwoo.ait/HingeStatus // io.github.l2hyunwoo.ait/HingeState.status.<get-status>|<get-status>(){}[0]
+
+    final fun component1(): kotlin/Boolean // io.github.l2hyunwoo.ait/HingeState.component1|component1(){}[0]
+    final fun component2(): kotlin/Double? // io.github.l2hyunwoo.ait/HingeState.component2|component2(){}[0]
+    final fun component3(): io.github.l2hyunwoo.ait/HingeStatus // io.github.l2hyunwoo.ait/HingeState.component3|component3(){}[0]
+    final fun copy(kotlin/Boolean = ..., kotlin/Double? = ..., io.github.l2hyunwoo.ait/HingeStatus = ...): io.github.l2hyunwoo.ait/HingeState // io.github.l2hyunwoo.ait/HingeState.copy|copy(kotlin.Boolean;kotlin.Double?;io.github.l2hyunwoo.ait.HingeStatus){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/HingeState.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/HingeState.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/HingeState.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/IapApi { // io.github.l2hyunwoo.ait/IapApi|null[0]

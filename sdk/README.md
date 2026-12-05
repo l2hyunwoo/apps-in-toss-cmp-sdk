@@ -39,10 +39,12 @@
 |  | `client.storage.setItems()` | `STORAGE_BATCH` |
 |  | `client.storage.removeItem()` | `STORAGE` |
 |  | `client.storage.clearItems()` | `STORAGE` |
-| `client.device` 햅틱·언어·OS·외부 URL | `client.device.triggerHaptic()` | `HAPTIC` |
+| `client.device` 햅틱·언어·OS·외부 URL·폴더블 | `client.device.triggerHaptic()` | `HAPTIC` |
 |  | `client.device.locale()` | `DEVICE_INFO` |
 |  | `client.device.os()` | `DEVICE_INFO` |
 |  | `client.device.openURL()` | `OPEN_URL` |
+|  | `client.device.getFoldableDisplayInfo()` | `FOLDABLE_DISPLAY` |
+|  | `client.device.hingeStates()` | `HINGE_STATE` |
 | `client.media` 사진·앨범·카메라 | `client.media.getPhotos()` | `PHOTOS` |
 |  | `client.media.getAlbumItems()` | `ALBUM` |
 |  | `client.media.openCamera()` | `CAMERA` |
@@ -54,7 +56,7 @@
 |  | `client.permissions.openPermissionDialog()` | `PERMISSIONS` |
 | `client.clipboard` 클립보드 | `client.clipboard.getText()` | `CLIPBOARD` |
 |  | `client.clipboard.setText()` | `CLIPBOARD` |
-| `client.environment` 기기·배포·앱 버전·네트워크·서버 시간 | `client.environment.deviceId()` | `ENVIRONMENT_INFO` |
+| `client.environment` 기기·배포·앱 버전·네트워크·서버 시간·업데이트 안내 | `client.environment.deviceId()` | `ENVIRONMENT_INFO` |
 |  | `client.environment.groupId()` | `ENVIRONMENT_INFO` |
 |  | `client.environment.environment()` | `ENVIRONMENT_INFO` |
 |  | `client.environment.tossAppVersion()` | `ENVIRONMENT_INFO` |
@@ -63,6 +65,7 @@
 |  | `client.environment.getNetworkStatus()` | `NETWORK_STATUS` |
 |  | `client.environment.getServerTime()` | `SERVER_TIME` |
 |  | `client.environment.isMinVersionSupported()` | `ENVIRONMENT_INFO` |
+|  | `client.environment.openAppUpdateDialog()` | `APP_UPDATE_DIALOG` |
 | `client.game` 게임센터 프로필·리더보드 | `client.game.getUserProfile()` | `GAME_PROFILE` |
 |  | `client.game.setLeaderboardScore()` | `LEADERBOARD` |
 |  | `client.game.openLeaderboard()` | `LEADERBOARD` |

@@ -45,7 +45,7 @@
     "excluded": "not in the official API reference (llms.txt /documentation/sdk, 2026-10-29)"
   },
   "appsInTossEvent.addEventListener": {
-    "excluded": "event map is empty in 3.10.0"
+    "excluded": "event map is empty in 3.12.1"
   },
   "contactsViral": {
     "excluded": "deprecated without replacement; not in the official API reference (llms.txt /documentation/sdk, 2026-10-29)"

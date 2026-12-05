@@ -67,3 +67,31 @@ test('최소 SDK에서 액세서리 버튼 API는 UNSUPPORTED로 실패한다', 
   b.stream('navigationBarAccessoryClicks', '{}', () => assert.fail(), e => { error = JSON.parse(e); });
   assert.equal(error.code, 'UNSUPPORTED');
 });
+
+test('최소 SDK에서 폴더블·힌지·업데이트 다이얼로그 API는 UNSUPPORTED로 실패한다', async () => {
+  const min = await import('toss-sdk-min');
+  const current = await import('@apps-in-toss/web-framework');
+  // 아래 stub은 Environment를 통째로 바꾸므로 3.0.1에 함수가 없다는 사실은 따로 확인한다. `in`은 getter를 읽지 않는다.
+  assert.equal('openAppUpdateDialog' in min.Environment, false);
+  assert.equal('openAppUpdateDialog' in current.Environment, true);
+  const b = createBridge({...min, Environment: {environment: 'sandbox'}});
+  await assert.rejects(callBridge(b, 'foldableDisplayInfo', {}), {code: 'UNSUPPORTED'});
+  await assert.rejects(callBridge(b, 'appUpdateDialog', {}), {code: 'UNSUPPORTED'});
+  let error;
+  b.stream('hingeStates', '{}', () => assert.fail(), e => { error = JSON.parse(e); });
+  assert.equal(error.code, 'UNSUPPORTED');
+});
+
+test('공식 isSupported가 false이면 폴더블·힌지·업데이트 다이얼로그 API는 UNSUPPORTED다', async () => {
+  const off = fn => Object.assign(fn, {isSupported: () => false});
+  const b = createBridge({
+    Environment: {environment: 'sandbox', openAppUpdateDialog: off(async () => 'close')},
+    Device: {getFoldableDisplayInfo: off(async () => ({})), subscribeHingeState: off(() => () => {})},
+  });
+  for (const capability of ['FOLDABLE_DISPLAY', 'HINGE_STATE', 'APP_UPDATE_DIALOG']) assert.equal(b.supports(capability), false, capability);
+  await assert.rejects(callBridge(b, 'foldableDisplayInfo', {}), {code: 'UNSUPPORTED'});
+  await assert.rejects(callBridge(b, 'appUpdateDialog', {}), {code: 'UNSUPPORTED'});
+  let error;
+  b.stream('hingeStates', '{}', () => assert.fail(), e => { error = JSON.parse(e); });
+  assert.equal(error.code, 'UNSUPPORTED');
+});

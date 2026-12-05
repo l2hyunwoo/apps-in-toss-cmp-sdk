@@ -7,6 +7,7 @@ export default {
     initialURL: 'intoss://mock',
     getNetworkStatus: async () => 'WIFI',
     getServerTime: Object.assign(async () => 1767225600000, {isSupported: () => true}),
+    openAppUpdateDialog: async () => { console.info('[CMP] Mock app update dialog closed.'); return 'close'; },
   },
   isMinVersionSupported: () => true,
 };

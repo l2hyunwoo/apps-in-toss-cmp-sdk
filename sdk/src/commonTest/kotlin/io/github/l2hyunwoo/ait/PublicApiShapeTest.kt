@@ -62,6 +62,8 @@ class PublicApiShapeTest {
         expect("deviceValue") { client.device.locale() }
         expect("deviceValue") { client.device.os() }
         expect("openURL") { client.device.openURL("https://toss.im") }
+        expect("foldableDisplayInfo") { client.device.getFoldableDisplayInfo() }
+        expectFlow("hingeStates") { client.device.hingeStates() }
 
         expect("photosGet") { client.media.getPhotos() }
         expect("albumItemsGet") { client.media.getAlbumItems(setOf(AlbumItemType.PHOTO, AlbumItemType.VIDEO)) }
@@ -85,6 +87,7 @@ class PublicApiShapeTest {
         expect("networkStatus") { client.environment.getNetworkStatus() }
         expect("serverTime") { client.environment.getServerTime() }
         expect("isMinVersionSupported") { client.environment.isMinVersionSupported("5.200.0", "5.200.0") }
+        expect("appUpdateDialog") { client.environment.openAppUpdateDialog() }
 
         expect("gameProfile") { client.game.getUserProfile() }
         expect("leaderboardSubmit") { client.game.setLeaderboardScore(1.0) }
@@ -127,6 +130,6 @@ class PublicApiShapeTest {
         expect("migrationOriginStorage") { client.migration.getOriginStorage() }
 
         // 커버리지 매니페스트의 브리지 method 수(reply 제외)와 같아야 한다. deviceValue·environmentValue는 여러 메서드가 공유한다.
-        assertEquals(75, reached.size)
+        assertEquals(78, reached.size)
     }
 }

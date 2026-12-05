@@ -43,3 +43,22 @@ test('mock bridge는 액세서리 버튼 API를 지원한다', async () => {
     console.info = info;
   }
 });
+
+test('mock bridge는 폴더블·힌지·업데이트 다이얼로그를 감지 불가 기기처럼 지원한다', async () => {
+  const info = console.info; console.info = () => {};
+  try {
+    const {bridge} = await import('../src/webMain/resources/ait-cmp-bridge/mock.mjs');
+    for (const capability of ['FOLDABLE_DISPLAY', 'HINGE_STATE', 'APP_UPDATE_DIALOG']) assert.equal(bridge.supports(capability), true, capability);
+    const call = (method, payload) => new Promise((resolve, reject) => bridge.call(method, JSON.stringify(payload), s => resolve(JSON.parse(s)), e => reject(JSON.parse(e))));
+    const undetected = {available: false, angle: null, status: 'unknown'};
+    assert.deepEqual(await call('foldableDisplayInfo', {}), {isFoldableDisplay: false, hingeState: undetected});
+    assert.equal(await call('appUpdateDialog', {}), 'close');
+    const events = [];
+    const stop = bridge.stream('hingeStates', '{}', e => events.push(JSON.parse(e)), () => assert.fail());
+    await tick();
+    stop();
+    assert.deepEqual(events, [undetected]);
+  } finally {
+    console.info = info;
+  }
+});
