@@ -21,4 +21,5 @@ public class TossPayApi internal constructor(private val client: AppsInTossClien
 }
 
 /** [reason]은 인증 실패 이유를 설명한다. */
-public data class TossPayAuthorization(val success: Boolean, val reason: String?)
+@ConsistentCopyVisibility
+public data class TossPayAuthorization internal constructor(val success: Boolean, val reason: String?)

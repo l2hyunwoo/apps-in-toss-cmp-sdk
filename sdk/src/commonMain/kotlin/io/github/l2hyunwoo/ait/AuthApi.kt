@@ -37,4 +37,5 @@ public class AuthApi internal constructor(private val client: AppsInTossClient) 
     }
 }
 
-public data class TossLoginAuthorization(val authorizationCode: String, val referrer: String)
+@ConsistentCopyVisibility
+public data class TossLoginAuthorization internal constructor(val authorizationCode: String, val referrer: String)

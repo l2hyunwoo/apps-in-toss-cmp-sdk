@@ -25,8 +25,10 @@ public class PromotionApi internal constructor(private val client: AppsInTossCli
 }
 
 public sealed interface PromotionRewardResult {
-    public data class Granted(val key: String) : PromotionRewardResult
+    @ConsistentCopyVisibility
+    public data class Granted internal constructor(val key: String) : PromotionRewardResult
 
     /** [errorCode]는 `4100`, `4113` 같은 문서화된 프로모션 코드이거나 `UNKNOWN_ERROR`다. */
-    public data class Failed(val errorCode: String) : PromotionRewardResult
+    @ConsistentCopyVisibility
+    public data class Failed internal constructor(val errorCode: String) : PromotionRewardResult
 }

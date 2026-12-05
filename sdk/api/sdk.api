@@ -27,12 +27,9 @@ public final class io/github/l2hyunwoo/ait/AdMobApi {
 }
 
 public final class io/github/l2hyunwoo/ait/AdMobLoadResult {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/l2hyunwoo/ait/AdMobResponseInfo;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Lio/github/l2hyunwoo/ait/AdMobResponseInfo;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lio/github/l2hyunwoo/ait/AdMobResponseInfo;)Lio/github/l2hyunwoo/ait/AdMobLoadResult;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/AdMobLoadResult;Ljava/lang/String;Ljava/lang/String;Lio/github/l2hyunwoo/ait/AdMobResponseInfo;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/AdMobLoadResult;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAdGroupId ()Ljava/lang/String;
 	public final fun getAdUnitId ()Ljava/lang/String;
@@ -42,12 +39,9 @@ public final class io/github/l2hyunwoo/ait/AdMobLoadResult {
 }
 
 public final class io/github/l2hyunwoo/ait/AdMobResponseInfo {
-	public fun <init> (Ljava/util/List;Lio/github/l2hyunwoo/ait/AdNetworkInfo;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/util/List;
 	public final fun component2 ()Lio/github/l2hyunwoo/ait/AdNetworkInfo;
 	public final fun component3 ()Ljava/lang/String;
-	public final fun copy (Ljava/util/List;Lio/github/l2hyunwoo/ait/AdNetworkInfo;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/AdMobResponseInfo;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/AdMobResponseInfo;Ljava/util/List;Lio/github/l2hyunwoo/ait/AdNetworkInfo;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/AdMobResponseInfo;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAdNetworkInfoArray ()Ljava/util/List;
 	public final fun getLoadedAdNetworkInfo ()Lio/github/l2hyunwoo/ait/AdNetworkInfo;
@@ -57,14 +51,11 @@ public final class io/github/l2hyunwoo/ait/AdMobResponseInfo {
 }
 
 public final class io/github/l2hyunwoo/ait/AdNetworkInfo {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
 	public final fun component5 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/AdNetworkInfo;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/AdNetworkInfo;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/AdNetworkInfo;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAdNetworkClassName ()Ljava/lang/String;
 	public final fun getAdSourceId ()Ljava/lang/String;
@@ -83,12 +74,9 @@ public final class io/github/l2hyunwoo/ait/AdsApi {
 }
 
 public final class io/github/l2hyunwoo/ait/AlbumItemResponse {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/l2hyunwoo/ait/AlbumItemType;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Lio/github/l2hyunwoo/ait/AlbumItemType;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lio/github/l2hyunwoo/ait/AlbumItemType;)Lio/github/l2hyunwoo/ait/AlbumItemResponse;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/AlbumItemResponse;Ljava/lang/String;Ljava/lang/String;Lio/github/l2hyunwoo/ait/AlbumItemType;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/AlbumItemResponse;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getDataUri ()Ljava/lang/String;
 	public final fun getId ()Ljava/lang/String;
@@ -118,11 +106,8 @@ public final class io/github/l2hyunwoo/ait/AnalyticsApi {
 }
 
 public final class io/github/l2hyunwoo/ait/AnonymousKeyAuthCode {
-	public fun <init> (Ljava/lang/String;I)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()I
-	public final fun copy (Ljava/lang/String;I)Lio/github/l2hyunwoo/ait/AnonymousKeyAuthCode;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/AnonymousKeyAuthCode;Ljava/lang/String;IILjava/lang/Object;)Lio/github/l2hyunwoo/ait/AnonymousKeyAuthCode;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCode ()Ljava/lang/String;
 	public final fun getExpiresIn ()I
@@ -187,6 +172,9 @@ public final class io/github/l2hyunwoo/ait/AppsInTossTransport$DefaultImpls {
 	public static fun supports (Lio/github/l2hyunwoo/ait/AppsInTossTransport;Lio/github/l2hyunwoo/ait/Capability;)Z
 }
 
+public abstract interface annotation class io/github/l2hyunwoo/ait/AppsInTossTransportApi : java/lang/annotation/Annotation {
+}
+
 public final class io/github/l2hyunwoo/ait/AuthApi {
 	public final fun isIntegrated (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun login (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -216,13 +204,10 @@ public abstract interface class io/github/l2hyunwoo/ait/BannerEvent {
 }
 
 public final class io/github/l2hyunwoo/ait/BannerEvent$Clicked : io/github/l2hyunwoo/ait/BannerEvent {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/BannerEvent$Clicked;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/BannerEvent$Clicked;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/BannerEvent$Clicked;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getAdGroupId ()Ljava/lang/String;
 	public final fun getCreativeId ()Ljava/lang/String;
@@ -233,12 +218,9 @@ public final class io/github/l2hyunwoo/ait/BannerEvent$Clicked : io/github/l2hyu
 }
 
 public final class io/github/l2hyunwoo/ait/BannerEvent$FailedToRender : io/github/l2hyunwoo/ait/BannerEvent {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;I)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()I
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;I)Lio/github/l2hyunwoo/ait/BannerEvent$FailedToRender;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/BannerEvent$FailedToRender;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Lio/github/l2hyunwoo/ait/BannerEvent$FailedToRender;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getAdGroupId ()Ljava/lang/String;
 	public final fun getErrorCode ()I
@@ -248,13 +230,10 @@ public final class io/github/l2hyunwoo/ait/BannerEvent$FailedToRender : io/githu
 }
 
 public final class io/github/l2hyunwoo/ait/BannerEvent$Impression : io/github/l2hyunwoo/ait/BannerEvent {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/BannerEvent$Impression;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/BannerEvent$Impression;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/BannerEvent$Impression;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getAdGroupId ()Ljava/lang/String;
 	public final fun getCreativeId ()Ljava/lang/String;
@@ -265,11 +244,8 @@ public final class io/github/l2hyunwoo/ait/BannerEvent$Impression : io/github/l2
 }
 
 public final class io/github/l2hyunwoo/ait/BannerEvent$NoFill : io/github/l2hyunwoo/ait/BannerEvent {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/BannerEvent$NoFill;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/BannerEvent$NoFill;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/BannerEvent$NoFill;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getAdGroupId ()Ljava/lang/String;
 	public fun getSlotId ()Ljava/lang/String;
@@ -278,13 +254,10 @@ public final class io/github/l2hyunwoo/ait/BannerEvent$NoFill : io/github/l2hyun
 }
 
 public final class io/github/l2hyunwoo/ait/BannerEvent$Rendered : io/github/l2hyunwoo/ait/BannerEvent {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/BannerEvent$Rendered;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/BannerEvent$Rendered;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/BannerEvent$Rendered;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getAdGroupId ()Ljava/lang/String;
 	public final fun getCreativeId ()Ljava/lang/String;
@@ -295,13 +268,10 @@ public final class io/github/l2hyunwoo/ait/BannerEvent$Rendered : io/github/l2hy
 }
 
 public final class io/github/l2hyunwoo/ait/BannerEvent$Viewable : io/github/l2hyunwoo/ait/BannerEvent {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/BannerEvent$Viewable;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/BannerEvent$Viewable;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/BannerEvent$Viewable;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getAdGroupId ()Ljava/lang/String;
 	public final fun getCreativeId ()Ljava/lang/String;
@@ -406,13 +376,10 @@ public final class io/github/l2hyunwoo/ait/ClipboardApi {
 }
 
 public final class io/github/l2hyunwoo/ait/CompletedOrRefundedOrder {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lio/github/l2hyunwoo/ait/OrderStatus;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Lio/github/l2hyunwoo/ait/OrderStatus;
 	public final fun component4 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lio/github/l2hyunwoo/ait/OrderStatus;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/CompletedOrRefundedOrder;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/CompletedOrRefundedOrder;Ljava/lang/String;Ljava/lang/String;Lio/github/l2hyunwoo/ait/OrderStatus;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/CompletedOrRefundedOrder;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getDate ()Ljava/lang/String;
 	public final fun getOrderId ()Ljava/lang/String;
@@ -423,12 +390,9 @@ public final class io/github/l2hyunwoo/ait/CompletedOrRefundedOrder {
 }
 
 public final class io/github/l2hyunwoo/ait/CompletedOrRefundedOrders {
-	public fun <init> (ZLjava/lang/String;Ljava/util/List;)V
 	public final fun component1 ()Z
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/util/List;
-	public final fun copy (ZLjava/lang/String;Ljava/util/List;)Lio/github/l2hyunwoo/ait/CompletedOrRefundedOrders;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/CompletedOrRefundedOrders;ZLjava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/CompletedOrRefundedOrders;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getHasNext ()Z
 	public final fun getNextKey ()Ljava/lang/String;
@@ -454,10 +418,7 @@ public abstract interface class io/github/l2hyunwoo/ait/ConsentedDataResult {
 }
 
 public final class io/github/l2hyunwoo/ait/ConsentedDataResult$Consented : io/github/l2hyunwoo/ait/ConsentedDataResult {
-	public fun <init> (Ljava/util/Map;)V
 	public final fun component1 ()Ljava/util/Map;
-	public final fun copy (Ljava/util/Map;)Lio/github/l2hyunwoo/ait/ConsentedDataResult$Consented;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/ConsentedDataResult$Consented;Ljava/util/Map;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/ConsentedDataResult$Consented;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getData ()Ljava/util/Map;
 	public fun hashCode ()I
@@ -465,10 +426,7 @@ public final class io/github/l2hyunwoo/ait/ConsentedDataResult$Consented : io/gi
 }
 
 public final class io/github/l2hyunwoo/ait/ConsentedDataResult$Failed : io/github/l2hyunwoo/ait/ConsentedDataResult {
-	public fun <init> (Lio/github/l2hyunwoo/ait/ConsentedDataError;)V
 	public final fun component1 ()Lio/github/l2hyunwoo/ait/ConsentedDataError;
-	public final fun copy (Lio/github/l2hyunwoo/ait/ConsentedDataError;)Lio/github/l2hyunwoo/ait/ConsentedDataResult$Failed;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/ConsentedDataResult$Failed;Lio/github/l2hyunwoo/ait/ConsentedDataError;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/ConsentedDataResult$Failed;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCode ()Lio/github/l2hyunwoo/ait/ConsentedDataError;
 	public fun hashCode ()I
@@ -476,11 +434,8 @@ public final class io/github/l2hyunwoo/ait/ConsentedDataResult$Failed : io/githu
 }
 
 public final class io/github/l2hyunwoo/ait/ContactEntity {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/ContactEntity;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/ContactEntity;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/ContactEntity;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getName ()Ljava/lang/String;
 	public final fun getPhoneNumber ()Ljava/lang/String;
@@ -489,12 +444,9 @@ public final class io/github/l2hyunwoo/ait/ContactEntity {
 }
 
 public final class io/github/l2hyunwoo/ait/ContactResult {
-	public fun <init> (Ljava/util/List;Ljava/lang/Integer;Z)V
 	public final fun component1 ()Ljava/util/List;
 	public final fun component2 ()Ljava/lang/Integer;
 	public final fun component3 ()Z
-	public final fun copy (Ljava/util/List;Ljava/lang/Integer;Z)Lio/github/l2hyunwoo/ait/ContactResult;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/ContactResult;Ljava/util/List;Ljava/lang/Integer;ZILjava/lang/Object;)Lio/github/l2hyunwoo/ait/ContactResult;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getDone ()Z
 	public final fun getNextOffset ()Ljava/lang/Integer;
@@ -509,7 +461,6 @@ public final class io/github/l2hyunwoo/ait/ContactsApi {
 }
 
 public final class io/github/l2hyunwoo/ait/DeclaredAgeRange {
-	public fun <init> (Lio/github/l2hyunwoo/ait/DeclaredAgeRangeStatus;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/String;)V
 	public final fun component1 ()Lio/github/l2hyunwoo/ait/DeclaredAgeRangeStatus;
 	public final fun component2 ()Ljava/lang/Integer;
 	public final fun component3 ()Ljava/lang/Integer;
@@ -517,8 +468,6 @@ public final class io/github/l2hyunwoo/ait/DeclaredAgeRange {
 	public final fun component5 ()Ljava/util/List;
 	public final fun component6 ()Ljava/lang/Boolean;
 	public final fun component7 ()Ljava/lang/String;
-	public final fun copy (Lio/github/l2hyunwoo/ait/DeclaredAgeRangeStatus;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/DeclaredAgeRange;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/DeclaredAgeRange;Lio/github/l2hyunwoo/ait/DeclaredAgeRangeStatus;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/DeclaredAgeRange;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getActiveParentalControls ()Ljava/util/List;
 	public final fun getAgeRangeDeclaration ()Ljava/lang/String;
@@ -605,11 +554,8 @@ public final class io/github/l2hyunwoo/ait/FileApi {
 }
 
 public final class io/github/l2hyunwoo/ait/FoldableDisplayInfo {
-	public fun <init> (ZLio/github/l2hyunwoo/ait/HingeState;)V
 	public final fun component1 ()Z
 	public final fun component2 ()Lio/github/l2hyunwoo/ait/HingeState;
-	public final fun copy (ZLio/github/l2hyunwoo/ait/HingeState;)Lio/github/l2hyunwoo/ait/FoldableDisplayInfo;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/FoldableDisplayInfo;ZLio/github/l2hyunwoo/ait/HingeState;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/FoldableDisplayInfo;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getHingeState ()Lio/github/l2hyunwoo/ait/HingeState;
 	public fun hashCode ()I
@@ -663,11 +609,8 @@ public final class io/github/l2hyunwoo/ait/FullScreenAdEvent$Show : io/github/l2
 }
 
 public final class io/github/l2hyunwoo/ait/FullScreenAdEvent$UserEarnedReward : io/github/l2hyunwoo/ait/FullScreenAdEvent {
-	public fun <init> (Ljava/lang/String;D)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()D
-	public final fun copy (Ljava/lang/String;D)Lio/github/l2hyunwoo/ait/FullScreenAdEvent$UserEarnedReward;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/FullScreenAdEvent$UserEarnedReward;Ljava/lang/String;DILjava/lang/Object;)Lio/github/l2hyunwoo/ait/FullScreenAdEvent$UserEarnedReward;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getUnitAmount ()D
 	public final fun getUnitType ()Ljava/lang/String;
@@ -686,11 +629,8 @@ public abstract interface class io/github/l2hyunwoo/ait/GameProfile {
 }
 
 public final class io/github/l2hyunwoo/ait/GameProfile$Found : io/github/l2hyunwoo/ait/GameProfile {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/GameProfile$Found;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/GameProfile$Found;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/GameProfile$Found;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getNickname ()Ljava/lang/String;
 	public final fun getProfileImageUri ()Ljava/lang/String;
@@ -706,10 +646,7 @@ public final class io/github/l2hyunwoo/ait/GameProfile$NotFound : io/github/l2hy
 }
 
 public final class io/github/l2hyunwoo/ait/GameProfile$Unknown : io/github/l2hyunwoo/ait/GameProfile {
-	public fun <init> (Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/GameProfile$Unknown;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/GameProfile$Unknown;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/GameProfile$Unknown;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getStatusCode ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -733,12 +670,9 @@ public final class io/github/l2hyunwoo/ait/HapticType : java/lang/Enum {
 }
 
 public final class io/github/l2hyunwoo/ait/HingeState {
-	public fun <init> (ZLjava/lang/Double;Lio/github/l2hyunwoo/ait/HingeStatus;)V
 	public final fun component1 ()Z
 	public final fun component2 ()Ljava/lang/Double;
 	public final fun component3 ()Lio/github/l2hyunwoo/ait/HingeStatus;
-	public final fun copy (ZLjava/lang/Double;Lio/github/l2hyunwoo/ait/HingeStatus;)Lio/github/l2hyunwoo/ait/HingeState;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/HingeState;ZLjava/lang/Double;Lio/github/l2hyunwoo/ait/HingeStatus;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/HingeState;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAngleRadians ()Ljava/lang/Double;
 	public final fun getAvailable ()Z
@@ -775,10 +709,7 @@ public final class io/github/l2hyunwoo/ait/HostEvent$Home : io/github/l2hyunwoo/
 }
 
 public final class io/github/l2hyunwoo/ait/HostEvent$SafeArea : io/github/l2hyunwoo/ait/HostEvent {
-	public fun <init> (Lio/github/l2hyunwoo/ait/SafeAreaInsets;)V
 	public final fun component1 ()Lio/github/l2hyunwoo/ait/SafeAreaInsets;
-	public final fun copy (Lio/github/l2hyunwoo/ait/SafeAreaInsets;)Lio/github/l2hyunwoo/ait/HostEvent$SafeArea;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/HostEvent$SafeArea;Lio/github/l2hyunwoo/ait/SafeAreaInsets;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/HostEvent$SafeArea;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getInsets ()Lio/github/l2hyunwoo/ait/SafeAreaInsets;
 	public fun hashCode ()I
@@ -798,13 +729,10 @@ public final class io/github/l2hyunwoo/ait/IapApi {
 }
 
 public final class io/github/l2hyunwoo/ait/IapOffer {
-	public fun <init> (Lio/github/l2hyunwoo/ait/IapOfferType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Lio/github/l2hyunwoo/ait/IapOfferType;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
-	public final fun copy (Lio/github/l2hyunwoo/ait/IapOfferType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/IapOffer;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/IapOffer;Lio/github/l2hyunwoo/ait/IapOfferType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/IapOffer;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getDisplayAmount ()Ljava/lang/String;
 	public final fun getOfferId ()Ljava/lang/String;
@@ -825,7 +753,6 @@ public final class io/github/l2hyunwoo/ait/IapOfferType : java/lang/Enum {
 }
 
 public final class io/github/l2hyunwoo/ait/IapProduct {
-	public fun <init> (Ljava/lang/String;Lio/github/l2hyunwoo/ait/IapProductType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/l2hyunwoo/ait/RenewalCycle;Ljava/util/List;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Lio/github/l2hyunwoo/ait/IapProductType;
 	public final fun component3 ()Ljava/lang/String;
@@ -834,8 +761,6 @@ public final class io/github/l2hyunwoo/ait/IapProduct {
 	public final fun component6 ()Ljava/lang/String;
 	public final fun component7 ()Lio/github/l2hyunwoo/ait/RenewalCycle;
 	public final fun component8 ()Ljava/util/List;
-	public final fun copy (Ljava/lang/String;Lio/github/l2hyunwoo/ait/IapProductType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/l2hyunwoo/ait/RenewalCycle;Ljava/util/List;)Lio/github/l2hyunwoo/ait/IapProduct;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/IapProduct;Ljava/lang/String;Lio/github/l2hyunwoo/ait/IapProductType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/l2hyunwoo/ait/RenewalCycle;Ljava/util/List;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/IapProduct;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getDescription ()Ljava/lang/String;
 	public final fun getDisplayAmount ()Ljava/lang/String;
@@ -860,11 +785,8 @@ public final class io/github/l2hyunwoo/ait/IapProductType : java/lang/Enum {
 }
 
 public final class io/github/l2hyunwoo/ait/ImageResponse {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/ImageResponse;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/ImageResponse;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/ImageResponse;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getDataUri ()Ljava/lang/String;
 	public final fun getId ()Ljava/lang/String;
@@ -873,12 +795,9 @@ public final class io/github/l2hyunwoo/ait/ImageResponse {
 }
 
 public final class io/github/l2hyunwoo/ait/IndexedDbDatabase {
-	public fun <init> (Ljava/lang/String;JLjava/util/List;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()J
 	public final fun component3 ()Ljava/util/List;
-	public final fun copy (Ljava/lang/String;JLjava/util/List;)Lio/github/l2hyunwoo/ait/IndexedDbDatabase;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/IndexedDbDatabase;Ljava/lang/String;JLjava/util/List;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/IndexedDbDatabase;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getName ()Ljava/lang/String;
 	public final fun getObjectStores ()Ljava/util/List;
@@ -888,13 +807,10 @@ public final class io/github/l2hyunwoo/ait/IndexedDbDatabase {
 }
 
 public final class io/github/l2hyunwoo/ait/IndexedDbIndex {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZZ)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Z
 	public final fun component4 ()Z
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZZ)Lio/github/l2hyunwoo/ait/IndexedDbIndex;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/IndexedDbIndex;Ljava/lang/String;Ljava/lang/String;ZZILjava/lang/Object;)Lio/github/l2hyunwoo/ait/IndexedDbIndex;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getKeyPathJson ()Ljava/lang/String;
 	public final fun getMultiEntry ()Z
@@ -905,14 +821,11 @@ public final class io/github/l2hyunwoo/ait/IndexedDbIndex {
 }
 
 public final class io/github/l2hyunwoo/ait/IndexedDbObjectStore {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/util/List;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Z
 	public final fun component4 ()Ljava/util/List;
 	public final fun component5 ()Ljava/util/List;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/util/List;)Lio/github/l2hyunwoo/ait/IndexedDbObjectStore;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/IndexedDbObjectStore;Ljava/lang/String;Ljava/lang/String;ZLjava/util/List;Ljava/util/List;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/IndexedDbObjectStore;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAutoIncrement ()Z
 	public final fun getIndexes ()Ljava/util/List;
@@ -924,12 +837,9 @@ public final class io/github/l2hyunwoo/ait/IndexedDbObjectStore {
 }
 
 public final class io/github/l2hyunwoo/ait/IndexedDbRecord {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/IndexedDbRecord;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/IndexedDbRecord;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/IndexedDbRecord;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getKeyJson ()Ljava/lang/String;
 	public final fun getPrimaryKeyJson ()Ljava/lang/String;
@@ -950,12 +860,9 @@ public final class io/github/l2hyunwoo/ait/LeaderboardSubmitResult : java/lang/E
 }
 
 public final class io/github/l2hyunwoo/ait/Location {
-	public fun <init> (Lio/github/l2hyunwoo/ait/AccessLocation;DLio/github/l2hyunwoo/ait/LocationCoords;)V
 	public final fun component1 ()Lio/github/l2hyunwoo/ait/AccessLocation;
 	public final fun component2 ()D
 	public final fun component3 ()Lio/github/l2hyunwoo/ait/LocationCoords;
-	public final fun copy (Lio/github/l2hyunwoo/ait/AccessLocation;DLio/github/l2hyunwoo/ait/LocationCoords;)Lio/github/l2hyunwoo/ait/Location;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/Location;Lio/github/l2hyunwoo/ait/AccessLocation;DLio/github/l2hyunwoo/ait/LocationCoords;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/Location;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAccessLocation ()Lio/github/l2hyunwoo/ait/AccessLocation;
 	public final fun getCoords ()Lio/github/l2hyunwoo/ait/LocationCoords;
@@ -970,15 +877,12 @@ public final class io/github/l2hyunwoo/ait/LocationApi {
 }
 
 public final class io/github/l2hyunwoo/ait/LocationCoords {
-	public fun <init> (DDDDDD)V
 	public final fun component1 ()D
 	public final fun component2 ()D
 	public final fun component3 ()D
 	public final fun component4 ()D
 	public final fun component5 ()D
 	public final fun component6 ()D
-	public final fun copy (DDDDDD)Lio/github/l2hyunwoo/ait/LocationCoords;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/LocationCoords;DDDDDDILjava/lang/Object;)Lio/github/l2hyunwoo/ait/LocationCoords;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAccuracy ()D
 	public final fun getAltitude ()D
@@ -1093,13 +997,10 @@ public final class io/github/l2hyunwoo/ait/OperationalEnvironment : java/lang/En
 }
 
 public final class io/github/l2hyunwoo/ait/OpfsFile {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()J
 	public final fun component4 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;)Lio/github/l2hyunwoo/ait/OpfsFile;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/OpfsFile;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/OpfsFile;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getData ()Ljava/lang/String;
 	public final fun getLastModified ()J
@@ -1110,11 +1011,8 @@ public final class io/github/l2hyunwoo/ait/OpfsFile {
 }
 
 public final class io/github/l2hyunwoo/ait/OpfsSnapshot {
-	public fun <init> (Ljava/util/List;Ljava/util/List;)V
 	public final fun component1 ()Ljava/util/List;
 	public final fun component2 ()Ljava/util/List;
-	public final fun copy (Ljava/util/List;Ljava/util/List;)Lio/github/l2hyunwoo/ait/OpfsSnapshot;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/OpfsSnapshot;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/OpfsSnapshot;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getDirectories ()Ljava/util/List;
 	public final fun getFiles ()Ljava/util/List;
@@ -1132,11 +1030,8 @@ public final class io/github/l2hyunwoo/ait/OrderStatus : java/lang/Enum {
 }
 
 public final class io/github/l2hyunwoo/ait/OriginStorage {
-	public fun <init> (Lio/github/l2hyunwoo/ait/OriginStorageDump;Lio/github/l2hyunwoo/ait/OriginStorageDump;)V
 	public final fun component1 ()Lio/github/l2hyunwoo/ait/OriginStorageDump;
 	public final fun component2 ()Lio/github/l2hyunwoo/ait/OriginStorageDump;
-	public final fun copy (Lio/github/l2hyunwoo/ait/OriginStorageDump;Lio/github/l2hyunwoo/ait/OriginStorageDump;)Lio/github/l2hyunwoo/ait/OriginStorage;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/OriginStorage;Lio/github/l2hyunwoo/ait/OriginStorageDump;Lio/github/l2hyunwoo/ait/OriginStorageDump;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/OriginStorage;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCurrent ()Lio/github/l2hyunwoo/ait/OriginStorageDump;
 	public final fun getPrevious ()Lio/github/l2hyunwoo/ait/OriginStorageDump;
@@ -1145,14 +1040,11 @@ public final class io/github/l2hyunwoo/ait/OriginStorage {
 }
 
 public final class io/github/l2hyunwoo/ait/OriginStorageDump {
-	public fun <init> (Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Lio/github/l2hyunwoo/ait/OpfsSnapshot;Ljava/util/List;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/util/Map;
 	public final fun component3 ()Ljava/util/List;
 	public final fun component4 ()Lio/github/l2hyunwoo/ait/OpfsSnapshot;
 	public final fun component5 ()Ljava/util/List;
-	public final fun copy (Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Lio/github/l2hyunwoo/ait/OpfsSnapshot;Ljava/util/List;)Lio/github/l2hyunwoo/ait/OriginStorageDump;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/OriginStorageDump;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Lio/github/l2hyunwoo/ait/OpfsSnapshot;Ljava/util/List;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/OriginStorageDump;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getErrors ()Ljava/util/List;
 	public final fun getIndexedDB ()Ljava/util/List;
@@ -1164,11 +1056,8 @@ public final class io/github/l2hyunwoo/ait/OriginStorageDump {
 }
 
 public final class io/github/l2hyunwoo/ait/OriginStorageError {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/OriginStorageError;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/OriginStorageError;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/OriginStorageError;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getMessage ()Ljava/lang/String;
 	public final fun getStorage ()Ljava/lang/String;
@@ -1177,12 +1066,9 @@ public final class io/github/l2hyunwoo/ait/OriginStorageError {
 }
 
 public final class io/github/l2hyunwoo/ait/PendingOrder {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/PendingOrder;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/PendingOrder;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/PendingOrder;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getOrderId ()Ljava/lang/String;
 	public final fun getPaymentCompletedDate ()Ljava/lang/String;
@@ -1260,10 +1146,7 @@ public abstract interface class io/github/l2hyunwoo/ait/PromotionRewardResult {
 }
 
 public final class io/github/l2hyunwoo/ait/PromotionRewardResult$Failed : io/github/l2hyunwoo/ait/PromotionRewardResult {
-	public fun <init> (Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/PromotionRewardResult$Failed;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/PromotionRewardResult$Failed;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/PromotionRewardResult$Failed;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getErrorCode ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1271,10 +1154,7 @@ public final class io/github/l2hyunwoo/ait/PromotionRewardResult$Failed : io/git
 }
 
 public final class io/github/l2hyunwoo/ait/PromotionRewardResult$Granted : io/github/l2hyunwoo/ait/PromotionRewardResult {
-	public fun <init> (Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/PromotionRewardResult$Granted;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/PromotionRewardResult$Granted;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/PromotionRewardResult$Granted;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getKey ()Ljava/lang/String;
 	public fun hashCode ()I
@@ -1299,7 +1179,6 @@ public final class io/github/l2hyunwoo/ait/PurchaseError : java/lang/Enum {
 }
 
 public final class io/github/l2hyunwoo/ait/PurchaseOrder {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLjava/lang/String;ILjava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
@@ -1307,8 +1186,6 @@ public final class io/github/l2hyunwoo/ait/PurchaseOrder {
 	public final fun component5 ()Ljava/lang/String;
 	public final fun component6 ()I
 	public final fun component7 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLjava/lang/String;ILjava/lang/String;)Lio/github/l2hyunwoo/ait/PurchaseOrder;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/PurchaseOrder;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;DLjava/lang/String;ILjava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/PurchaseOrder;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAmount ()D
 	public final fun getCurrency ()Ljava/lang/String;
@@ -1325,10 +1202,7 @@ public abstract interface class io/github/l2hyunwoo/ait/PurchaseResult {
 }
 
 public final class io/github/l2hyunwoo/ait/PurchaseResult$Failure : io/github/l2hyunwoo/ait/PurchaseResult {
-	public fun <init> (Lio/github/l2hyunwoo/ait/PurchaseError;)V
 	public final fun component1 ()Lio/github/l2hyunwoo/ait/PurchaseError;
-	public final fun copy (Lio/github/l2hyunwoo/ait/PurchaseError;)Lio/github/l2hyunwoo/ait/PurchaseResult$Failure;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/PurchaseResult$Failure;Lio/github/l2hyunwoo/ait/PurchaseError;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/PurchaseResult$Failure;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getError ()Lio/github/l2hyunwoo/ait/PurchaseError;
 	public fun hashCode ()I
@@ -1336,10 +1210,7 @@ public final class io/github/l2hyunwoo/ait/PurchaseResult$Failure : io/github/l2
 }
 
 public final class io/github/l2hyunwoo/ait/PurchaseResult$Success : io/github/l2hyunwoo/ait/PurchaseResult {
-	public fun <init> (Lio/github/l2hyunwoo/ait/PurchaseOrder;)V
 	public final fun component1 ()Lio/github/l2hyunwoo/ait/PurchaseOrder;
-	public final fun copy (Lio/github/l2hyunwoo/ait/PurchaseOrder;)Lio/github/l2hyunwoo/ait/PurchaseResult$Success;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/PurchaseResult$Success;Lio/github/l2hyunwoo/ait/PurchaseOrder;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/PurchaseResult$Success;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getOrder ()Lio/github/l2hyunwoo/ait/PurchaseOrder;
 	public fun hashCode ()I
@@ -1371,13 +1242,10 @@ public final class io/github/l2hyunwoo/ait/RuntimeHost : java/lang/Enum {
 }
 
 public final class io/github/l2hyunwoo/ait/SafeAreaInsets {
-	public fun <init> (DDDD)V
 	public final fun component1 ()D
 	public final fun component2 ()D
 	public final fun component3 ()D
 	public final fun component4 ()D
-	public final fun copy (DDDD)Lio/github/l2hyunwoo/ait/SafeAreaInsets;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/SafeAreaInsets;DDDDILjava/lang/Object;)Lio/github/l2hyunwoo/ait/SafeAreaInsets;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBottom ()D
 	public final fun getLeft ()D
@@ -1411,15 +1279,12 @@ public final class io/github/l2hyunwoo/ait/StorageApi {
 }
 
 public final class io/github/l2hyunwoo/ait/SubscriptionInfo {
-	public fun <init> (JLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;Z)V
 	public final fun component1 ()J
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Z
 	public final fun component5 ()Ljava/lang/String;
 	public final fun component6 ()Z
-	public final fun copy (JLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;Z)Lio/github/l2hyunwoo/ait/SubscriptionInfo;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/SubscriptionInfo;JLjava/lang/String;Ljava/lang/String;ZLjava/lang/String;ZILjava/lang/Object;)Lio/github/l2hyunwoo/ait/SubscriptionInfo;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getCatalogId ()J
 	public final fun getExpiresAt ()Ljava/lang/String;
@@ -1440,11 +1305,8 @@ public final class io/github/l2hyunwoo/ait/TossAdsApi {
 }
 
 public final class io/github/l2hyunwoo/ait/TossLoginAuthorization {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lio/github/l2hyunwoo/ait/TossLoginAuthorization;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/TossLoginAuthorization;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/TossLoginAuthorization;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAuthorizationCode ()Ljava/lang/String;
 	public final fun getReferrer ()Ljava/lang/String;
@@ -1458,11 +1320,8 @@ public final class io/github/l2hyunwoo/ait/TossPayApi {
 }
 
 public final class io/github/l2hyunwoo/ait/TossPayAuthorization {
-	public fun <init> (ZLjava/lang/String;)V
 	public final fun component1 ()Z
 	public final fun component2 ()Ljava/lang/String;
-	public final fun copy (ZLjava/lang/String;)Lio/github/l2hyunwoo/ait/TossPayAuthorization;
-	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/TossPayAuthorization;ZLjava/lang/String;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/TossPayAuthorization;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getReason ()Ljava/lang/String;
 	public final fun getSuccess ()Z

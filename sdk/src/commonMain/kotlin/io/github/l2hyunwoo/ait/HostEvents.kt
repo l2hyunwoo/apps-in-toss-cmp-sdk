@@ -4,11 +4,14 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.double
 import kotlinx.serialization.json.jsonPrimitive
 
-public data class SafeAreaInsets(val top: Double, val left: Double, val right: Double, val bottom: Double)
+@ConsistentCopyVisibility
+public data class SafeAreaInsets internal constructor(val top: Double, val left: Double, val right: Double, val bottom: Double)
 public sealed interface HostEvent {
     public data object Back : HostEvent
     public data object Home : HostEvent
-    public data class SafeArea(val insets: SafeAreaInsets) : HostEvent
+
+    @ConsistentCopyVisibility
+    public data class SafeArea internal constructor(val insets: SafeAreaInsets) : HostEvent
 }
 
 internal fun decodeEvent(obj: JsonObject): HostEvent {
