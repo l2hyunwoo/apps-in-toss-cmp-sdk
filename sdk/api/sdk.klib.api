@@ -9,6 +9,7 @@
 final enum class io.github.l2hyunwoo.ait/AccessLocation : kotlin/Enum<io.github.l2hyunwoo.ait/AccessLocation> { // io.github.l2hyunwoo.ait/AccessLocation|null[0]
     enum entry COARSE // io.github.l2hyunwoo.ait/AccessLocation.COARSE|null[0]
     enum entry FINE // io.github.l2hyunwoo.ait/AccessLocation.FINE|null[0]
+    enum entry UNKNOWN // io.github.l2hyunwoo.ait/AccessLocation.UNKNOWN|null[0]
 
     final val entries // io.github.l2hyunwoo.ait/AccessLocation.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.l2hyunwoo.ait/AccessLocation> // io.github.l2hyunwoo.ait/AccessLocation.entries.<get-entries>|<get-entries>#static(){}[0]
@@ -34,6 +35,7 @@ final enum class io.github.l2hyunwoo.ait/Accuracy : kotlin/Enum<io.github.l2hyun
 
 final enum class io.github.l2hyunwoo.ait/AlbumItemType : kotlin/Enum<io.github.l2hyunwoo.ait/AlbumItemType> { // io.github.l2hyunwoo.ait/AlbumItemType|null[0]
     enum entry PHOTO // io.github.l2hyunwoo.ait/AlbumItemType.PHOTO|null[0]
+    enum entry UNKNOWN // io.github.l2hyunwoo.ait/AlbumItemType.UNKNOWN|null[0]
     enum entry VIDEO // io.github.l2hyunwoo.ait/AlbumItemType.VIDEO|null[0]
 
     final val entries // io.github.l2hyunwoo.ait/AlbumItemType.entries|#static{}entries[0]
@@ -45,6 +47,7 @@ final enum class io.github.l2hyunwoo.ait/AlbumItemType : kotlin/Enum<io.github.l
 
 final enum class io.github.l2hyunwoo.ait/AppUpdateDialogResult : kotlin/Enum<io.github.l2hyunwoo.ait/AppUpdateDialogResult> { // io.github.l2hyunwoo.ait/AppUpdateDialogResult|null[0]
     enum entry CLOSE // io.github.l2hyunwoo.ait/AppUpdateDialogResult.CLOSE|null[0]
+    enum entry UNKNOWN // io.github.l2hyunwoo.ait/AppUpdateDialogResult.UNKNOWN|null[0]
     enum entry UPDATE // io.github.l2hyunwoo.ait/AppUpdateDialogResult.UPDATE|null[0]
 
     final val entries // io.github.l2hyunwoo.ait/AppUpdateDialogResult.entries|#static{}entries[0]
@@ -172,6 +175,7 @@ final enum class io.github.l2hyunwoo.ait/DeclaredAgeRangeStatus : kotlin/Enum<io
     enum entry INVALID_REQUEST // io.github.l2hyunwoo.ait/DeclaredAgeRangeStatus.INVALID_REQUEST|null[0]
     enum entry NOT_AVAILABLE // io.github.l2hyunwoo.ait/DeclaredAgeRangeStatus.NOT_AVAILABLE|null[0]
     enum entry SHARING // io.github.l2hyunwoo.ait/DeclaredAgeRangeStatus.SHARING|null[0]
+    enum entry UNKNOWN // io.github.l2hyunwoo.ait/DeclaredAgeRangeStatus.UNKNOWN|null[0]
     enum entry UNSUPPORTED_OS // io.github.l2hyunwoo.ait/DeclaredAgeRangeStatus.UNSUPPORTED_OS|null[0]
 
     final val entries // io.github.l2hyunwoo.ait/DeclaredAgeRangeStatus.entries|#static{}entries[0]
@@ -195,6 +199,7 @@ final enum class io.github.l2hyunwoo.ait/DeviceOrientation : kotlin/Enum<io.gith
 final enum class io.github.l2hyunwoo.ait/DeviceOs : kotlin/Enum<io.github.l2hyunwoo.ait/DeviceOs> { // io.github.l2hyunwoo.ait/DeviceOs|null[0]
     enum entry ANDROID // io.github.l2hyunwoo.ait/DeviceOs.ANDROID|null[0]
     enum entry IOS // io.github.l2hyunwoo.ait/DeviceOs.IOS|null[0]
+    enum entry UNKNOWN // io.github.l2hyunwoo.ait/DeviceOs.UNKNOWN|null[0]
 
     final val entries // io.github.l2hyunwoo.ait/DeviceOs.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.l2hyunwoo.ait/DeviceOs> // io.github.l2hyunwoo.ait/DeviceOs.entries.<get-entries>|<get-entries>#static(){}[0]
@@ -256,6 +261,7 @@ final enum class io.github.l2hyunwoo.ait/IapOfferType : kotlin/Enum<io.github.l2
     enum entry FREE_TRIAL // io.github.l2hyunwoo.ait/IapOfferType.FREE_TRIAL|null[0]
     enum entry NEW_SUBSCRIPTION // io.github.l2hyunwoo.ait/IapOfferType.NEW_SUBSCRIPTION|null[0]
     enum entry RETURNING // io.github.l2hyunwoo.ait/IapOfferType.RETURNING|null[0]
+    enum entry UNKNOWN // io.github.l2hyunwoo.ait/IapOfferType.UNKNOWN|null[0]
 
     final val entries // io.github.l2hyunwoo.ait/IapOfferType.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.l2hyunwoo.ait/IapOfferType> // io.github.l2hyunwoo.ait/IapOfferType.entries.<get-entries>|<get-entries>#static(){}[0]
@@ -268,6 +274,7 @@ final enum class io.github.l2hyunwoo.ait/IapProductType : kotlin/Enum<io.github.
     enum entry CONSUMABLE // io.github.l2hyunwoo.ait/IapProductType.CONSUMABLE|null[0]
     enum entry NON_CONSUMABLE // io.github.l2hyunwoo.ait/IapProductType.NON_CONSUMABLE|null[0]
     enum entry SUBSCRIPTION // io.github.l2hyunwoo.ait/IapProductType.SUBSCRIPTION|null[0]
+    enum entry UNKNOWN // io.github.l2hyunwoo.ait/IapProductType.UNKNOWN|null[0]
 
     final val entries // io.github.l2hyunwoo.ait/IapProductType.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.l2hyunwoo.ait/IapProductType> // io.github.l2hyunwoo.ait/IapProductType.entries.<get-entries>|<get-entries>#static(){}[0]
@@ -280,6 +287,7 @@ final enum class io.github.l2hyunwoo.ait/LeaderboardSubmitResult : kotlin/Enum<i
     enum entry LEADERBOARD_NOT_FOUND // io.github.l2hyunwoo.ait/LeaderboardSubmitResult.LEADERBOARD_NOT_FOUND|null[0]
     enum entry PROFILE_NOT_FOUND // io.github.l2hyunwoo.ait/LeaderboardSubmitResult.PROFILE_NOT_FOUND|null[0]
     enum entry SUCCESS // io.github.l2hyunwoo.ait/LeaderboardSubmitResult.SUCCESS|null[0]
+    enum entry UNKNOWN // io.github.l2hyunwoo.ait/LeaderboardSubmitResult.UNKNOWN|null[0]
     enum entry UNPARSABLE_SCORE // io.github.l2hyunwoo.ait/LeaderboardSubmitResult.UNPARSABLE_SCORE|null[0]
 
     final val entries // io.github.l2hyunwoo.ait/LeaderboardSubmitResult.entries|#static{}entries[0]
@@ -339,6 +347,7 @@ final enum class io.github.l2hyunwoo.ait/NotificationAgreementResult : kotlin/En
     enum entry AGREEMENT_REJECTED // io.github.l2hyunwoo.ait/NotificationAgreementResult.AGREEMENT_REJECTED|null[0]
     enum entry ALREADY_AGREED // io.github.l2hyunwoo.ait/NotificationAgreementResult.ALREADY_AGREED|null[0]
     enum entry NEW_AGREEMENT // io.github.l2hyunwoo.ait/NotificationAgreementResult.NEW_AGREEMENT|null[0]
+    enum entry UNKNOWN // io.github.l2hyunwoo.ait/NotificationAgreementResult.UNKNOWN|null[0]
 
     final val entries // io.github.l2hyunwoo.ait/NotificationAgreementResult.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.l2hyunwoo.ait/NotificationAgreementResult> // io.github.l2hyunwoo.ait/NotificationAgreementResult.entries.<get-entries>|<get-entries>#static(){}[0]
@@ -350,6 +359,7 @@ final enum class io.github.l2hyunwoo.ait/NotificationAgreementResult : kotlin/En
 final enum class io.github.l2hyunwoo.ait/OperationalEnvironment : kotlin/Enum<io.github.l2hyunwoo.ait/OperationalEnvironment> { // io.github.l2hyunwoo.ait/OperationalEnvironment|null[0]
     enum entry SANDBOX // io.github.l2hyunwoo.ait/OperationalEnvironment.SANDBOX|null[0]
     enum entry TOSS // io.github.l2hyunwoo.ait/OperationalEnvironment.TOSS|null[0]
+    enum entry UNKNOWN // io.github.l2hyunwoo.ait/OperationalEnvironment.UNKNOWN|null[0]
 
     final val entries // io.github.l2hyunwoo.ait/OperationalEnvironment.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.l2hyunwoo.ait/OperationalEnvironment> // io.github.l2hyunwoo.ait/OperationalEnvironment.entries.<get-entries>|<get-entries>#static(){}[0]
@@ -361,6 +371,7 @@ final enum class io.github.l2hyunwoo.ait/OperationalEnvironment : kotlin/Enum<io
 final enum class io.github.l2hyunwoo.ait/OrderStatus : kotlin/Enum<io.github.l2hyunwoo.ait/OrderStatus> { // io.github.l2hyunwoo.ait/OrderStatus|null[0]
     enum entry COMPLETED // io.github.l2hyunwoo.ait/OrderStatus.COMPLETED|null[0]
     enum entry REFUNDED // io.github.l2hyunwoo.ait/OrderStatus.REFUNDED|null[0]
+    enum entry UNKNOWN // io.github.l2hyunwoo.ait/OrderStatus.UNKNOWN|null[0]
 
     final val entries // io.github.l2hyunwoo.ait/OrderStatus.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.l2hyunwoo.ait/OrderStatus> // io.github.l2hyunwoo.ait/OrderStatus.entries.<get-entries>|<get-entries>#static(){}[0]
@@ -390,6 +401,7 @@ final enum class io.github.l2hyunwoo.ait/Permission : kotlin/Enum<io.github.l2hy
 final enum class io.github.l2hyunwoo.ait/PermissionDialogResult : kotlin/Enum<io.github.l2hyunwoo.ait/PermissionDialogResult> { // io.github.l2hyunwoo.ait/PermissionDialogResult|null[0]
     enum entry ALLOWED // io.github.l2hyunwoo.ait/PermissionDialogResult.ALLOWED|null[0]
     enum entry DENIED // io.github.l2hyunwoo.ait/PermissionDialogResult.DENIED|null[0]
+    enum entry UNKNOWN // io.github.l2hyunwoo.ait/PermissionDialogResult.UNKNOWN|null[0]
 
     final val entries // io.github.l2hyunwoo.ait/PermissionDialogResult.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.l2hyunwoo.ait/PermissionDialogResult> // io.github.l2hyunwoo.ait/PermissionDialogResult.entries.<get-entries>|<get-entries>#static(){}[0]
@@ -402,6 +414,7 @@ final enum class io.github.l2hyunwoo.ait/PermissionStatus : kotlin/Enum<io.githu
     enum entry ALLOWED // io.github.l2hyunwoo.ait/PermissionStatus.ALLOWED|null[0]
     enum entry DENIED // io.github.l2hyunwoo.ait/PermissionStatus.DENIED|null[0]
     enum entry NOT_DETERMINED // io.github.l2hyunwoo.ait/PermissionStatus.NOT_DETERMINED|null[0]
+    enum entry UNKNOWN // io.github.l2hyunwoo.ait/PermissionStatus.UNKNOWN|null[0]
 
     final val entries // io.github.l2hyunwoo.ait/PermissionStatus.entries|#static{}entries[0]
         final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.l2hyunwoo.ait/PermissionStatus> // io.github.l2hyunwoo.ait/PermissionStatus.entries.<get-entries>|<get-entries>#static(){}[0]
@@ -432,6 +445,7 @@ final enum class io.github.l2hyunwoo.ait/PurchaseError : kotlin/Enum<io.github.l
 
 final enum class io.github.l2hyunwoo.ait/RenewalCycle : kotlin/Enum<io.github.l2hyunwoo.ait/RenewalCycle> { // io.github.l2hyunwoo.ait/RenewalCycle|null[0]
     enum entry MONTHLY // io.github.l2hyunwoo.ait/RenewalCycle.MONTHLY|null[0]
+    enum entry UNKNOWN // io.github.l2hyunwoo.ait/RenewalCycle.UNKNOWN|null[0]
     enum entry WEEKLY // io.github.l2hyunwoo.ait/RenewalCycle.WEEKLY|null[0]
     enum entry YEARLY // io.github.l2hyunwoo.ait/RenewalCycle.YEARLY|null[0]
 
@@ -712,6 +726,19 @@ sealed interface io.github.l2hyunwoo.ait/GameProfile { // io.github.l2hyunwoo.ai
         final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/GameProfile.Found.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/GameProfile.Found.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/GameProfile.Found.toString|toString(){}[0]
+    }
+
+    final class Unknown : io.github.l2hyunwoo.ait/GameProfile { // io.github.l2hyunwoo.ait/GameProfile.Unknown|null[0]
+        constructor <init>(kotlin/String) // io.github.l2hyunwoo.ait/GameProfile.Unknown.<init>|<init>(kotlin.String){}[0]
+
+        final val statusCode // io.github.l2hyunwoo.ait/GameProfile.Unknown.statusCode|{}statusCode[0]
+            final fun <get-statusCode>(): kotlin/String // io.github.l2hyunwoo.ait/GameProfile.Unknown.statusCode.<get-statusCode>|<get-statusCode>(){}[0]
+
+        final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/GameProfile.Unknown.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): io.github.l2hyunwoo.ait/GameProfile.Unknown // io.github.l2hyunwoo.ait/GameProfile.Unknown.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/GameProfile.Unknown.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/GameProfile.Unknown.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/GameProfile.Unknown.toString|toString(){}[0]
     }
 
     final object NotFound : io.github.l2hyunwoo.ait/GameProfile { // io.github.l2hyunwoo.ait/GameProfile.NotFound|null[0]

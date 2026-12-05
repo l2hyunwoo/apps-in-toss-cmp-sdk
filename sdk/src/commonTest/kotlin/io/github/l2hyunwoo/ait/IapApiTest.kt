@@ -171,7 +171,7 @@ class IapApiTest {
         assertFailsWith<IllegalArgumentException> { c.iap.getSubscriptionInfo("") }
         assertFailsWith<IllegalArgumentException> { c.iap.getCompletedOrRefundedOrders(" ") }
         assertTrue(t.calls.isEmpty())
-        t.reply = """{"products":[{"sku":"coin","type":"OTHER","displayName":"","displayAmount":"","iconUrl":"","description":""}]}"""
+        t.reply = """{"products":[{"sku":"coin","type":1,"displayName":"","displayAmount":"","iconUrl":"","description":""}]}"""
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.iap.getProductItemList() }.code)
         t.reply = """{"orders":[{"orderId":"o1"}]}"""
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.iap.getPendingOrders() }.code)

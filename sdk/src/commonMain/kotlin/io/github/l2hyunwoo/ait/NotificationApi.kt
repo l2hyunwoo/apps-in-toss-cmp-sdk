@@ -13,10 +13,17 @@ public class NotificationApi internal constructor(private val client: AppsInToss
                 "newAgreement" -> NotificationAgreementResult.NEW_AGREEMENT
                 "alreadyAgreed" -> NotificationAgreementResult.ALREADY_AGREED
                 "agreementRejected" -> NotificationAgreementResult.AGREEMENT_REJECTED
-                else -> error("Unknown agreement result")
+                else -> NotificationAgreementResult.UNKNOWN
             }
         }
     }
 }
 
-public enum class NotificationAgreementResult { NEW_AGREEMENT, ALREADY_AGREED, AGREEMENT_REJECTED }
+public enum class NotificationAgreementResult {
+    NEW_AGREEMENT,
+    ALREADY_AGREED,
+    AGREEMENT_REJECTED,
+
+    /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
+    UNKNOWN,
+}

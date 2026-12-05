@@ -10,10 +10,10 @@ public class GameApi internal constructor(private val client: AppsInTossClient) 
         val result = client.call("gameProfile")
         return decode("game profile") {
             val obj = Json.parseToJsonElement(result).jsonObject
-            when (obj.string("statusCode")) {
+            when (val status = obj.string("statusCode")) {
                 "SUCCESS" -> GameProfile.Found(obj.string("nickname"), obj.string("profileImageUri"))
                 "PROFILE_NOT_FOUND" -> GameProfile.NotFound
-                else -> error("Unknown profile status")
+                else -> GameProfile.Unknown(status)
             }
         }
     }
@@ -23,7 +23,7 @@ public class GameApi internal constructor(private val client: AppsInTossClient) 
         require(score.isFinite()) { "Score must be finite" }
         val result = client.call("leaderboardSubmit", buildJsonObject { put("score", score.toString()) })
         return decode("leaderboard") {
-            LeaderboardSubmitResult.valueOf(Json.parseToJsonElement(result).jsonObject.string("statusCode"))
+            LeaderboardSubmitResult.entries.decodeOr(LeaderboardSubmitResult.UNKNOWN, Json.parseToJsonElement(result).jsonObject.string("statusCode"))
         }
     }
 
@@ -42,5 +42,17 @@ public class GameApi internal constructor(private val client: AppsInTossClient) 
 public sealed interface GameProfile {
     public data class Found(val nickname: String, val profileImageUri: String) : GameProfile
     public data object NotFound : GameProfile
+
+    /** 이 SDK가 모르는 공식 [statusCode]다. 공식 SDK가 새 상태를 추가하면 받을 수 있다. */
+    public data class Unknown(val statusCode: String) : GameProfile
 }
-public enum class LeaderboardSubmitResult { SUCCESS, LEADERBOARD_NOT_FOUND, PROFILE_NOT_FOUND, UNPARSABLE_SCORE }
+
+public enum class LeaderboardSubmitResult {
+    SUCCESS,
+    LEADERBOARD_NOT_FOUND,
+    PROFILE_NOT_FOUND,
+    UNPARSABLE_SCORE,
+
+    /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
+    UNKNOWN,
+}

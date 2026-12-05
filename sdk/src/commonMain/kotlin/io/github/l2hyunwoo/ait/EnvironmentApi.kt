@@ -12,7 +12,7 @@ public class EnvironmentApi internal constructor(private val client: AppsInTossC
     /** [Capability.ENVIRONMENT_INFO]가 필요하다. */
     public suspend fun environment(): OperationalEnvironment {
         val environment = value("environment")
-        return decode("environment") { OperationalEnvironment.entries.first { it.wire == environment } }
+        return decode("environment") { OperationalEnvironment.entries.decodeOr(OperationalEnvironment.UNKNOWN, environment) { it.wire } }
     }
 
     /** [Capability.ENVIRONMENT_INFO]가 필요하다. */
@@ -77,7 +77,7 @@ public class EnvironmentApi internal constructor(private val client: AppsInTossC
         val result = client.call("appUpdateDialog", payload)
         return decode("app update dialog") {
             val wire = Json.parseToJsonElement(result).jsonPrimitive.also { require(it.isString) }.content
-            AppUpdateDialogResult.entries.first { it.name.lowercase() == wire }
+            AppUpdateDialogResult.entries.decodeOr(AppUpdateDialogResult.UNKNOWN, wire) { it.name.lowercase() }
         }
     }
 
@@ -91,7 +91,13 @@ public class EnvironmentApi internal constructor(private val client: AppsInTossC
     }
 }
 
-public enum class OperationalEnvironment(internal val wire: String) { TOSS("toss"), SANDBOX("sandbox") }
+public enum class OperationalEnvironment(internal val wire: String) {
+    TOSS("toss"),
+    SANDBOX("sandbox"),
+
+    /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
+    UNKNOWN("unknown"),
+}
 
 public enum class NetworkStatus(internal val wire: String) {
     OFFLINE("OFFLINE"),
@@ -113,4 +119,7 @@ public enum class AppUpdateDialogResult {
 
     /** 다이얼로그를 닫았다. */
     CLOSE,
+
+    /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
+    UNKNOWN,
 }

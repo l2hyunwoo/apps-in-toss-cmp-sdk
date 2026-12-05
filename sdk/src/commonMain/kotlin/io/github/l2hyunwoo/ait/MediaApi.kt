@@ -24,7 +24,7 @@ public class MediaApi internal constructor(private val client: AppsInTossClient)
         maxWidth: Int = 1024,
         base64: Boolean = false,
     ): PermissionResult<List<AlbumItemResponse>> {
-        require(types.isNotEmpty() && maxCount > 0 && maxWidth > 0)
+        require(types.isNotEmpty() && AlbumItemType.UNKNOWN !in types && maxCount > 0 && maxWidth > 0)
         val result = client.call(
             "albumItemsGet",
             buildJsonObject {
@@ -38,7 +38,7 @@ public class MediaApi internal constructor(private val client: AppsInTossClient)
             Json.parseToJsonElement(result).jsonObject.permissionResult { value ->
                 value.jsonArray.map {
                     val obj = it.jsonObject
-                    AlbumItemResponse(obj.string("id"), obj.string("dataUri"), AlbumItemType.valueOf(obj.string("type")))
+                    AlbumItemResponse(obj.string("id"), obj.string("dataUri"), AlbumItemType.entries.decodeOr(AlbumItemType.UNKNOWN, obj.string("type")))
                 }
             }
         }
@@ -62,4 +62,10 @@ public class MediaApi internal constructor(private val client: AppsInTossClient)
 
 public data class ImageResponse(val id: String, val dataUri: String)
 public data class AlbumItemResponse(val id: String, val dataUri: String, val type: AlbumItemType)
-public enum class AlbumItemType { PHOTO, VIDEO }
+public enum class AlbumItemType {
+    PHOTO,
+    VIDEO,
+
+    /** 응답에만 온다. 요청 [MediaApi.getAlbumItems]의 types에는 넣을 수 없다. */
+    UNKNOWN,
+}

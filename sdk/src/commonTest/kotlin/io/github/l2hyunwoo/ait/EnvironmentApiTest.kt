@@ -37,7 +37,7 @@ class EnvironmentApiTest {
     }
 
     @Test fun `형식이 잘못된 응답은 INVALID_RESPONSE다`() = runTest {
-        transport.reply = "\"web\""
+        transport.reply = "1"
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { environment.environment() }.code)
         transport.reply = "null"
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { environment.deviceId() }.code)
@@ -67,8 +67,8 @@ class EnvironmentApiTest {
         )
     }
 
-    @Test fun `업데이트 다이얼로그의 알 수 없는 결과는 INVALID_RESPONSE다`() = runTest {
-        for (reply in listOf("\"later\"", "true", "null")) {
+    @Test fun `업데이트 다이얼로그의 형식이 잘못된 결과는 INVALID_RESPONSE다`() = runTest {
+        for (reply in listOf("true", "null")) {
             transport.reply = reply
             assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException>(reply) { environment.openAppUpdateDialog() }.code)
         }

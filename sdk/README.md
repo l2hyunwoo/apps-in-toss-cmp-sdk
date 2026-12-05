@@ -106,6 +106,7 @@ SDK를 쓰는 프로젝트는 Kotlin 2.5.0 이상이 필요합니다. SDK의 JS�
 - 공식 SDK의 Promise API는 `suspend fun`입니다. 사용자가 닫을 때까지 끝나지 않는 API(`file.openPDFViewer`, `notification.requestAgreement`, 광고 로드)도 `suspend fun`이며, 코루틴을 취소하면 공식 정리 함수를 호출합니다.
 - 이벤트가 여러 번 오는 API(`location.subscribeLocation`, `ads.showFullScreenAd`, `game.subscribeInfoOverlayHidden`)는 cold `Flow`입니다. 종료 이벤트 뒤에 완료하고, 수집을 취소하면 공식 구독을 해제합니다.
 - 공식 문서에 정의된 업무 결과는 예외가 아니라 결과 타입입니다. 권한이 필요한 API(`media`, `contacts`, `location`, `clipboard`)는 `PermissionResult.Granted` 또는 `PermissionResult.Denied`를 반환하며, 권한이 거부된 상태면 공식 함수를 호출하지 않습니다.
+- 공식 SDK가 이 SDK보다 새 버전이라 모르는 상태 값을 돌려주면 예외 대신 enum의 `UNKNOWN`이나 `GameProfile.Unknown`을 받습니다. 결과 enum을 `when`으로 처리할 때는 이 값도 다뤄야 합니다.
 - 이미지와 파일 데이터는 공식 SDK가 주는 base64 문자열을 그대로 전달합니다.
 - 배너 광고(`ads.tossAds.attachBanner`)는 Compose 캔버스 위에 `data-ait-banner` HTML 요소를 CSS px 좌표로 배치합니다. 반환된 `BannerHandle`의 `updateBounds()`로 위치를 갱신하고 `destroy()`로 해제합니다.
 

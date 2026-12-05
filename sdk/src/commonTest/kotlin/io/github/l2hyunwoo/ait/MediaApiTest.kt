@@ -42,7 +42,7 @@ class MediaApiTest {
             t.reply = reply
             assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.media.getPhotos() }.code)
         }
-        t.reply = """{"permission":"allowed","value":[{"id":"a","dataUri":"d","type":"AUDIO"}]}"""
+        t.reply = """{"permission":"allowed","value":[{"id":"a","dataUri":"d","type":1}]}"""
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.media.getAlbumItems() }.code)
     }
 }

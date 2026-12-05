@@ -150,7 +150,7 @@ class ClientTest {
         assertTrue(t.calls.isEmpty())
         t.reply = "1"
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.storage.getItem("k") }.code)
-        t.reply = """{"statusCode":"UNKNOWN"}"""
+        t.reply = """{"statusCode":1}"""
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.game.setLeaderboardScore(1.0) }.code)
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.game.getUserProfile() }.code)
     }
