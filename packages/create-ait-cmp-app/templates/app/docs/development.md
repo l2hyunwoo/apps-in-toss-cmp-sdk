@@ -9,7 +9,7 @@ corepack enable
 yarn install --immutable
 ```
 
-Android에는 Android SDK 37이, iOS에는 macOS와 Xcode가 추가로 필요합니다. 앱인토스 전용 프로젝트에는 네이티브 개발 도구가 필요하지 않습니다.
+Android에는 Android SDK 37.1이(없으면 Gradle이 설치합니다), iOS에는 macOS와 Xcode가 추가로 필요합니다. 앱인토스 전용 프로젝트에는 네이티브 개발 도구가 필요하지 않습니다.
 
 ## 앱인토스 실행과 배포물 생성
 

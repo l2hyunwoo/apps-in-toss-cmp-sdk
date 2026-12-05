@@ -10,7 +10,7 @@
 
 ## 실행
 
-JDK 17과 Android SDK 37을 준비하고 프로젝트 루트에서 빌드합니다.
+JDK 17과 Android SDK 37.1을 준비하고 프로젝트 루트에서 빌드합니다.
 
 ```sh
 ./gradlew :sample:androidApp:assembleDebug

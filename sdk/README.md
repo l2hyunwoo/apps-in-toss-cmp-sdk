@@ -2,6 +2,8 @@
 
 앱인토스 호스트 기능을 Kotlin JS·Wasm에서 호출하는 라이브러리입니다. 공식 웹 SDK 호출은 SDK 내부 [JS 리소스](src/webMain/resources/ait-cmp-bridge)가 담당하며, Kotlin에는 JSON 기반 연결 계약만 노출합니다.
 
+SDK를 쓰는 프로젝트는 Kotlin 2.5.0 이상이 필요합니다. SDK의 JS·Wasm 라이브러리는 Kotlin 2.5.0으로 빌드되며, 이전 Kotlin 컴파일러는 이 라이브러리를 읽지 못합니다.
+
 ## 제공 API
 
 | API | 역할 |
