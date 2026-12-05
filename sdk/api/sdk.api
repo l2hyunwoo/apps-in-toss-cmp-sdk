@@ -128,6 +128,14 @@ public final class io/github/l2hyunwoo/ait/AnonymousKeyAuthCode {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class io/github/l2hyunwoo/ait/AppUpdateDialogResult : java/lang/Enum {
+	public static final field CLOSE Lio/github/l2hyunwoo/ait/AppUpdateDialogResult;
+	public static final field UPDATE Lio/github/l2hyunwoo/ait/AppUpdateDialogResult;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/AppUpdateDialogResult;
+	public static fun values ()[Lio/github/l2hyunwoo/ait/AppUpdateDialogResult;
+}
+
 public final class io/github/l2hyunwoo/ait/AppsInTossClient {
 	public fun <init> (Lio/github/l2hyunwoo/ait/AppsInTossTransport;J)V
 	public synthetic fun <init> (Lio/github/l2hyunwoo/ait/AppsInTossTransport;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -334,6 +342,7 @@ public final class io/github/l2hyunwoo/ait/Capability : java/lang/Enum {
 	public static final field ADMOB Lio/github/l2hyunwoo/ait/Capability;
 	public static final field ALBUM Lio/github/l2hyunwoo/ait/Capability;
 	public static final field ANALYTICS Lio/github/l2hyunwoo/ait/Capability;
+	public static final field APP_UPDATE_DIALOG Lio/github/l2hyunwoo/ait/Capability;
 	public static final field BANNER_AD Lio/github/l2hyunwoo/ait/Capability;
 	public static final field CAMERA Lio/github/l2hyunwoo/ait/Capability;
 	public static final field CLIPBOARD Lio/github/l2hyunwoo/ait/Capability;
@@ -343,10 +352,12 @@ public final class io/github/l2hyunwoo/ait/Capability : java/lang/Enum {
 	public static final field DECLARED_AGE_RANGE Lio/github/l2hyunwoo/ait/Capability;
 	public static final field DEVICE_INFO Lio/github/l2hyunwoo/ait/Capability;
 	public static final field ENVIRONMENT_INFO Lio/github/l2hyunwoo/ait/Capability;
+	public static final field FOLDABLE_DISPLAY Lio/github/l2hyunwoo/ait/Capability;
 	public static final field FULL_SCREEN_AD Lio/github/l2hyunwoo/ait/Capability;
 	public static final field GAME_INFO_OVERLAY Lio/github/l2hyunwoo/ait/Capability;
 	public static final field GAME_PROFILE Lio/github/l2hyunwoo/ait/Capability;
 	public static final field HAPTIC Lio/github/l2hyunwoo/ait/Capability;
+	public static final field HINGE_STATE Lio/github/l2hyunwoo/ait/Capability;
 	public static final field HOST_EVENTS Lio/github/l2hyunwoo/ait/Capability;
 	public static final field IAP Lio/github/l2hyunwoo/ait/Capability;
 	public static final field IAP_SUBSCRIPTION Lio/github/l2hyunwoo/ait/Capability;
@@ -530,6 +541,8 @@ public final class io/github/l2hyunwoo/ait/DeclaredAgeRangeStatus : java/lang/En
 }
 
 public final class io/github/l2hyunwoo/ait/DeviceApi {
+	public final fun getFoldableDisplayInfo (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun hingeStates ()Lkotlinx/coroutines/flow/Flow;
 	public final fun locale (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun openURL (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun os (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -561,6 +574,8 @@ public final class io/github/l2hyunwoo/ait/EnvironmentApi {
 	public final fun groupId (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun initialURL (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun isMinVersionSupported (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun openAppUpdateDialog (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun openAppUpdateDialog$default (Lio/github/l2hyunwoo/ait/EnvironmentApi;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun tossAppVersion (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
@@ -582,6 +597,19 @@ public final class io/github/l2hyunwoo/ait/FileApi {
 	public final fun openPDFViewer (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun openPDFViewer$default (Lio/github/l2hyunwoo/ait/FileApi;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun saveBase64 (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/github/l2hyunwoo/ait/FoldableDisplayInfo {
+	public fun <init> (ZLio/github/l2hyunwoo/ait/HingeState;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Lio/github/l2hyunwoo/ait/HingeState;
+	public final fun copy (ZLio/github/l2hyunwoo/ait/HingeState;)Lio/github/l2hyunwoo/ait/FoldableDisplayInfo;
+	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/FoldableDisplayInfo;ZLio/github/l2hyunwoo/ait/HingeState;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/FoldableDisplayInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHingeState ()Lio/github/l2hyunwoo/ait/HingeState;
+	public fun hashCode ()I
+	public final fun isFoldableDisplay ()Z
+	public fun toString ()Ljava/lang/String;
 }
 
 public abstract interface class io/github/l2hyunwoo/ait/FullScreenAdEvent {
@@ -686,6 +714,31 @@ public final class io/github/l2hyunwoo/ait/HapticType : java/lang/Enum {
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/HapticType;
 	public static fun values ()[Lio/github/l2hyunwoo/ait/HapticType;
+}
+
+public final class io/github/l2hyunwoo/ait/HingeState {
+	public fun <init> (ZLjava/lang/Double;Lio/github/l2hyunwoo/ait/HingeStatus;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/Double;
+	public final fun component3 ()Lio/github/l2hyunwoo/ait/HingeStatus;
+	public final fun copy (ZLjava/lang/Double;Lio/github/l2hyunwoo/ait/HingeStatus;)Lio/github/l2hyunwoo/ait/HingeState;
+	public static synthetic fun copy$default (Lio/github/l2hyunwoo/ait/HingeState;ZLjava/lang/Double;Lio/github/l2hyunwoo/ait/HingeStatus;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/HingeState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAngleRadians ()Ljava/lang/Double;
+	public final fun getAvailable ()Z
+	public final fun getStatus ()Lio/github/l2hyunwoo/ait/HingeStatus;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/l2hyunwoo/ait/HingeStatus : java/lang/Enum {
+	public static final field CLOSED Lio/github/l2hyunwoo/ait/HingeStatus;
+	public static final field FULLY_OPEN Lio/github/l2hyunwoo/ait/HingeStatus;
+	public static final field PARTIALLY_OPEN Lio/github/l2hyunwoo/ait/HingeStatus;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/HingeStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/HingeStatus;
+	public static fun values ()[Lio/github/l2hyunwoo/ait/HingeStatus;
 }
 
 public abstract interface class io/github/l2hyunwoo/ait/HostEvent {

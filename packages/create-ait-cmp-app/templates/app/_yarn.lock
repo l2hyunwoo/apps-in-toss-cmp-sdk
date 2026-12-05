@@ -25,9 +25,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@apps-in-toss/cli@npm:3.10.0":
-  version: 3.10.0
-  resolution: "@apps-in-toss/cli@npm:3.10.0"
+"@apps-in-toss/cli@npm:3.12.1":
+  version: 3.12.1
+  resolution: "@apps-in-toss/cli@npm:3.12.1"
   dependencies:
     "@apps-in-toss/ait-format": "npm:1.0.0"
     "@clack/prompts": "npm:^1.3.0"
@@ -38,21 +38,21 @@ __metadata:
     uuidv7: "npm:^1.2.1"
   bin:
     ait: dist/index.js
-  checksum: 10c0/785e4a6caa8afbf32aba446b9a802ee1803e75e7788867b4fe17fdee2d783965a0f65fc66dceaf2246a7fe6035caf1a1ba4cca2661993932205296b0e9e1d2c2
+  checksum: 10c0/5f3390c2b13e5f3e55db6b14bc1560f9af0d95f1cb8a8b2e7ba8061d25cbe8bddf87ca1050e5f7507b2070559a429a7e2d52044705d86b91942e02aeca3b6b72
   languageName: node
   linkType: hard
 
-"@apps-in-toss/web-framework@npm:3.10.0":
-  version: 3.10.0
-  resolution: "@apps-in-toss/web-framework@npm:3.10.0"
+"@apps-in-toss/web-framework@npm:3.12.1":
+  version: 3.12.1
+  resolution: "@apps-in-toss/web-framework@npm:3.12.1"
   dependencies:
-    "@apps-in-toss/cli": "npm:3.10.0"
-    "@webview-bridge/web": "npm:1.7.10"
+    "@apps-in-toss/cli": "npm:3.12.1"
+    "@webview-bridge/web": "npm:1.9.0"
     semver: "npm:^7.8.5"
     valibot: "npm:^1.4.2"
   bin:
     ait: bin/ait.js
-  checksum: 10c0/826a44a0e816fb603844a6069d18a72934abb5b38151810342f0398ed1988dc399ec3247b0aad1f034311aafdc9a17d2fa5b8accec46903e7a030b562264f999
+  checksum: 10c0/daaaf3ea3ef0c611d1fbb0f391aa68d3c9a2f2dcfc0cfbd7df86ed447320bd03a2d802170ddfacea6cc48ba2bc4c6bf4d13b3d889733f7849189f78213537ac0
   languageName: node
   linkType: hard
 
@@ -1104,27 +1104,27 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@webview-bridge/types@npm:1.7.10":
-  version: 1.7.10
-  resolution: "@webview-bridge/types@npm:1.7.10"
-  checksum: 10c0/8b66ab16e9b19d7dc9ad01702a195e5cebf6fa743c75b6b9aee136eefc0b7675fd43cf5da77cd2b6985b40fc43c7c113ded84ccd31a5b5f8fab862e06637523d
+"@webview-bridge/types@npm:1.9.0":
+  version: 1.9.0
+  resolution: "@webview-bridge/types@npm:1.9.0"
+  checksum: 10c0/04fd1004f089fc1941c0c6bea13643aa0c28285a36ef82b23c3bf6ff02d84b7c56c44d11d7c46187692b2deb84d0d32824ab4e5101b1adbcfff0458c869a4250
   languageName: node
   linkType: hard
 
-"@webview-bridge/utils@npm:1.7.10":
-  version: 1.7.10
-  resolution: "@webview-bridge/utils@npm:1.7.10"
-  checksum: 10c0/aaefaad7a1cb9b2af83d70dfeaeef504c93f9dd22f27dc50ae0fe563ddc0584cd05e83d1da7c0fa7f7207c2a9be780f4d599de6ef2fbf74fa57471d826bbe520
+"@webview-bridge/utils@npm:1.9.0":
+  version: 1.9.0
+  resolution: "@webview-bridge/utils@npm:1.9.0"
+  checksum: 10c0/c10934d5ef76eb38c8d23db7b9d3cdb23fb2b8d60c1bc26f18ece0a2cb154929ed99dd9d28885bf1c0911d5526f0ab21495ecc842397957c17a8d2385426b1b4
   languageName: node
   linkType: hard
 
-"@webview-bridge/web@npm:1.7.10":
-  version: 1.7.10
-  resolution: "@webview-bridge/web@npm:1.7.10"
+"@webview-bridge/web@npm:1.9.0":
+  version: 1.9.0
+  resolution: "@webview-bridge/web@npm:1.9.0"
   dependencies:
-    "@webview-bridge/types": "npm:1.7.10"
-    "@webview-bridge/utils": "npm:1.7.10"
-  checksum: 10c0/40a72884e2ef5075368ffbf7b3420fc5e3f3ccc8c9286c50e045d59285e4c6b01c4c260fad7a2b8f36b101c1c0d5d82addbcd020457b89e6ff769fcb17c650ac
+    "@webview-bridge/types": "npm:1.9.0"
+    "@webview-bridge/utils": "npm:1.9.0"
+  checksum: 10c0/bfd7215dd1f44ae59b8f15ee869c9d80dbb08bf5278b13f9b968812ba03befdae6b5ff03e75d680d02fe306e256ff81499c4505c1de3a565d4c3d7411af6152f
   languageName: node
   linkType: hard
 
@@ -1150,7 +1150,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "ait-cmp-template@workspace:."
   dependencies:
-    "@apps-in-toss/web-framework": "npm:3.10.0"
+    "@apps-in-toss/web-framework": "npm:3.12.1"
     "@eslint/js": "npm:10.0.1"
     esbuild: "npm:0.28.2"
     eslint: "npm:10.12.0"

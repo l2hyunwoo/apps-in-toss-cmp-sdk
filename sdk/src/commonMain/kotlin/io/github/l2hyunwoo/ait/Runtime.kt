@@ -38,6 +38,8 @@ public enum class Capability {
     HAPTIC,
     DEVICE_INFO,
     OPEN_URL,
+    FOLDABLE_DISPLAY,
+    HINGE_STATE,
 
     // media, contacts, location, permissions
     PHOTOS,
@@ -55,6 +57,7 @@ public enum class Capability {
     ENVIRONMENT_INFO,
     NETWORK_STATUS,
     SERVER_TIME,
+    APP_UPDATE_DIALOG,
 
     // game
     GAME_PROFILE,

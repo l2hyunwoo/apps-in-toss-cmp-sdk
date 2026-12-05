@@ -7,6 +7,7 @@ export default ({sdk, available, requireCapability}) => ({
     ENVIRONMENT_INFO: () => typeof sdk.Environment === 'object' && [...ENVIRONMENT_VALUES].every(name => name in sdk.Environment) && typeof sdk.isMinVersionSupported === 'function',
     NETWORK_STATUS: () => available(sdk.Environment?.getNetworkStatus),
     SERVER_TIME: () => available(sdk.Environment?.getServerTime),
+    APP_UPDATE_DIALOG: () => available(sdk.Environment?.openAppUpdateDialog),
   },
   calls: {
     environmentValue: ({name}) => {
@@ -19,5 +20,14 @@ export default ({sdk, available, requireCapability}) => ({
     },
     networkStatus: () => () => { requireCapability('NETWORK_STATUS'); return sdk.Environment.getNetworkStatus(); },
     serverTime: () => () => { requireCapability('SERVER_TIME'); return sdk.Environment.getServerTime(); },
+    appUpdateDialog: payload => {
+      const options = {};
+      for (const [name, type] of [['title', 'string'], ['description', 'string'], ['closeOnDimmerClick', 'boolean']]) {
+        if (payload[name] === undefined) continue;
+        if (typeof payload[name] !== type) throw new TypeError(`${name} must be a ${type}`);
+        options[name] = payload[name];
+      }
+      return () => { requireCapability('APP_UPDATE_DIALOG'); return sdk.Environment.openAppUpdateDialog(options); };
+    },
   },
 });

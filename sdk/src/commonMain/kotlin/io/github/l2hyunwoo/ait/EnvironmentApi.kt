@@ -59,6 +59,28 @@ public class EnvironmentApi internal constructor(private val client: AppsInTossC
         return decode("min version") { Json.parseToJsonElement(result).jsonPrimitive.also { require(!it.isString) }.boolean }
     }
 
+    /**
+     * 토스 앱 업데이트를 안내하는 다이얼로그를 띄운다. 사용자가 업데이트를 누르면 스토어의 토스 앱 화면으로 이동한다.
+     * null 인자는 공식 기본값을 쓴다. [closeOnDimmerClick]은 바깥 영역을 눌러 닫을 수 있는지다.
+     * [Capability.APP_UPDATE_DIALOG]가 필요하다.
+     */
+    public suspend fun openAppUpdateDialog(
+        title: String? = null,
+        description: String? = null,
+        closeOnDimmerClick: Boolean? = null,
+    ): AppUpdateDialogResult {
+        val payload = buildJsonObject {
+            title?.let { put("title", it) }
+            description?.let { put("description", it) }
+            closeOnDimmerClick?.let { put("closeOnDimmerClick", it) }
+        }
+        val result = client.call("appUpdateDialog", payload)
+        return decode("app update dialog") {
+            val wire = Json.parseToJsonElement(result).jsonPrimitive.also { require(it.isString) }.content
+            AppUpdateDialogResult.entries.first { it.name.lowercase() == wire }
+        }
+    }
+
     private suspend fun value(name: String): String {
         val result = client.call("environmentValue", buildJsonObject { put("name", name) })
         return decode("environment $name") { Json.parseToJsonElement(result).jsonPrimitive.also { require(it.isString) }.content }
@@ -82,4 +104,13 @@ public enum class NetworkStatus(internal val wire: String) {
     /** 세대 정보가 없는 iOS 셀룰러다. */
     WWAN("WWAN"),
     UNKNOWN("UNKNOWN"),
+}
+
+/** [EnvironmentApi.openAppUpdateDialog]의 결과다. */
+public enum class AppUpdateDialogResult {
+    /** 업데이트를 눌러 스토어로 이동했다. */
+    UPDATE,
+
+    /** 다이얼로그를 닫았다. */
+    CLOSE,
 }
