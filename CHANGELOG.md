@@ -2,6 +2,13 @@
 
 Kotlin SDK(`io.github.l2hyunwoo:apps-in-toss-sdk`)와 생성 CLI(`create-ait-cmp-app`)는 같은 버전으로 배포합니다. 코드를 바꿔야 하는 변경은 [이전 가이드](docs/MIGRATION.md)에 있습니다.
 
+## 다음 릴리스
+
+### 생성 CLI
+
+- 1.0.0-beta01·beta02로 만든 프로젝트의 `appsInTossApp`이 컴파일되지 않던 문제를 고쳤습니다. 템플릿이 앱에서 만들 수 없게 바뀐 `SafeAreaInsets` 생성자를 불렀습니다. 이미 만든 프로젝트는 `appsInTossApp/src/webMain/kotlin/Main.kt`에서 `mutableStateOf(SafeAreaInsets(0.0, 0.0, 0.0, 0.0))`를 `mutableStateOf<SafeAreaInsets?>(null)`로 바꾸고, `insets.bottom` 등을 `(insets?.bottom ?: 0.0)`으로 바꿉니다.
+- 생성 프로젝트의 CI가 `appsInTossApp`의 JS·Wasm 컴파일을 확인합니다.
+
 ## 1.0.0-beta02
 
 ### 추가
