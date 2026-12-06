@@ -69,7 +69,7 @@ export function createBridge(sdk, { mock = false } = {}) {
   return {
     host,
     supports: supported,
-    methods: { calls: Object.keys(calls), streams: Object.keys(streams) },
+    methods: { calls: Object.keys(calls), streams: Object.keys(streams), capabilities: Object.keys(capabilities) },
     call(method, payload, success, failure) {
       return request(lookup(calls, method)(JSON.parse(payload)), success, failure);
     },
