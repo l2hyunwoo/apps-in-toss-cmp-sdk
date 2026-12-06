@@ -2,6 +2,7 @@ package io.github.l2hyunwoo.ait
 
 import kotlinx.serialization.json.*
 
+/** 토스앱 로컬 저장소의 키-값 API다. */
 public class StorageApi internal constructor(private val client: AppsInTossClient) {
     /** 호스트의 영구 저장소를 읽는다. 키가 없으면 null을 반환한다. [Capability.STORAGE]가 필요하다. */
     public suspend fun getItem(key: String): String? {

@@ -2,6 +2,7 @@ package io.github.l2hyunwoo.ait
 
 import kotlinx.serialization.json.*
 
+/** 실행 환경·네트워크·서버 시간·앱 버전 API다. */
 public class EnvironmentApi internal constructor(private val client: AppsInTossClient) {
     /** [Capability.ENVIRONMENT_INFO]가 필요하다. */
     public suspend fun deviceId(): String = value("deviceId")
@@ -91,6 +92,7 @@ public class EnvironmentApi internal constructor(private val client: AppsInTossC
     }
 }
 
+/** 미니앱이 실행 중인 공식 운영 환경이다. */
 public enum class OperationalEnvironment(internal val wire: String) {
     TOSS("toss"),
     SANDBOX("sandbox"),
@@ -99,6 +101,7 @@ public enum class OperationalEnvironment(internal val wire: String) {
     UNKNOWN("unknown"),
 }
 
+/** [EnvironmentApi.getNetworkStatus]가 반환하는 네트워크 연결 상태다. */
 public enum class NetworkStatus(internal val wire: String) {
     OFFLINE("OFFLINE"),
     WIFI("WIFI"),

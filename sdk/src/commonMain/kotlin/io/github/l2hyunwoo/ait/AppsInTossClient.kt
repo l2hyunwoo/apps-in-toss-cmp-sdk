@@ -17,33 +17,82 @@ public class AppsInTossClient(private val transport: AppsInTossTransport, privat
     init {
         require(timeoutMillis > 0)
     }
+
+    /** client가 연결된 호스트다. */
     public val host: RuntimeHost get() = transport.host
     private var closed = false
     private val pending = mutableSetOf<() -> Unit>()
+
+    /** 현재 호스트에서 [capability]를 쓸 수 있으면 true다. [close] 뒤에는 false다. */
     public fun supports(capability: Capability): Boolean = !closed && transport.supports(capability)
 
+    /** 토스 로그인·서명 API다. */
     public val auth: AuthApi = AuthApi(this)
+
+    /** 익명 키·동의 데이터·연령대 API다. */
     public val user: UserApi = UserApi(this)
+
+    /** 공유 메시지·링크 API다. */
     public val share: ShareApi = ShareApi(this)
+
+    /** 화면 닫기·켜짐 유지·캡처 방지·방향 API다. */
     public val screen: ScreenApi = ScreenApi(this)
+
+    /** 내비게이션 바 API다. */
     public val navigationBar: NavigationBarApi = NavigationBarApi(this)
+
+    /** 토스앱 로컬 저장소 API다. */
     public val storage: StorageApi = StorageApi(this)
+
+    /** 햅틱·언어·OS·외부 URL·폴더블 API다. */
     public val device: DeviceApi = DeviceApi(this)
+
+    /** 사진·앨범·카메라 API다. */
     public val media: MediaApi = MediaApi(this)
+
+    /** 연락처 API다. */
     public val contacts: ContactsApi = ContactsApi(this)
+
+    /** 현재 위치·위치 구독 API다. */
     public val location: LocationApi = LocationApi(this)
+
+    /** 권한 조회·요청 API다. */
     public val permissions: PermissionsApi = PermissionsApi(this)
+
+    /** 클립보드 API다. */
     public val clipboard: ClipboardApi = ClipboardApi(this)
+
+    /** 실행 환경 API다. */
     public val environment: EnvironmentApi = EnvironmentApi(this)
+
+    /** 게임센터 프로필·리더보드 API다. */
     public val game: GameApi = GameApi(this)
+
+    /** 인앱 결제 API다. */
     public val iap: IapApi = IapApi(this)
+
+    /** 토스페이 API다. */
     public val tossPay: TossPayApi = TossPayApi(this)
+
+    /** 전면 광고·AdMob·배너 API다. */
     public val ads: AdsApi = AdsApi(this)
+
+    /** 프로모션 리워드 API다. */
     public val promotion: PromotionApi = PromotionApi(this)
+
+    /** 로그 기록 API다. */
     public val analytics: AnalyticsApi = AnalyticsApi(this)
+
+    /** 리뷰 요청 API다. */
     public val review: ReviewApi = ReviewApi(this)
+
+    /** 알림 동의 API다. */
     public val notification: NotificationApi = NotificationApi(this)
+
+    /** 파일(PDF 보기·저장) API다. */
     public val file: FileApi = FileApi(this)
+
+    /** origin 저장소 이전 API다. */
     public val migration: MigrationApi = MigrationApi(this)
 
     /** 뒤로 가기, 홈, safe-area 이벤트다. [Capability.HOST_EVENTS]가 필요하다. */
@@ -51,6 +100,10 @@ public class AppsInTossClient(private val transport: AppsInTossTransport, privat
         decode("host event") { decodeEvent(event) }
     }
 
+    /**
+     * client를 닫는다. 진행 중인 요청과 stream은 [ErrorCode.HOST_UNAVAILABLE]로 끝나고, 이후 요청도 같은 코드로 실패한다.
+     * 여러 번 호출해도 된다.
+     */
     public fun close() {
         if (closed) return
         closed = true

@@ -1,6 +1,19 @@
 package io.github.l2hyunwoo.ait
 
-public enum class RuntimeHost { APPS_IN_TOSS, SANDBOX, MOCK, BROWSER }
+/** client가 연결된 실행 호스트다. */
+public enum class RuntimeHost {
+    /** 토스 앱 안의 앱인토스 호스트다(공식 environment `toss`). */
+    APPS_IN_TOSS,
+
+    /** 앱인토스 sandbox 호스트다(공식 environment `sandbox`). */
+    SANDBOX,
+
+    /** 명시적으로 고른 mock bridge다. 토스 호스트 테스트가 아니다. */
+    MOCK,
+
+    /** 앱인토스 호스트가 아닌 일반 브라우저다. 모든 capability가 false이고 요청은 [ErrorCode.UNSUPPORTED]로 실패한다. */
+    BROWSER,
+}
 
 /** 현재 호스트가 실행할 수 있는 기능 묶음이다. 각 API는 필요한 capability를 문서에 적는다. */
 public enum class Capability {

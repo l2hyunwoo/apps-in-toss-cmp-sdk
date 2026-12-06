@@ -3,6 +3,7 @@ package io.github.l2hyunwoo.ait
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.*
 
+/** 알림(스마트 메시지) 수신 동의 API다. */
 public class NotificationApi internal constructor(private val client: AppsInTossClient) {
     /** 콘솔 스마트 메시지 [templateCode]의 동의 화면을 보여 준다. [Capability.NOTIFICATION_AGREEMENT]가 필요하다. */
     public suspend fun requestAgreement(templateCode: String): NotificationAgreementResult {
@@ -19,6 +20,7 @@ public class NotificationApi internal constructor(private val client: AppsInToss
     }
 }
 
+/** [NotificationApi.requestAgreement]의 결과로, 공식 `newAgreement`·`alreadyAgreed`·`agreementRejected`에 대응한다. */
 public enum class NotificationAgreementResult {
     NEW_AGREEMENT,
     ALREADY_AGREED,

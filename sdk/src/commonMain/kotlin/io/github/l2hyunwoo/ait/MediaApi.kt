@@ -2,6 +2,7 @@ package io.github.l2hyunwoo.ait
 
 import kotlinx.serialization.json.*
 
+/** 앨범과 카메라에서 이미지를 가져오는 API다. */
 public class MediaApi internal constructor(private val client: AppsInTossClient) {
     /** 앨범에서 사진을 읽는다. [base64]를 켜면 `dataUri`에 base64 데이터가 담긴다. [Capability.PHOTOS]가 필요하다. */
     public suspend fun getPhotos(maxCount: Int = 10, maxWidth: Int = 1024, base64: Boolean = false): PermissionResult<List<ImageResponse>> {
@@ -60,11 +61,26 @@ public class MediaApi internal constructor(private val client: AppsInTossClient)
     private fun JsonObject.image() = ImageResponse(string("id"), string("dataUri"))
 }
 
+/**
+ * 앨범이나 카메라에서 가져온 이미지다.
+ *
+ * @property dataUri 이미지 데이터 URI. base64를 켜면 base64 데이터가 담긴다.
+ * @property id 이미지 ID.
+ */
 @ConsistentCopyVisibility
 public data class ImageResponse internal constructor(val id: String, val dataUri: String)
 
+/**
+ * 사용자가 고른 앨범 항목이다.
+ *
+ * @property dataUri 항목 데이터 URI. base64를 켜면 base64 데이터가 담긴다.
+ * @property id 항목 ID.
+ * @property type 항목 종류.
+ */
 @ConsistentCopyVisibility
 public data class AlbumItemResponse internal constructor(val id: String, val dataUri: String, val type: AlbumItemType)
+
+/** 공식 `AlbumItemType` 값이다. */
 public enum class AlbumItemType {
     PHOTO,
     VIDEO,

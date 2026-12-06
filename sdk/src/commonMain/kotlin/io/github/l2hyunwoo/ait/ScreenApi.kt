@@ -2,6 +2,7 @@ package io.github.l2hyunwoo.ait
 
 import kotlinx.serialization.json.*
 
+/** 화면 닫기·켜 두기·캡처 방지·방향 API다. */
 public class ScreenApi internal constructor(private val client: AppsInTossClient) {
     /** 미니앱 화면을 닫는다. [Capability.CLOSE]가 필요하다. */
     public suspend fun close() {
@@ -31,4 +32,5 @@ public class ScreenApi internal constructor(private val client: AppsInTossClient
     }
 }
 
+/** [ScreenApi.setOrientation]에 넘기는 화면 방향이다. */
 public enum class DeviceOrientation { PORTRAIT, LANDSCAPE }

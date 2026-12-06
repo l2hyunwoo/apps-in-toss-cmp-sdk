@@ -6,7 +6,10 @@ package io.github.l2hyunwoo.ait
  */
 @SubclassOptInRequired(AppsInTossTransportApi::class)
 public interface AppsInTossTransport {
+    /** 이 transport가 연결된 호스트다. */
     public val host: RuntimeHost
+
+    /** [capability]를 쓸 수 있으면 true다. 기본 구현은 [RuntimeHost.BROWSER]가 아니면 true를 반환한다. */
     public fun supports(capability: Capability): Boolean = host != RuntimeHost.BROWSER
 
     /** 일회성 요청을 실행한다. [success]와 [failure] 중 정확히 하나만 호출된다. */

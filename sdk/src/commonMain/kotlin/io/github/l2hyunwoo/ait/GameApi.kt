@@ -4,6 +4,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.*
 
+/** 게임 프로필·리더보드·게임 정보 overlay API다. */
 public class GameApi internal constructor(private val client: AppsInTossClient) {
     /** [Capability.GAME_PROFILE]가 필요하다. */
     public suspend fun getUserProfile(): GameProfile {
@@ -39,16 +40,30 @@ public class GameApi internal constructor(private val client: AppsInTossClient) 
     public fun subscribeInfoOverlayHidden(): Flow<Unit> = client.stream("gameInfoOverlayHidden").map { }
 }
 
+/** [GameApi.getUserProfile]의 결과다. */
 public sealed interface GameProfile {
+    /**
+     * 게임 프로필이 있다.
+     *
+     * @property nickname 프로필 닉네임.
+     * @property profileImageUri 프로필 이미지 URI.
+     */
     @ConsistentCopyVisibility
     public data class Found internal constructor(val nickname: String, val profileImageUri: String) : GameProfile
+
+    /** 게임 프로필이 없다(공식 `PROFILE_NOT_FOUND`). */
     public data object NotFound : GameProfile
 
-    /** 이 SDK가 모르는 공식 [statusCode]다. 공식 SDK가 새 상태를 추가하면 받을 수 있다. */
+    /**
+     * 이 SDK가 모르는 공식 [statusCode]다. 공식 SDK가 새 상태를 추가하면 받을 수 있다.
+     *
+     * @property statusCode 공식 SDK가 보낸 상태 코드 원문.
+     */
     @ConsistentCopyVisibility
     public data class Unknown internal constructor(val statusCode: String) : GameProfile
 }
 
+/** [GameApi.setLeaderboardScore]의 결과로, 공식 `statusCode` 값에 대응한다. */
 public enum class LeaderboardSubmitResult {
     SUCCESS,
     LEADERBOARD_NOT_FOUND,

@@ -12,6 +12,7 @@ activity = "1.13.0"
 material3 = "1.13.0"
 ktlint = "1.8.0"
 maven-publish = "0.37.0"
+dokka = "2.3.0"
 [libraries]
 ktlint-cli = { module = "com.pinterest.ktlint:ktlint-cli", version.ref = "ktlint" }
 coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
@@ -31,3 +32,4 @@ compose = { id = "org.jetbrains.compose", version.ref = "compose" }
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
 android-application = { id = "com.android.application", version.ref = "agp" }
 maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "maven-publish" }
+dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }

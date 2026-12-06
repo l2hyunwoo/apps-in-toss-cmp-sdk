@@ -11,8 +11,12 @@ import kotlinx.coroutines.flow.transformWhile
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.*
 
+/** 광고 API다. 전면 광고는 이 클래스에서, AdMob 호환 별칭은 [admob]에서, 배너는 [tossAds]에서 쓴다. */
 public class AdsApi internal constructor(private val client: AppsInTossClient) {
+    /** AdMob용 공식 v2 호환 별칭이다. */
     public val admob: AdMobApi = AdMobApi(client)
+
+    /** 토스 배너 광고 API다. */
     public val tossAds: TossAdsApi = TossAdsApi(client)
 
     /** 전면 광고를 미리 불러오고 `loaded` 이벤트 뒤에 반환한다. [Capability.FULL_SCREEN_AD]가 필요하다. */
@@ -59,6 +63,7 @@ public class AdMobApi internal constructor(private val client: AppsInTossClient)
     }
 }
 
+/** 토스 배너 광고 API다. */
 public class TossAdsApi internal constructor(private val client: AppsInTossClient) {
     /** [attachBanner] 전에 배너 SDK를 한 번 초기화한다. [Capability.BANNER_AD]가 필요하다. */
     public suspend fun initialize() {
@@ -132,58 +137,160 @@ public class BannerHandle internal constructor(initial: BannerBounds) {
     }
 }
 
-/** viewport 왼쪽 위 모서리 기준의 배너 위치(CSS px)다. 웹에서는 Compose dp가 CSS px와 같다. */
+/**
+ * viewport 왼쪽 위 모서리 기준의 배너 위치(CSS px)다. 웹에서는 Compose dp가 CSS px와 같다.
+ *
+ * @property left 배너 왼쪽 가장자리의 x 좌표.
+ * @property top 배너 위쪽 가장자리의 y 좌표.
+ * @property width 배너 너비. 음수가 아니어야 한다.
+ * @property height 배너 높이. 음수가 아니어야 한다.
+ */
 public data class BannerBounds(val left: Double, val top: Double, val width: Double, val height: Double) {
     init {
         require(listOf(left, top, width, height).all { it.isFinite() } && width >= 0 && height >= 0) { "Bounds must be finite with non-negative size" }
     }
 }
 
+/** 배너 테마다. 공식 `attachBanner`의 `theme` 옵션으로 전달한다. */
 public enum class BannerTheme(internal val value: String) { AUTO("auto"), LIGHT("light"), DARK("dark") }
+
+/** 배너 톤이다. 공식 `attachBanner`의 `tone` 옵션으로 전달한다. */
 public enum class BannerTone(internal val value: String) { BLACK_AND_WHITE("blackAndWhite"), GREY("grey") }
+
+/** 배너 형태다. 공식 `attachBanner`의 `variant` 옵션으로 전달한다. */
 public enum class BannerVariant(internal val value: String) { CARD("card"), EXPANDED("expanded") }
 
+/** [TossAdsApi.attachBanner]로 붙인 배너의 slot 이벤트다. 공식 배너 콜백을 옮긴다. */
 public sealed interface BannerEvent {
+    /** 배너 slot ID다. [TossAdsApi.destroy]에 넘긴다. */
     public val slotId: String
+
+    /** 광고 그룹 ID다. */
     public val adGroupId: String
 
+    /**
+     * 공식 `onAdRendered` 콜백에서 온 이벤트다.
+     *
+     * @property slotId 배너 slot ID.
+     * @property adGroupId 광고 그룹 ID.
+     * @property creativeId 공식 `adMetadata.creativeId` 값.
+     * @property requestId 공식 `adMetadata.requestId` 값.
+     */
     @ConsistentCopyVisibility
     public data class Rendered internal constructor(override val slotId: String, override val adGroupId: String, val creativeId: String, val requestId: String) : BannerEvent
 
+    /**
+     * 공식 `onAdViewable` 콜백에서 온 이벤트다.
+     *
+     * @property slotId 배너 slot ID.
+     * @property adGroupId 광고 그룹 ID.
+     * @property creativeId 공식 `adMetadata.creativeId` 값.
+     * @property requestId 공식 `adMetadata.requestId` 값.
+     */
     @ConsistentCopyVisibility
     public data class Viewable internal constructor(override val slotId: String, override val adGroupId: String, val creativeId: String, val requestId: String) : BannerEvent
 
+    /**
+     * 공식 `onAdClicked` 콜백에서 온 이벤트다.
+     *
+     * @property slotId 배너 slot ID.
+     * @property adGroupId 광고 그룹 ID.
+     * @property creativeId 공식 `adMetadata.creativeId` 값.
+     * @property requestId 공식 `adMetadata.requestId` 값.
+     */
     @ConsistentCopyVisibility
     public data class Clicked internal constructor(override val slotId: String, override val adGroupId: String, val creativeId: String, val requestId: String) : BannerEvent
 
+    /**
+     * 공식 `onAdImpression` 콜백에서 온 이벤트다.
+     *
+     * @property slotId 배너 slot ID.
+     * @property adGroupId 광고 그룹 ID.
+     * @property creativeId 공식 `adMetadata.creativeId` 값.
+     * @property requestId 공식 `adMetadata.requestId` 값.
+     */
     @ConsistentCopyVisibility
     public data class Impression internal constructor(override val slotId: String, override val adGroupId: String, val creativeId: String, val requestId: String) : BannerEvent
 
+    /**
+     * 공식 `onAdFailedToRender` 콜백에서 온 이벤트다.
+     *
+     * @property slotId 배너 slot ID.
+     * @property adGroupId 광고 그룹 ID.
+     * @property errorCode 공식 `error.code` 값. bridge는 오류 메시지를 넘기지 않는다.
+     */
     @ConsistentCopyVisibility
     public data class FailedToRender internal constructor(override val slotId: String, override val adGroupId: String, val errorCode: Int) : BannerEvent
 
+    /**
+     * 공식 `onNoFill` 콜백에서 온 이벤트다.
+     *
+     * @property slotId 배너 slot ID.
+     * @property adGroupId 광고 그룹 ID.
+     */
     @ConsistentCopyVisibility
     public data class NoFill internal constructor(override val slotId: String, override val adGroupId: String) : BannerEvent
 }
 
+/** 전면 광고 표시 이벤트다. */
 public sealed interface FullScreenAdEvent {
+    /** 공식 `requested` 이벤트다. */
     public data object Requested : FullScreenAdEvent
+
+    /** 공식 `show` 이벤트다. */
     public data object Show : FullScreenAdEvent
+
+    /** 공식 `impression` 이벤트다. */
     public data object Impression : FullScreenAdEvent
+
+    /** 공식 `clicked` 이벤트다. */
     public data object Clicked : FullScreenAdEvent
+
+    /** 공식 `dismissed` 이벤트다. 이 이벤트 뒤에 흐름이 끝난다. */
     public data object Dismissed : FullScreenAdEvent
+
+    /** 공식 `failedToShow` 이벤트다. 이 이벤트 뒤에 흐름이 끝난다. */
     public data object FailedToShow : FullScreenAdEvent
 
+    /**
+     * 공식 `userEarnedReward` 이벤트다. 보상은 이 이벤트에서만 지급한다.
+     *
+     * @property unitType 공식 `data.unitType` 값.
+     * @property unitAmount 공식 `data.unitAmount` 값.
+     */
     @ConsistentCopyVisibility
     public data class UserEarnedReward internal constructor(val unitType: String, val unitAmount: Double) : FullScreenAdEvent
 }
 
+/**
+ * [AdMobApi.loadAppsInTossAdMob]의 결과다.
+ *
+ * @property adGroupId 광고 그룹 ID.
+ * @property adUnitId 공식 응답의 `adUnitId` 값.
+ * @property responseInfo 광고 로드 응답 정보.
+ */
 @ConsistentCopyVisibility
 public data class AdMobLoadResult internal constructor(val adGroupId: String, val adUnitId: String, val responseInfo: AdMobResponseInfo)
 
+/**
+ * 광고 로드 응답 정보다.
+ *
+ * @property adNetworkInfoArray 공식 응답의 `adNetworkInfoArray` 값.
+ * @property loadedAdNetworkInfo 공식 응답의 `loadedAdNetworkInfo` 값. 값이 없으면 null이다.
+ * @property responseId 공식 응답의 `responseId` 값. 값이 없으면 null이다.
+ */
 @ConsistentCopyVisibility
 public data class AdMobResponseInfo internal constructor(val adNetworkInfoArray: List<AdNetworkInfo>, val loadedAdNetworkInfo: AdNetworkInfo?, val responseId: String?)
 
+/**
+ * 광고를 채운 네트워크 정보다.
+ *
+ * @property adNetworkClassName 광고 네트워크 어댑터 클래스 이름.
+ * @property adSourceId 광고 소스 ID.
+ * @property adSourceInstanceId 광고 소스 인스턴스 ID.
+ * @property adSourceInstanceName 광고 소스 인스턴스 이름.
+ * @property adSourceName 광고 소스 이름.
+ */
 @ConsistentCopyVisibility
 public data class AdNetworkInfo internal constructor(
     val adSourceId: String,

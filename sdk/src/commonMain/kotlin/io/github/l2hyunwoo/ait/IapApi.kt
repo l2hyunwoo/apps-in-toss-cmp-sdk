@@ -137,10 +137,21 @@ private fun JsonObject.toProduct(): IapProduct {
     )
 }
 
+/** 주문 흐름의 결과다. */
 public sealed interface PurchaseResult {
+    /**
+     * 주문이 성공했다.
+     *
+     * @property order 공식 성공 이벤트의 주문 정보.
+     */
     @ConsistentCopyVisibility
     public data class Success internal constructor(val order: PurchaseOrder) : PurchaseResult
 
+    /**
+     * 주문이 실패했다.
+     *
+     * @property error 공식 주문 오류 코드.
+     */
     @ConsistentCopyVisibility
     public data class Failure internal constructor(val error: PurchaseError) : PurchaseResult
 }
@@ -160,6 +171,17 @@ public enum class PurchaseError {
     PRODUCT_NOT_GRANTED_BY_PARTNER,
 }
 
+/**
+ * 성공한 주문 정보다.
+ *
+ * @property orderId 주문 ID.
+ * @property displayName 공식 응답의 `displayName` 값.
+ * @property displayAmount 공식 응답의 `displayAmount` 값.
+ * @property amount 공식 응답의 `amount` 값.
+ * @property currency 공식 응답의 `currency` 값.
+ * @property fraction 공식 응답의 `fraction` 값.
+ * @property miniAppIconUrl 공식 응답의 `miniAppIconUrl` 값. 값이 없으면 null이다.
+ */
 @ConsistentCopyVisibility
 public data class PurchaseOrder internal constructor(
     val orderId: String,
@@ -171,6 +193,7 @@ public data class PurchaseOrder internal constructor(
     val miniAppIconUrl: String?,
 )
 
+/** 인앱 상품 유형이다. */
 public enum class IapProductType {
     CONSUMABLE,
     NON_CONSUMABLE,
@@ -179,6 +202,8 @@ public enum class IapProductType {
     /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
     UNKNOWN,
 }
+
+/** 구독 상품의 갱신 주기다. */
 public enum class RenewalCycle {
     WEEKLY,
     MONTHLY,
@@ -187,6 +212,8 @@ public enum class RenewalCycle {
     /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
     UNKNOWN,
 }
+
+/** 구독 상품 오퍼의 유형이다. */
 public enum class IapOfferType {
     FREE_TRIAL,
     NEW_SUBSCRIPTION,
@@ -196,7 +223,18 @@ public enum class IapOfferType {
     UNKNOWN,
 }
 
-/** [renewalCycle]은 [IapProductType.SUBSCRIPTION]에서만 값이 있다. */
+/**
+ * [renewalCycle]은 [IapProductType.SUBSCRIPTION]에서만 값이 있다.
+ *
+ * @property sku 상품 SKU.
+ * @property type 상품 유형.
+ * @property displayName 공식 응답의 `displayName` 값.
+ * @property displayAmount 공식 응답의 `displayAmount` 값.
+ * @property iconUrl 공식 응답의 `iconUrl` 값.
+ * @property description 공식 응답의 `description` 값.
+ * @property renewalCycle 구독 갱신 주기. 구독 상품이 아니면 null이다.
+ * @property offers 구독 상품의 오퍼 목록. 공식 응답에 오퍼가 없으면 빈 목록이다.
+ */
 @ConsistentCopyVisibility
 public data class IapProduct internal constructor(
     val sku: String,
@@ -209,13 +247,28 @@ public data class IapProduct internal constructor(
     val offers: List<IapOffer>,
 )
 
-/** [IapOfferType.FREE_TRIAL]에서는 [displayAmount]가 null이다. */
+/**
+ * [IapOfferType.FREE_TRIAL]에서는 [displayAmount]가 null이다.
+ *
+ * @property type 오퍼 유형.
+ * @property offerId 오퍼 ID. [IapApi.createSubscriptionPurchaseOrder]의 `offerId`로 넘긴다.
+ * @property period 공식 응답의 `period` 값.
+ * @property displayAmount 공식 응답의 `displayAmount` 값.
+ */
 @ConsistentCopyVisibility
 public data class IapOffer internal constructor(val type: IapOfferType, val offerId: String, val period: String, val displayAmount: String?)
 
+/**
+ * 결제는 됐지만 아직 지급 완료를 보고하지 않은 주문이다.
+ *
+ * @property orderId 주문 ID.
+ * @property sku 상품 SKU.
+ * @property paymentCompletedDate 공식 응답의 `paymentCompletedDate` 값.
+ */
 @ConsistentCopyVisibility
 public data class PendingOrder internal constructor(val orderId: String, val sku: String, val paymentCompletedDate: String)
 
+/** 완료·환불 주문의 상태다. */
 public enum class OrderStatus {
     COMPLETED,
     REFUNDED,
@@ -224,13 +277,37 @@ public enum class OrderStatus {
     UNKNOWN,
 }
 
+/**
+ * 완료되거나 환불된 주문이다.
+ *
+ * @property orderId 주문 ID.
+ * @property sku 상품 SKU.
+ * @property status 주문 상태.
+ * @property date 공식 응답의 `date` 값.
+ */
 @ConsistentCopyVisibility
 public data class CompletedOrRefundedOrder internal constructor(val orderId: String, val sku: String, val status: OrderStatus, val date: String)
 
+/**
+ * 완료·환불 주문 목록의 한 페이지다.
+ *
+ * @property hasNext 다음 페이지가 있으면 true다.
+ * @property nextKey 다음 페이지를 읽을 때 [IapApi.getCompletedOrRefundedOrders]에 넘기는 키. 값이 없으면 null이다.
+ * @property orders 이 페이지의 주문 목록.
+ */
 @ConsistentCopyVisibility
 public data class CompletedOrRefundedOrders internal constructor(val hasNext: Boolean, val nextKey: String?, val orders: List<CompletedOrRefundedOrder>)
 
-/** 공식 타입이 문서에 없는 값도 허용하므로 [status]는 문자열로 둔다. */
+/**
+ * 공식 타입이 문서에 없는 값도 허용하므로 [status]는 문자열로 둔다.
+ *
+ * @property catalogId 공식 응답의 `catalogId` 값.
+ * @property status 구독 상태. 공식 타입에 정의된 값은 `ACTIVE`, `EXPIRED`, `IN_GRACE_PERIOD`, `ON_HOLD`, `PAUSED`, `REVOKED`다.
+ * @property expiresAt 공식 응답의 `expiresAt` 값. 값이 없으면 null이다.
+ * @property isAutoRenew 공식 응답의 `isAutoRenew` 값.
+ * @property gracePeriodExpiresAt 공식 응답의 `gracePeriodExpiresAt` 값. 값이 없으면 null이다.
+ * @property isAccessible 공식 응답의 `isAccessible` 값.
+ */
 @ConsistentCopyVisibility
 public data class SubscriptionInfo internal constructor(
     val catalogId: Long,

@@ -20,6 +20,11 @@ public class TossPayApi internal constructor(private val client: AppsInTossClien
     }
 }
 
-/** [reason]은 인증 실패 이유를 설명한다. */
+/**
+ * [reason]은 인증 실패 이유를 설명한다.
+ *
+ * @property success 사용자 인증에 성공하면 true다.
+ * @property reason 공식 응답의 `reason` 값. 값이 없으면 null이다.
+ */
 @ConsistentCopyVisibility
 public data class TossPayAuthorization internal constructor(val success: Boolean, val reason: String?)

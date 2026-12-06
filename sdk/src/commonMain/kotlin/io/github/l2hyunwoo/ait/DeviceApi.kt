@@ -4,6 +4,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.*
 
+/** 햅틱·기기 정보·URL 열기·폴더블 디스플레이 API다. */
 public class DeviceApi internal constructor(private val client: AppsInTossClient) {
     /** [Capability.HAPTIC]가 필요하다. */
     public suspend fun triggerHaptic(type: HapticType) {
@@ -64,6 +65,7 @@ public class DeviceApi internal constructor(private val client: AppsInTossClient
     }
 }
 
+/** 기기 운영체제다. */
 public enum class DeviceOs(internal val wire: String) {
     IOS("ios"),
     ANDROID("android"),
@@ -72,6 +74,7 @@ public enum class DeviceOs(internal val wire: String) {
     UNKNOWN("unknown"),
 }
 
+/** [DeviceApi.triggerHaptic]에 넘기는 공식 햅틱 종류다. */
 public enum class HapticType(internal val wire: String) {
     TICK_WEAK("tickWeak"),
     TAP("tap"),

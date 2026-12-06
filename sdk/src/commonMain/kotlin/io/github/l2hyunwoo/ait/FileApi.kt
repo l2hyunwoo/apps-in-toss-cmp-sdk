@@ -3,6 +3,7 @@ package io.github.l2hyunwoo.ait
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.*
 
+/** PDF를 열고 파일을 기기에 저장하는 API다. */
 public class FileApi internal constructor(private val client: AppsInTossClient) {
     /** base64 PDF [data]를 네이티브 뷰어로 열고 사용자가 닫으면 반환한다. [Capability.PDF_VIEWER]가 필요하다. */
     public suspend fun openPDFViewer(data: String, filename: String? = null) {
