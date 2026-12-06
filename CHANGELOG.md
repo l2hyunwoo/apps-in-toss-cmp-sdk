@@ -1,0 +1,47 @@
+# CHANGELOG
+
+Kotlin SDK(`io.github.l2hyunwoo:apps-in-toss-sdk`)와 생성 CLI(`create-ait-cmp-app`)는 같은 버전으로 배포합니다. 코드를 바꿔야 하는 변경은 [이전 가이드](docs/MIGRATION.md)에 있습니다.
+
+## 1.0.0-beta01
+
+첫 beta 릴리스입니다. 이 버전부터 [호환성 정책](README.md#호환성-정책)에 따라 Kotlin SDK의 소스·바이너리 호환을 지킵니다.
+
+### 호환되지 않는 변경
+
+- SDK를 쓰는 프로젝트에 Kotlin 2.5.0 이상이 필요합니다. SDK는 Kotlin 2.5.0, Compose Multiplatform 1.13.0으로 빌드됩니다.
+- 공식 응답을 담는 `data class` 48개의 생성자와 `copy`가 `internal`이 됐습니다. 이후 속성을 추가해도 바이너리 호환이 유지됩니다.
+- `AppsInTossTransport`를 직접 구현하려면 `@OptIn(AppsInTossTransportApi::class)`가 필요합니다.
+- 상태 enum 14개에 `UNKNOWN`, `GameProfile`에 `Unknown(statusCode)`를 추가했습니다.
+
+### 변경
+
+- 공식 SDK가 이 SDK가 모르는 상태 값을 돌려주면 `INVALID_RESPONSE`로 실패하지 않고 `UNKNOWN`·`Unknown`으로 전달합니다.
+
+### 생성 CLI
+
+- 생성 프로젝트가 Kotlin 2.5.0, Compose Multiplatform 1.13.0을 쓰고, Android 앱 모듈은 Android API 37.1로 컴파일합니다.
+
+## 1.0.0-alpha07
+
+### 추가
+
+- 공식 `@apps-in-toss/web-framework` 3.12.1을 반영했습니다.
+- `device.getFoldableDisplayInfo()`, `device.hingeStates(): Flow<HingeState>`: 폴더블 디스플레이와 힌지 상태. 토스앱 Android 5.283.0, iOS 5.282.0 이상에서 쓸 수 있습니다.
+- `environment.openAppUpdateDialog(title?, description?, closeOnDimmerClick?)`: 토스앱 업데이트 다이얼로그.
+- capability `FOLDABLE_DISPLAY`, `HINGE_STATE`, `APP_UPDATE_DIALOG`.
+
+## 1.0.0-alpha06
+
+### 추가
+
+- 공식 `@apps-in-toss/web-framework` 3.10.0을 반영했습니다.
+- `navigationBar.addAccessoryButton(accessibilityLabel, iconName)`, `removeAccessoryButton()`, `accessoryButtonClicks(): Flow<Unit>`: 내비게이션 바 액세서리 버튼. capability `NAVIGATION_BAR_ACCESSORY_BUTTON`.
+- SDK 빌드에 `explicitApi()`와 JVM·JS·Wasm ABI 검사를 적용했습니다. 공개 API는 바뀌지 않았습니다.
+
+### 생성 CLI
+
+- `apps-in-toss.config.ts` 템플릿에서 공식 SDK가 deprecated로 바꾼 `brand`를 뺐습니다. 생략하면 공식 SDK의 기본 색을 씁니다.
+
+## 1.0.0-alpha05 이전
+
+Git 태그 `v1.0.0-alpha01`~`v1.0.0-alpha05`를 참고합니다.

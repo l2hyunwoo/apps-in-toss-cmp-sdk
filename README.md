@@ -34,6 +34,57 @@ Kotlin SDK는 JS·Wasm에서 앱인토스 기능을 제공합니다. Android·iO
 
 실제 토스앱의 인증·WebView 동작·검수는 별도 검증이 필요합니다.
 
+## 호환성 정책
+
+### 단계별 약속
+
+| 단계 | 버전 | 약속 |
+| --- | --- | --- |
+| alpha | `1.0.0-alphaNN` | 없음. 공개 API가 바뀔 수 있습니다. |
+| beta | `1.0.0-betaNN` | Kotlin SDK의 소스·바이너리 호환을 지킵니다. 공개 API는 아래 deprecation 절차로만 바꾸거나 제거합니다. 공개 API를 추가할 수 있습니다. |
+| rc | `1.0.0-rcNN` | beta와 같고, 공개 API도 추가하지 않습니다. |
+| stable | `1.0.0` 이후 | [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다. 1.x 안에서는 공개 API를 제거하지 않습니다. |
+
+바이너리 호환은 CI의 JVM·JS·Wasm ABI 검사(`sdk/api/`)로 확인합니다. SDK를 쓰는 프로젝트는 Kotlin 2.5.0 이상이 필요합니다.
+
+다음은 호환 약속에 포함되지 않습니다.
+
+- `@RequiresOptIn` 표식이 붙은 API. `@OptIn(AppsInTossTransportApi::class)`로 `AppsInTossTransport`를 직접 구현하는 코드가 여기에 해당합니다. transport에는 멤버가 추가될 수 있습니다.
+- SDK 내부 JS 브리지의 메서드 이름과 JSON 형식. Kotlin SDK와 같은 버전으로만 함께 씁니다.
+- 생성 CLI가 만드는 프로젝트 템플릿. 이미 생성한 프로젝트는 바뀌지 않습니다.
+
+### deprecation 절차
+
+beta부터 공개 API를 제거하거나 이름·시그니처를 바꿀 때는 다음 순서를 따릅니다.
+
+1. 대체 API와 함께 기존 API에 `@Deprecated(level = WARNING, replaceWith = ...)`를 붙여 배포합니다.
+2. 다음 릴리스에서 `level = ERROR`로 올립니다.
+3. 1.0.0 전에는 그다음 릴리스부터 제거할 수 있습니다. 1.0.0 이후에는 2.0에서만 제거합니다.
+
+공식 SDK가 API를 deprecated로 바꾸면 다음 minor 릴리스에서 같은 대체 API를 안내하는 `@Deprecated(WARNING)`를 붙입니다. 공식 SDK에서 API가 실제로 제거되면 Kotlin 메서드는 남기고, capability는 `false`, 호출은 `ErrorCode.UNSUPPORTED`가 됩니다.
+
+### 늘어날 수 있는 값
+
+- 공식 SDK의 상태·결과를 담는 enum과 `sealed` 타입에는 minor 릴리스에서 값이나 하위 타입이 추가될 수 있습니다. 추가한 값은 CHANGELOG에 적습니다. 이런 타입을 `else` 없는 `when`으로 처리하면 업데이트 후 컴파일 오류가 날 수 있습니다.
+- 이 SDK보다 새 공식 SDK가 모르는 값을 돌려주면 예외 대신 enum의 `UNKNOWN`이나 `GameProfile.Unknown`으로 전달합니다.
+- 공식 응답을 담는 타입(`HingeState`, `IapProduct` 등)은 앱에서 생성하거나 `copy`할 수 없습니다. 공식 응답에 필드가 늘면 minor 릴리스에서 속성을 추가합니다.
+
+### 지원하는 공식 SDK 버전
+
+`@apps-in-toss/web-framework` 3.0.1부터 현재 고정 버전(3.12.1)까지 CI에서 확인합니다. 3.0.1에 없는 API는 `ErrorCode.UNSUPPORTED`로 실패하고, 해당 capability는 `false`입니다. 실제 사용 가능 여부는 공식 `isSupported()`와 토스앱 버전에 따릅니다.
+
+- 고정 버전은 새 공식 버전을 확인한 뒤 올립니다.
+- 최소 버전은 minor 릴리스에서만 올리고, 한 릴리스 전에 릴리스 노트로 알립니다.
+
+### 공식 SDK 새 버전 대응
+
+매주 공식 SDK `latest`의 export와 공식 레퍼런스 색인을 저장된 목록과 비교하고, 차이가 있으면 `official-sdk-update` 이슈를 엽니다.
+
+- 새 공식 API는 minor 릴리스에서 연결합니다.
+- 공식 SDK의 동작 변경으로 기존 API가 깨지면 patch 릴리스에서 고칩니다.
+
+변경 내역은 [CHANGELOG](CHANGELOG.md)에, 버전 사이의 코드 변경 방법은 [이전 가이드](docs/MIGRATION.md)에 있습니다.
+
 ## SDK 변경 검증
 
 공개 선언에는 가시성과 필요한 반환 타입을 명시합니다. CI는 Kotlin 린트·JVM 테스트와 JS·Wasm 컴파일, 세 타깃의 ABI 검사를 실행합니다.
