@@ -3,6 +3,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.ComposeViewport
 import io.github.l2hyunwoo.ait.*
@@ -63,7 +66,42 @@ fun main() {
                         }
                     }
                 }) { Text("토스로 로그인해요") }
+                // mock 호스트는 광고 그룹 ID 없이도 자리표시 배너를 그린다.
+                val bannerAdGroupId = BANNER_AD_GROUP_ID.ifEmpty { if (client.host == RuntimeHost.MOCK) "mock-banner" else "" }
+                if (bannerAdGroupId.isNotEmpty() && client.supports(Capability.BANNER_AD)) BannerSlot(client, bannerAdGroupId) { status = it }
             })
         }
     }
+}
+
+// 앱인토스 콘솔에서 만든 배너 광고 그룹 ID를 넣으면 토스앱에서도 배너를 붙인다.
+private const val BANNER_AD_GROUP_ID = ""
+
+// 배너는 bridge가 Compose canvas 위에 올리는 HTML 요소라, 이 자리의 위치를 CSS px로 알려 준다.
+@Composable
+private fun BannerSlot(client: AppsInTossClient, adGroupId: String, onStatus: (String) -> Unit) {
+    val scope = rememberCoroutineScope()
+    val density = LocalDensity.current.density
+    var ready by remember { mutableStateOf(false) }
+    var bounds by remember { mutableStateOf<BannerBounds?>(null) }
+    LaunchedEffect(client) {
+        try {
+            client.ads.tossAds.initialize()
+            ready = true
+        } catch (e: AppsInTossException) {
+            onStatus("배너를 초기화하지 못했어요: ${e.code}")
+        }
+    }
+    val current = bounds
+    if (ready && current != null) {
+        val handle = remember { client.ads.tossAds.attachBanner(scope, adGroupId, current, onError = { onStatus("배너를 붙이지 못했어요: ${it.code}") }) }
+        LaunchedEffect(current) { handle.updateBounds(current) }
+        DisposableEffect(handle) { onDispose { handle.destroy() } }
+    }
+    Box(
+        Modifier.fillMaxWidth().height(96.dp).onGloballyPositioned { layout ->
+            val position = layout.positionInWindow()
+            bounds = BannerBounds(position.x / density.toDouble(), position.y / density.toDouble(), layout.size.width / density.toDouble(), layout.size.height / density.toDouble())
+        },
+    )
 }
