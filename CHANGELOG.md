@@ -7,6 +7,7 @@ Kotlin SDK(`io.github.l2hyunwoo:apps-in-toss-sdk`)와 생성 CLI(`create-ait-cmp
 ### 생성 CLI
 
 - 1.0.0-beta01·beta02로 만든 프로젝트의 `appsInTossApp`이 컴파일되지 않던 문제를 고쳤습니다. 템플릿이 앱에서 만들 수 없게 바뀐 `SafeAreaInsets` 생성자를 불렀습니다. 이미 만든 프로젝트는 `appsInTossApp/src/webMain/kotlin/Main.kt`에서 `mutableStateOf(SafeAreaInsets(0.0, 0.0, 0.0, 0.0))`를 `mutableStateOf<SafeAreaInsets?>(null)`로 바꾸고, `insets.bottom` 등을 `(insets?.bottom ?: 0.0)`으로 바꿉니다.
+- 생성 프로젝트에서 `./gradlew build`가 `shared-ui`의 Compose UI 테스트 구성 검사(`checkComposeUiTestConfigurationForJs`)로 실패하던 문제를 고쳤습니다. 이미 만든 프로젝트는 `shared-ui/build.gradle.kts` 끝에 `tasks.matching { it.name.startsWith("checkComposeUiTestConfigurationFor") }.configureEach { enabled = false }`를 더합니다. 웹 UI 테스트를 추가할 때는 대신 웹 타깃에 `binaries.executable()`을 둡니다.
 - 생성 프로젝트의 CI가 `appsInTossApp`의 JS·Wasm 컴파일을 확인합니다.
 
 ## 1.0.0-beta02
