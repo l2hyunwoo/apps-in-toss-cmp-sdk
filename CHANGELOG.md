@@ -2,6 +2,12 @@
 
 Kotlin SDK(`io.github.l2hyunwoo:apps-in-toss-sdk`)와 생성 CLI(`create-ait-cmp-app`)는 같은 버전으로 배포합니다. 코드를 바꿔야 하는 변경은 [이전 가이드](docs/MIGRATION.md)에 있습니다.
 
+## 다음 릴리스
+
+### 생성 CLI
+
+- 생성 프로젝트의 CI가 Gradle 플러그인을 먼저 내려받고, 네트워크 오류로 실패하면 최대 3번 시도합니다.
+
 ## 1.0.0-beta04
 
 ### 추가
