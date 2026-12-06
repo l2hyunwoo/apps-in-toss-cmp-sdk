@@ -67,6 +67,9 @@ jobs:
         run: |
           corepack enable
           yarn install --immutable
+      - name: Gradle 플러그인 내려받기(재시도)
+        # 플러그인 저장소의 일시적인 네트워크 실패를 Gradle 기본 재시도보다 길게 기다린다.
+        run: for attempt in 1 2 3; do ./gradlew help --no-daemon --console=plain && exit 0; sleep $((attempt * 30)); done; exit 1
       - name: 린트·계약 테스트
         run: |
           yarn lint:js
@@ -139,6 +142,9 @@ jobs:
           corepack enable
           mkdir -p build/npm-publish
           tar -xzf "build/release-artifacts/create-ait-cmp-app-$RELEASE_VERSION.tgz" -C build/npm-publish
+      - name: Gradle 플러그인 내려받기(재시도)
+        # 플러그인 저장소의 일시적인 네트워크 실패를 Gradle 기본 재시도보다 길게 기다린다.
+        run: for attempt in 1 2 3; do ./gradlew help --no-daemon --console=plain && exit 0; sleep $((attempt * 30)); done; exit 1
       - name: Maven Central 배포
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}

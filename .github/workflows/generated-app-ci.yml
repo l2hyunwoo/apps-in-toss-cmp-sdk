@@ -52,6 +52,9 @@ jobs:
         run: corepack enable
       - name: SDK 저장소 의존성 설치
         run: yarn install --immutable
+      - name: Gradle 플러그인 내려받기(재시도)
+        # 플러그인 저장소의 일시적인 네트워크 실패를 Gradle 기본 재시도보다 길게 기다린다.
+        run: for attempt in 1 2 3; do ./gradlew help --no-daemon --console=plain && exit 0; sleep $((attempt * 30)); done; exit 1
       - name: 로컬 SDK와 템플릿 생성
         run: yarn template
       - name: 배포용 CLI 패키지에서 앱 생성
