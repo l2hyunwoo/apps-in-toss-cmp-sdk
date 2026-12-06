@@ -13,7 +13,13 @@ import kotlinx.serialization.json.jsonPrimitive
  * @property bottom 아래쪽 여백.
  */
 @ConsistentCopyVisibility
-public data class SafeAreaInsets internal constructor(val top: Double, val left: Double, val right: Double, val bottom: Double)
+public data class SafeAreaInsets internal constructor(val top: Double, val left: Double, val right: Double, val bottom: Double) {
+    /** [SafeAreaInsets]의 상수다. */
+    public companion object {
+        /** 네 여백이 모두 0이다. 첫 [HostEvent.SafeArea]를 받기 전 초기값으로 쓴다. */
+        public val Zero: SafeAreaInsets = SafeAreaInsets(0.0, 0.0, 0.0, 0.0)
+    }
+}
 
 /** 호스트가 보내는 이벤트다. [AppsInTossClient.events]로 받는다. */
 public sealed interface HostEvent {
