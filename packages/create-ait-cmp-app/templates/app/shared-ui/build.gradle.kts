@@ -47,3 +47,6 @@ compose.resources {
     publicResClass = true
     packageOfResClass = "__PACKAGE_NAME__.resources"
 }
+
+// 웹 테스트 소스가 없는데도 Compose 1.13의 UI 테스트 구성 검사가 build를 실패시킨다. 테스트를 추가하면 대신 웹 타깃에 binaries.executable()을 둔다.
+tasks.matching { it.name.startsWith("checkComposeUiTestConfigurationFor") }.configureEach { enabled = false }

@@ -26,6 +26,7 @@ const ci=(await readFile('.github/workflows/ci.yml','utf8'))
   .replace('      - name: JS 테스트\n        run: yarn test\n','')
   .replace('name: JS 린트·테스트','name: JS 린트')
   .replace(':sdk:jvmTest :sample:shared-core:jvmTest',':shared-core:jvmTest')
+  .replaceAll(':sample:',':')
   .replace(/ {6}- name: Kotlin JS·Wasm 컴파일, ABI·KDoc 검사\n {8}run: \.\/gradlew :sdk:[^\n]*\n/,'');
 // 생성 앱에는 :sdk 모듈이 없다. SDK 전용 단계가 새로 생기면 여기서 걸러야 한다.
 if (ci.includes(':sdk:')) throw new Error('Template CI must not run :sdk tasks');

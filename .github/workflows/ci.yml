@@ -56,5 +56,7 @@ jobs:
         run: ./gradlew ktlintCheck --no-daemon --console=plain
       - name: Kotlin JVM 테스트
         run: ./gradlew :sdk:jvmTest :sample:shared-core:jvmTest --no-daemon --console=plain
+      - name: 앱인토스 앱 JS·Wasm 컴파일
+        run: ./gradlew :sample:appsInTossApp:compileKotlinJs :sample:appsInTossApp:compileKotlinWasmJs --no-daemon --console=plain
       - name: Kotlin JS·Wasm 컴파일, ABI·KDoc 검사
         run: ./gradlew :sdk:compileKotlinJs :sdk:compileKotlinWasmJs :sdk:checkKotlinAbi :sdk:dokkaGenerate --no-daemon --console=plain
