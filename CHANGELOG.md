@@ -2,6 +2,16 @@
 
 Kotlin SDK(`io.github.l2hyunwoo:apps-in-toss-sdk`)와 생성 CLI(`create-ait-cmp-app`)는 같은 버전으로 배포합니다. 코드를 바꿔야 하는 변경은 [이전 가이드](docs/MIGRATION.md)에 있습니다.
 
+## 다음 릴리스
+
+### 추가
+
+- `SafeAreaInsets.Zero`: 첫 안전 영역 이벤트를 받기 전 초기값으로 쓸 수 있는 0 여백.
+
+### 생성 CLI
+
+- `appsInTossApp`이 안전 영역 초기값으로 `SafeAreaInsets.Zero`를 씁니다.
+
 ## 1.0.0-beta03
 
 생성 CLI의 템플릿만 고친 patch 릴리스입니다. Kotlin SDK의 공개 API는 바뀌지 않았습니다.

@@ -21,7 +21,7 @@ fun main() {
         val navigation = remember { ServiceNavigation() }
         val storage = remember { BrowserDraftStorage() }
         var status by remember { mutableStateOf("앱인토스 전용 영역이에요. 현재 환경: ${client.host}") }
-        var insets by remember { mutableStateOf<SafeAreaInsets?>(null) }
+        var insets by remember { mutableStateOf(SafeAreaInsets.Zero) }
         DisposableEffect(client) { onDispose { client.close() } }
         LaunchedEffect(client) {
             if (client.host != RuntimeHost.BROWSER) {
@@ -41,7 +41,7 @@ fun main() {
             }
         }
         // 불투명한 토스 내비게이션 바가 이미 WebView 위에 있으므로 status bar 상단 inset을 더하면 빈 띠가 생긴다.
-        Box(Modifier.padding(bottom = (insets?.bottom ?: 0.0).dp, start = (insets?.left ?: 0.0).dp, end = (insets?.right ?: 0.0).dp)) {
+        Box(Modifier.padding(bottom = insets.bottom.dp, start = insets.left.dp, end = insets.right.dp)) {
             ServiceApp(state = navigation, storage = storage, showBackButton = client.host == RuntimeHost.MOCK, onShare = { text ->
                 scope.launch {
                     try {

@@ -1246,6 +1246,7 @@ public final class io/github/l2hyunwoo/ait/RuntimeHost : java/lang/Enum {
 }
 
 public final class io/github/l2hyunwoo/ait/SafeAreaInsets {
+	public static final field Companion Lio/github/l2hyunwoo/ait/SafeAreaInsets$Companion;
 	public final fun component1 ()D
 	public final fun component2 ()D
 	public final fun component3 ()D
@@ -1257,6 +1258,10 @@ public final class io/github/l2hyunwoo/ait/SafeAreaInsets {
 	public final fun getTop ()D
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/l2hyunwoo/ait/SafeAreaInsets$Companion {
+	public final fun getZero ()Lio/github/l2hyunwoo/ait/SafeAreaInsets;
 }
 
 public final class io/github/l2hyunwoo/ait/ScreenApi {

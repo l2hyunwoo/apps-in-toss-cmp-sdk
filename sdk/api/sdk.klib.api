@@ -1565,6 +1565,11 @@ final class io.github.l2hyunwoo.ait/SafeAreaInsets { // io.github.l2hyunwoo.ait/
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/SafeAreaInsets.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/SafeAreaInsets.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/SafeAreaInsets.toString|toString(){}[0]
+
+    final object Companion { // io.github.l2hyunwoo.ait/SafeAreaInsets.Companion|null[0]
+        final val Zero // io.github.l2hyunwoo.ait/SafeAreaInsets.Companion.Zero|{}Zero[0]
+            final fun <get-Zero>(): io.github.l2hyunwoo.ait/SafeAreaInsets // io.github.l2hyunwoo.ait/SafeAreaInsets.Companion.Zero.<get-Zero>|<get-Zero>(){}[0]
+    }
 }
 
 final class io.github.l2hyunwoo.ait/ScreenApi { // io.github.l2hyunwoo.ait/ScreenApi|null[0]
