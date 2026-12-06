@@ -1,8 +1,10 @@
 {
   "Transfer.getResult": {
-    "planned": "web-framework 3.12.0 Transfer, next change"
+    "bridge": "transferResult",
+    "capability": "TRANSFER"
   },
   "Transfer.request": {
-    "planned": "web-framework 3.12.0 Transfer, next change"
+    "bridge": "transferRequest",
+    "capability": "TRANSFER"
   }
 }

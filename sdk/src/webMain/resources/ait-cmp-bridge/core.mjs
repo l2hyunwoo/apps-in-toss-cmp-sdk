@@ -2,9 +2,18 @@ import { FEATURES } from './features/index.mjs';
 
 const KNOWN_ERRORS = new Set(['PERMISSION_DENIED', 'USER_CANCELLED', 'HOST_UNAVAILABLE', 'UNSUPPORTED']);
 
+// feature가 허용 목록에서 고른 공식 도메인 코드만 이 표식으로 reason에 남는다. 공식 오류 객체의 다른 속성은 통과하지 않는다.
+const REASON = Symbol('reason');
+
 export function errorPayload(error) {
   // SDK 메시지에는 민감한 데이터가 들어 있을 수 있으므로 인식한 코드만 남긴다.
-  return JSON.stringify({ code: KNOWN_ERRORS.has(error?.code) ? error.code : 'SDK_FAILURE' });
+  const code = KNOWN_ERRORS.has(error?.code) ? error.code : 'SDK_FAILURE';
+  const reason = error?.[REASON];
+  return JSON.stringify(typeof reason === 'string' ? { code, reason } : { code });
+}
+
+function domainError(reason) {
+  return { code: 'SDK_FAILURE', [REASON]: reason };
 }
 
 export function createBridge(sdk, { mock = false } = {}) {
@@ -27,7 +36,7 @@ export function createBridge(sdk, { mock = false } = {}) {
   function requireCapability(capability) {
     if (!supported(capability)) throw {code:'UNSUPPORTED'};
   }
-  const context = { sdk, available, requireCapability };
+  const context = { sdk, available, requireCapability, domainError };
   for (const feature of FEATURES) {
     const part = feature(context);
     for (const [target, entries] of [[capabilities, part.capabilities], [calls, part.calls], [streams, part.streams]]) {

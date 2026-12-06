@@ -82,11 +82,12 @@ public enum class Capability {
     ADMOB,
     BANNER_AD,
 
-    // iap, tossPay
+    // iap, tossPay, transfer
     IAP,
     IAP_SUBSCRIPTION,
     TOSS_PAY,
     TOSS_PAY_SUBSCRIPTION,
+    TRANSFER,
 
     // promotion, analytics, review, notification, file, migration
     PROMOTION_REWARD,

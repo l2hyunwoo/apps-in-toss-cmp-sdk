@@ -2,6 +2,14 @@
 
 Kotlin SDK(`io.github.l2hyunwoo:apps-in-toss-sdk`)와 생성 CLI(`create-ait-cmp-app`)는 같은 버전으로 배포합니다. 코드를 바꿔야 하는 변경은 [이전 가이드](docs/MIGRATION.md)에 있습니다.
 
+## 다음 릴리스
+
+### 추가
+
+- `transfer.request(amount?, deposit?)`, `transfer.getResult(transferId)`: 토스 송금. 토스앱 Android·iOS 5.277.0 이상에서 쓸 수 있습니다. capability `TRANSFER`.
+- `TransferBankCodes`(공식 `Transfer.bankCodes`의 기관 코드 44개), `TransferErrorReasons`.
+- `AppsInTossException.reason`: 공식 SDK의 도메인 오류 코드. 송금 오류는 `ErrorCode.SDK_FAILURE`와 함께 이 값에 공식 코드를 담습니다.
+
 ## 1.0.0-beta01
 
 첫 beta 릴리스입니다. 이 버전부터 [호환성 정책](README.md#호환성-정책)에 따라 Kotlin SDK의 소스·바이너리 호환을 지킵니다.
