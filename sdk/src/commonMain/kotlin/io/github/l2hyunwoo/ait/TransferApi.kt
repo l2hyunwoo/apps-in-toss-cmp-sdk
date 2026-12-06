@@ -11,6 +11,8 @@ public class TransferApi internal constructor(private val client: AppsInTossClie
     /**
      * 송금 화면을 연다. [Capability.TRANSFER]가 필요하다.
      *
+     * 앱인토스 콘솔에서 송금 기능 승인을 받아야 한다. 승인 전에는 [AppsInTossException.reason]이 [TransferErrorReasons.FEATURE_NOT_APPROVED]다.
+     *
      * 결과는 사용자가 화면을 끝까지 진행했는지만 알려 준다. 최종 상태는 [getResult]나 앱 서버에서 확인한다.
      *
      * @param amount 원 단위 금액. 양수여야 하며, null이면 사용자가 화면에서 입력한다.

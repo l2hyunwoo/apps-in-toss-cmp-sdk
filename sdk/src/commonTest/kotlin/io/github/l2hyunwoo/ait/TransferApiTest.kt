@@ -5,7 +5,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.test.*
 
 class TransferApiTest {
-    @Test fun `송금 요청은 금액과 입금 계좌를 보내고 결과를 디코딩한다`() = runTest {
+    @Test fun `송금 요청은 넘긴 금액과 입금 계좌만 보내고 결과를 디코딩한다`() = runTest {
         val t = FakeTransport()
         val c = AppsInTossClient(t)
         t.reply = """{"success":false,"transferId":"tr"}"""
@@ -13,6 +13,8 @@ class TransferApiTest {
         assertEquals("transferRequest" to "{}", t.calls.last())
         c.transfer.request(1000, TransferDeposit(TransferBankCodes.KAKAOBANK, "3333"))
         assertEquals("transferRequest" to """{"amount":1000,"depositBankCode":90,"depositAccountNo":"3333"}""", t.calls.last())
+        c.transfer.request(deposit = TransferDeposit(999, "1"))
+        assertEquals("transferRequest" to """{"depositBankCode":999,"depositAccountNo":"1"}""", t.calls.last())
     }
 
     @Test fun `송금 요청은 잘못된 입력을 보내지 않는다`() = runTest {
