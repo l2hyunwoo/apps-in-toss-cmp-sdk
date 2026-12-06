@@ -19,14 +19,38 @@ test('중복 feature 항목을 거부한다', async () => {
   }
 });
 
-test('최소 SDK는 없는 API를 unsupported로 보고한다', async () => {
-  const {FIXTURES} = await import('./fixtures/index.mjs');
-  const min = await import('toss-sdk-min');
-  const b = createBridge({...min, Environment: {environment: 'sandbox'}});
-  // fixture는 3.0.1에 공식 API가 없는 capability를 `absentInMin`에 나열한다.
-  for (const capability of FIXTURES.flatMap(f => f.absentInMin ?? [])) {
-    assert.equal(b.supports(capability), false, capability);
+/**
+ * 실제 공식 모듈에서 함수의 `isSupported`만 true로 바꾸고 `getPermission` 같은 나머지 속성은 유지한다. Node에는 토스앱이 없어 공식 `isSupported()`가 false를 돌려주므로
+ * export 모양만 비교한다. getter는 읽지 않고 그대로 옮긴다.
+ */
+function asHost(sdk) {
+  const host = fn => typeof fn === 'function' ? Object.assign((...args) => fn(...args), fn, {isSupported: () => true}) : fn;
+  const copy = {};
+  for (const [key, d] of Object.entries(Object.getOwnPropertyDescriptors(sdk))) {
+    const value = d.value;
+    if (value && typeof value === 'object') {
+      const members = Object.getOwnPropertyDescriptors(value);
+      for (const m of Object.values(members)) if ('value' in m) m.value = host(m.value);
+      copy[key] = Object.defineProperties({}, members);
+    } else copy[key] = host(value);
   }
+  copy.Environment = Object.defineProperty(copy.Environment ?? {}, 'environment', {value: 'sandbox'});
+  return copy;
+}
+
+test('지원 범위 양 끝(3.0.1과 고정 버전)에서 capability와 메서드가 공식 export와 맞다', async () => {
+  const {FIXTURES} = await import('./fixtures/index.mjs');
+  // fixture는 3.0.1에 공식 API가 없는 capability를 `absentInMin`에 나열한다.
+  const absent = new Set(FIXTURES.flatMap(f => f.absentInMin ?? []));
+  const calls = Object.assign({}, ...FIXTURES.map(f => f.calls ?? {}));
+  for (const [name, missing] of [['toss-sdk-min', absent], ['@apps-in-toss/web-framework', new Set()]]) {
+    const b = createBridge(asHost(await import(name)));
+    for (const capability of b.methods.capabilities) assert.equal(b.supports(capability), !missing.has(capability), `${name} ${capability}`);
+    for (const [method, f] of Object.entries(calls)) {
+      if (missing.has(f.capability)) await assert.rejects(callBridge(b, method, f.payload), {code: 'UNSUPPORTED'}, `${name} ${method}`);
+    }
+  }
+  assert.ok([...absent].every(c => createBridge({}).methods.capabilities.includes(c)), 'absentInMin에 없는 capability가 있다');
 });
 
 for (const name of ['toss-sdk-min', '@apps-in-toss/web-framework']) {
