@@ -14,7 +14,7 @@ Node 24 이상과 Corepack이 필요합니다.
 
 ```sh
 corepack enable
-yarn dlx create-ait-cmp-app@alpha my-app
+yarn dlx create-ait-cmp-app@beta my-app
 ```
 
 타깃·Kotlin 패키지·콘솔 appName·표시 이름을 질문하고, 생성 전에 요약과 확인을 받습니다. 기본 타깃은 앱인토스만 선택합니다.
@@ -22,11 +22,11 @@ yarn dlx create-ait-cmp-app@alpha my-app
 자동화 환경에서는 입력값을 명시합니다.
 
 ```sh
-yarn dlx create-ait-cmp-app@alpha my-app --yes \
+yarn dlx create-ait-cmp-app@beta my-app --yes \
   --package io.example.myapp --app-name my-app \
   --display-name '내 앱' --targets apps-in-toss,android,ios,web
 ```
 
 `--skip-install`로 설치를 생략할 수 있습니다. 기본 설치는 프로젝트에 지정한 Yarn 4의 `install --immutable`을 사용합니다. 기존 파일·비어 있지 않은 경로·심볼릭 링크를 보호하며 덮어쓰기 옵션은 제공하지 않습니다.
 
-Git 초기화·커밋·앱인토스 콘솔 등록·배포·네이티브 도구 설치는 수행하지 않습니다. 생성 앱의 README는 앱 구성을, 개발 가이드는 실행·검사·CI 방법을 안내합니다. 전체 옵션은 `yarn dlx create-ait-cmp-app@alpha --help`로 확인합니다.
+Git 초기화·커밋·앱인토스 콘솔 등록·배포·네이티브 도구 설치는 수행하지 않습니다. 생성 앱의 README는 앱 구성을, 개발 가이드는 실행·검사·CI 방법을 안내합니다. 전체 옵션은 `yarn dlx create-ait-cmp-app@beta --help`로 확인합니다.

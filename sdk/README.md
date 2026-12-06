@@ -123,20 +123,11 @@ SDK를 쓰는 프로젝트는 Kotlin 2.5.0 이상이 필요합니다. SDK의 JS�
 
 공식 SDK의 deprecated API와 호환 별칭은 대체 API로만 제공합니다. 공식 API 레퍼런스에 없는 `partner`, `tdsEvent`, `Viral`, `Promotion.openContactsInvite`, `onVisibilityChangedByTransparentServiceWeb`, `TossPay.checkoutPayment`, `TossPay.requestTossPayPaysBilling`은 제공하지 않습니다. 전체 분류는 [커버리지 매니페스트](test/coverage)에 있습니다.
 
-### 1.0.0-alpha04에서 이전
+### 버전 올리기
 
-| 이전 | 현재 |
-| --- | --- |
-| `requestTossLogin()` | `auth.login()` |
-| `getAnonymousKey()` | `user.getAnonymousKey()` |
-| `shareText(text)` | `share.sendMessage(text)` |
-| `closeScreen()` | `screen.close()` |
-| `generateHaptic(type)` | `device.triggerHaptic(type)` |
-| `getStorageItem`·`setStorageItem`·`removeStorageItem` | `storage.getItem`·`setItem`·`removeItem` |
-| `getGameProfile()` | `game.getUserProfile()` |
-| `submitLeaderboardScore(score)`, `openLeaderboard()` | `game.setLeaderboardScore(score)`, `game.openLeaderboard()` |
+호환성 정책은 [저장소 README](../README.md#호환성-정책), 버전별 코드 변경은 [이전 가이드](../docs/MIGRATION.md)에 있습니다.
 
-`AppsInTossTransport`는 `call`과 `stream` 두 메서드로 바뀌었습니다. 직접 구현한 transport가 있으면 두 메서드로 옮겨야 합니다.
+### 상태와 실패
 
 `RuntimeHost`, `Capability`, `HostEvent`, `ErrorCode`, `AppsInTossException`으로 상태와 실패를 구분합니다. 토스앱 버전이 최소 지원 버전보다 낮아 공식 SDK가 결과를 돌려주지 않으면 `ErrorCode.UNSUPPORTED`로 실패합니다. 리더보드는 콘솔 설정이 없으면 `LEADERBOARD_NOT_FOUND`를 반환합니다. 익명 키는 인증 증명이 아니며, 로그인 인가 코드의 서버 교환은 서비스가 구현해야 합니다.
 
