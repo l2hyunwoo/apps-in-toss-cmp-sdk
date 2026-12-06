@@ -81,6 +81,8 @@ SDK를 쓰는 프로젝트는 Kotlin 2.5.0 이상이 필요합니다. SDK의 JS�
 |  | `client.iap.getSubscriptionInfo()` | `IAP_SUBSCRIPTION` |
 | `client.tossPay` 토스페이 | `client.tossPay.authorize()` | `TOSS_PAY` |
 |  | `client.tossPay.authorizeSubscription()` | `TOSS_PAY_SUBSCRIPTION` |
+| `client.transfer` 토스 송금 | `client.transfer.request()` | `TRANSFER` |
+|  | `client.transfer.getResult()` | `TRANSFER` |
 | `client.ads` 전면 광고·AdMob·배너 | `client.ads.loadFullScreenAd()` | `FULL_SCREEN_AD` |
 |  | `client.ads.showFullScreenAd()` | `FULL_SCREEN_AD` |
 |  | `client.ads.admob.loadAppsInTossAdMob()` | `ADMOB` |
@@ -129,7 +131,7 @@ SDK를 쓰는 프로젝트는 Kotlin 2.5.0 이상이 필요합니다. SDK의 JS�
 
 ### 상태와 실패
 
-`RuntimeHost`, `Capability`, `HostEvent`, `ErrorCode`, `AppsInTossException`으로 상태와 실패를 구분합니다. 토스앱 버전이 최소 지원 버전보다 낮아 공식 SDK가 결과를 돌려주지 않으면 `ErrorCode.UNSUPPORTED`로 실패합니다. 리더보드는 콘솔 설정이 없으면 `LEADERBOARD_NOT_FOUND`를 반환합니다. 익명 키는 인증 증명이 아니며, 로그인 인가 코드의 서버 교환은 서비스가 구현해야 합니다.
+`RuntimeHost`, `Capability`, `HostEvent`, `ErrorCode`, `AppsInTossException`으로 상태와 실패를 구분합니다. 토스앱 버전이 최소 지원 버전보다 낮아 공식 SDK가 결과를 돌려주지 않으면 `ErrorCode.UNSUPPORTED`로 실패합니다. 리더보드는 콘솔 설정이 없으면 `LEADERBOARD_NOT_FOUND`를 반환합니다. 송금은 공식 오류를 `ErrorCode.SDK_FAILURE`로 알리고 공식 오류 코드를 `AppsInTossException.reason`(`TransferErrorReasons`)에 담습니다. 송금 화면의 `success`는 송금 완료가 아니므로 최종 상태는 `transfer.getResult()`나 서버에서 확인합니다. 익명 키는 인증 증명이 아니며, 로그인 인가 코드의 서버 교환은 서비스가 구현해야 합니다.
 
 ## 연결과 수명
 

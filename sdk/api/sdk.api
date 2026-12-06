@@ -152,13 +152,16 @@ public final class io/github/l2hyunwoo/ait/AppsInTossClient {
 	public final fun getShare ()Lio/github/l2hyunwoo/ait/ShareApi;
 	public final fun getStorage ()Lio/github/l2hyunwoo/ait/StorageApi;
 	public final fun getTossPay ()Lio/github/l2hyunwoo/ait/TossPayApi;
+	public final fun getTransfer ()Lio/github/l2hyunwoo/ait/TransferApi;
 	public final fun getUser ()Lio/github/l2hyunwoo/ait/UserApi;
 	public final fun supports (Lio/github/l2hyunwoo/ait/Capability;)Z
 }
 
 public final class io/github/l2hyunwoo/ait/AppsInTossException : java/lang/Exception {
 	public fun <init> (Lio/github/l2hyunwoo/ait/ErrorCode;Ljava/lang/String;)V
+	public fun <init> (Lio/github/l2hyunwoo/ait/ErrorCode;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun getCode ()Lio/github/l2hyunwoo/ait/ErrorCode;
+	public final fun getReason ()Ljava/lang/String;
 }
 
 public abstract interface class io/github/l2hyunwoo/ait/AppsInTossTransport {
@@ -363,6 +366,7 @@ public final class io/github/l2hyunwoo/ait/Capability : java/lang/Enum {
 	public static final field TOSS_PAY Lio/github/l2hyunwoo/ait/Capability;
 	public static final field TOSS_PAY_SUBSCRIPTION Lio/github/l2hyunwoo/ait/Capability;
 	public static final field TOSS_SIGN Lio/github/l2hyunwoo/ait/Capability;
+	public static final field TRANSFER Lio/github/l2hyunwoo/ait/Capability;
 	public static final field USER_ID Lio/github/l2hyunwoo/ait/Capability;
 	public static final field USER_KEY_AUTH_CODE Lio/github/l2hyunwoo/ait/Capability;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
@@ -1327,6 +1331,114 @@ public final class io/github/l2hyunwoo/ait/TossPayAuthorization {
 	public final fun getSuccess ()Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/l2hyunwoo/ait/TransferApi {
+	public final fun getResult (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun request (Ljava/lang/Long;Lio/github/l2hyunwoo/ait/TransferDeposit;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun request$default (Lio/github/l2hyunwoo/ait/TransferApi;Ljava/lang/Long;Lio/github/l2hyunwoo/ait/TransferDeposit;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class io/github/l2hyunwoo/ait/TransferBankCodes {
+	public static final field BUSANBANK I
+	public static final field CITI I
+	public static final field DAISHIN_SECURITIES I
+	public static final field DB_SECURITIES I
+	public static final field EUGENE_INVESTMENT_AND_SECURITIES I
+	public static final field GWANGJUBANK I
+	public static final field HANA I
+	public static final field HANA_SECURITIES I
+	public static final field HANWHA_INVESTMENT_AND_SECURITIES I
+	public static final field IBK I
+	public static final field IMBANK I
+	public static final field INSTANCE Lio/github/l2hyunwoo/ait/TransferBankCodes;
+	public static final field JEJUBANK I
+	public static final field JEONBUKBANK I
+	public static final field KAKAOBANK I
+	public static final field KAKAOPAY_SECURITIES I
+	public static final field KBANK I
+	public static final field KB_SECURITIES I
+	public static final field KDBBANK I
+	public static final field KIWOOM_SECURITIES I
+	public static final field KOOKMIN I
+	public static final field KOREA_INVESTMENT_AND_SECURITIES I
+	public static final field KYOBO_SECURITIES I
+	public static final field KYONGNAMBANK I
+	public static final field LOCALNONGHYEOP I
+	public static final field MERITZ_SECURITIES I
+	public static final field MIRAE_ASSET_SECURITIES I
+	public static final field NH_INVESTMENT_AND_SECURITIES I
+	public static final field NONGHYEOP I
+	public static final field POST I
+	public static final field SAEMAUL I
+	public static final field SAMSUNG_SECURITIES I
+	public static final field SANLIM I
+	public static final field SAVINGBANK I
+	public static final field SC I
+	public static final field SHINHAN I
+	public static final field SHINHAN_SECURITIES I
+	public static final field SHINHYEOP I
+	public static final field SHINYOUNG_SECURITIES I
+	public static final field SK_SECURITIES I
+	public static final field SUHYEOP I
+	public static final field TOSSBANK I
+	public static final field TOSS_SECURITIES I
+	public static final field WOORI I
+	public static final field YUANTA_SECURITIES I
+}
+
+public final class io/github/l2hyunwoo/ait/TransferDeposit {
+	public fun <init> (ILjava/lang/String;)V
+	public final fun getAccountNo ()Ljava/lang/String;
+	public final fun getBankCode ()I
+}
+
+public final class io/github/l2hyunwoo/ait/TransferErrorReasons {
+	public static final field FEATURE_NOT_APPROVED Ljava/lang/String;
+	public static final field INSTANCE Lio/github/l2hyunwoo/ait/TransferErrorReasons;
+	public static final field INVALID_PARAMS Ljava/lang/String;
+	public static final field ISSUE_REJECTED Ljava/lang/String;
+	public static final field SERVICE_UNAVAILABLE Ljava/lang/String;
+	public static final field TRANSFER_NOT_FOUND Ljava/lang/String;
+	public static final field UNKNOWN_ERROR Ljava/lang/String;
+}
+
+public final class io/github/l2hyunwoo/ait/TransferRequestResult {
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSuccess ()Z
+	public final fun getTransferId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/l2hyunwoo/ait/TransferResult {
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/github/l2hyunwoo/ait/TransferStatus;
+	public final fun component3 ()Ljava/lang/Long;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAmount ()Ljava/lang/Long;
+	public final fun getCompletedAt ()Ljava/lang/String;
+	public final fun getExpiredAt ()Ljava/lang/String;
+	public final fun getStatus ()Lio/github/l2hyunwoo/ait/TransferStatus;
+	public final fun getTransferId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/l2hyunwoo/ait/TransferStatus : java/lang/Enum {
+	public static final field EXPIRED Lio/github/l2hyunwoo/ait/TransferStatus;
+	public static final field FAILED Lio/github/l2hyunwoo/ait/TransferStatus;
+	public static final field PENDING Lio/github/l2hyunwoo/ait/TransferStatus;
+	public static final field RESERVED Lio/github/l2hyunwoo/ait/TransferStatus;
+	public static final field SUCCESS Lio/github/l2hyunwoo/ait/TransferStatus;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/TransferStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/TransferStatus;
+	public static fun values ()[Lio/github/l2hyunwoo/ait/TransferStatus;
 }
 
 public final class io/github/l2hyunwoo/ait/UserApi {

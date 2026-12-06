@@ -15,6 +15,7 @@ import environment from './environment.mjs';
 import game from './game.mjs';
 import iap from './iap.mjs';
 import tossPay from './tossPay.mjs';
+import transfer from './transfer.mjs';
 import ads from './ads.mjs';
 import promotion from './promotion.mjs';
 import analytics from './analytics.mjs';
@@ -28,4 +29,4 @@ import migration from './migration.mjs';
 //   streams[method] = {payload, run: async ctx => {}}
 //   absentInMin = 최소 SDK(3.0.1)에 없는 [capability, ...]
 // `settle(value)`는 성공 확인에서는 값을, 늦은 결과 확인에서는 끝나지 않는 promise를 반환한다.
-export const FIXTURES = [host, auth, user, share, screen, navigationBar, storage, device, media, contacts, location, permissions, clipboard, environment, game, iap, tossPay, ads, promotion, analytics, review, notification, file, migration];
+export const FIXTURES = [host, auth, user, share, screen, navigationBar, storage, device, media, contacts, location, permissions, clipboard, environment, game, iap, tossPay, transfer, ads, promotion, analytics, review, notification, file, migration];

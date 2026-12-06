@@ -22,6 +22,7 @@ import review from './review.mjs';
 import notification from './notification.mjs';
 import file from './file.mjs';
 import migration from './migration.mjs';
+import transfer from './transfer.mjs';
 
 // 각 feature는 {capabilities, calls, streams}를 반환하고, core는 중복 이름을 거부한다.
-export const FEATURES = [host, auth, user, share, screen, navigationBar, storage, device, media, contacts, location, permissions, clipboard, environment, game, iap, tossPay, ads, promotion, analytics, review, notification, file, migration];
+export const FEATURES = [host, auth, user, share, screen, navigationBar, storage, device, media, contacts, location, permissions, clipboard, environment, game, iap, tossPay, transfer, ads, promotion, analytics, review, notification, file, migration];

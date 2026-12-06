@@ -74,6 +74,9 @@ public class AppsInTossClient(private val transport: AppsInTossTransport, privat
     /** 토스페이 API다. */
     public val tossPay: TossPayApi = TossPayApi(this)
 
+    /** 토스 송금 API다. */
+    public val transfer: TransferApi = TransferApi(this)
+
     /** 전면 광고·AdMob·배너 API다. */
     public val ads: AdsApi = AdsApi(this)
 

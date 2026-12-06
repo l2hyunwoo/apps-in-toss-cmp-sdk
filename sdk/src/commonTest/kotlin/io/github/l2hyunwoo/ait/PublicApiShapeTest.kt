@@ -103,6 +103,8 @@ class PublicApiShapeTest {
         expect("iapSubscriptionInfo") { client.iap.getSubscriptionInfo("order") }
         expect("tossPayAuthorize") { client.tossPay.authorize("token") }
         expect("tossPayAuthorizeSubscription") { client.tossPay.authorizeSubscription("token") }
+        expect("transferRequest") { client.transfer.request(1000, TransferDeposit(TransferBankCodes.TOSSBANK, "1000")) }
+        expect("transferResult") { client.transfer.getResult("transfer") }
 
         expect("loadFullScreenAd") { client.ads.loadFullScreenAd("ad") }
         expectFlow("showFullScreenAd") { client.ads.showFullScreenAd("ad") }
@@ -130,6 +132,6 @@ class PublicApiShapeTest {
         expect("migrationOriginStorage") { client.migration.getOriginStorage() }
 
         // 커버리지 매니페스트의 브리지 method 수(reply 제외)와 같아야 한다. deviceValue·environmentValue는 여러 메서드가 공유한다.
-        assertEquals(78, reached.size)
+        assertEquals(80, reached.size)
     }
 }

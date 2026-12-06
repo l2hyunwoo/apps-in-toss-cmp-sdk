@@ -1,6 +1,7 @@
 package io.github.l2hyunwoo.ait
 
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
@@ -35,11 +36,17 @@ public enum class ErrorCode {
  * 앱인토스 요청이 실패하면 던진다.
  *
  * @property code 실패 종류.
+ * @property reason 공식 SDK의 도메인 오류 코드. 예: [TransferErrorReasons]. 없으면 null이다.
  */
-public class AppsInTossException(public val code: ErrorCode, message: String) : Exception(message)
+public class AppsInTossException(public val code: ErrorCode, message: String, public val reason: String?) : Exception(message) {
+    /** [reason] 없이 만든다. */
+    public constructor(code: ErrorCode, message: String) : this(code, message, null)
+}
 
 internal fun decodeError(raw: String): AppsInTossException {
-    val code = runCatching { Json.parseToJsonElement(raw).jsonObject["code"]?.jsonPrimitive?.content }.getOrNull()
+    val obj = runCatching { Json.parseToJsonElement(raw).jsonObject }.getOrNull()
+    val code = obj?.get("code")?.jsonPrimitive?.content
     val known = ErrorCode.entries.firstOrNull { it.name == code } ?: ErrorCode.SDK_FAILURE
-    return AppsInTossException(known, "Apps in Toss request failed ($known)")
+    val reason = (obj?.get("reason") as? JsonPrimitive)?.takeIf { it.isString }?.content
+    return AppsInTossException(known, "Apps in Toss request failed ($known)", reason)
 }
