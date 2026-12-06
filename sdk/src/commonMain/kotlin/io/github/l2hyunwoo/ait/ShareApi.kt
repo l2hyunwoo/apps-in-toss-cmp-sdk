@@ -2,6 +2,7 @@ package io.github.l2hyunwoo.ait
 
 import kotlinx.serialization.json.*
 
+/** 텍스트 공유와 공유 링크 생성 API다. */
 public class ShareApi internal constructor(private val client: AppsInTossClient) {
     /** 일반 텍스트를 공유한다. [Capability.SHARE]가 필요하다. */
     public suspend fun sendMessage(message: String) {

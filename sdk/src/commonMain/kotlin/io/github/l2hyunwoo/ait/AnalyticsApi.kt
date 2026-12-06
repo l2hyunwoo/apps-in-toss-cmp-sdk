@@ -39,6 +39,7 @@ public class AnalyticsApi internal constructor(private val client: AppsInTossCli
     }
 }
 
+/** [AnalyticsApi.log]의 로그 유형이다. 공식 `log_type`에 소문자 이름으로 보낸다. */
 public enum class LogType { DEBUG, INFO, WARN, ERROR, EVENT, SCREEN, IMPRESSION, CLICK, POPUP }
 
 private fun Map<String, Any?>.toLogParams() = JsonObject(

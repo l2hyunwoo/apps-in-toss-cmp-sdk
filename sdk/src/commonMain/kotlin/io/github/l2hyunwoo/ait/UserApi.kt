@@ -2,6 +2,7 @@ package io.github.l2hyunwoo.ait
 
 import kotlinx.serialization.json.*
 
+/** 사용자 키와 동의 데이터를 다루는 공식 `User` API다. */
 public class UserApi internal constructor(private val client: AppsInTossClient) {
     /** 익명 사용자 키 해시를 반환한다. [Capability.USER_ID]가 필요하다. */
     public suspend fun getAnonymousKey(): String {
@@ -64,19 +65,35 @@ public class UserApi internal constructor(private val client: AppsInTossClient) 
     private fun JsonObject.optional(key: String): JsonPrimitive? = get(key)?.takeUnless { it is JsonNull }?.jsonPrimitive
 }
 
-/** [expiresIn]초가 지나기 전에 [code]를 서버로 보낸다. 한 번만 쓸 수 있다. */
+/**
+ * [expiresIn]초가 지나기 전에 [code]를 서버로 보낸다. 한 번만 쓸 수 있다.
+ *
+ * @property code 익명 키로 교환할 일회용 코드.
+ * @property expiresIn 코드의 유효 시간(초).
+ */
 @ConsistentCopyVisibility
 public data class AnonymousKeyAuthCode internal constructor(val code: String, val expiresIn: Int)
 
+/** [UserApi.getConsentedData]의 결과다. */
 public sealed interface ConsentedDataResult {
-    /** 키는 `USER_NAME` 같은 공식 `ConsentedUserDataKey` 이름이다. 값이 없는 항목은 빠진다. */
+    /**
+     * 키는 `USER_NAME` 같은 공식 `ConsentedUserDataKey` 이름이다. 값이 없는 항목은 빠진다.
+     *
+     * @property data 동의 데이터의 키와 값.
+     */
     @ConsistentCopyVisibility
     public data class Consented internal constructor(val data: Map<String, String>) : ConsentedDataResult
 
+    /**
+     * 데이터를 받지 못했다.
+     *
+     * @property code 공식 오류 코드.
+     */
     @ConsistentCopyVisibility
     public data class Failed internal constructor(val code: ConsentedDataError) : ConsentedDataResult
 }
 
+/** 공식 `GetConsentedUserDataErrorCode` 값이다. */
 public enum class ConsentedDataError {
     USER_DECLINED,
     UNAVAILABLE,
@@ -87,6 +104,17 @@ public enum class ConsentedDataError {
     CONSENTED_USER_DATA_INVALID_DATA,
 }
 
+/**
+ * iOS 신고 연령대 조회 결과다.
+ *
+ * @property activeParentalControls 공식 응답의 `activeParentalControls` 값.
+ * @property ageRangeDeclaration 공식 응답의 `ageRangeDeclaration` 값.
+ * @property errorCode 공식 응답의 `errorCode` 값.
+ * @property isEligibleForAgeFeatures 공식 응답의 `isEligibleForAgeFeatures` 값.
+ * @property lowerBound 연령대의 하한. 응답에 없으면 null이다.
+ * @property status 조회 상태.
+ * @property upperBound 연령대의 상한. 응답에 없으면 null이다.
+ */
 @ConsistentCopyVisibility
 public data class DeclaredAgeRange internal constructor(
     val status: DeclaredAgeRangeStatus,
@@ -98,6 +126,7 @@ public data class DeclaredAgeRange internal constructor(
     val errorCode: String?,
 )
 
+/** 공식 `DeclaredAgeRange.status` 값이다. */
 public enum class DeclaredAgeRangeStatus {
     SHARING,
     DECLINED_SHARING,

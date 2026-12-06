@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.maven.publish)
+    alias(libs.plugins.dokka)
 }
 group = "io.github.l2hyunwoo"
 version = providers.gradleProperty("releaseVersion").orElse(providers.gradleProperty("sdkVersion")).get()
@@ -73,4 +74,10 @@ mavenPublishing {
             developerConnection.set("scm:git:ssh://git@github.com/l2hyunwoo/apps-in-toss-cmp-sdk.git")
         }
     }
+}
+
+// 공개 선언에 KDoc이 없으면 문서 생성이 실패한다.
+dokka {
+    dokkaPublications.html { failOnWarning.set(true) }
+    dokkaSourceSets.configureEach { reportUndocumented.set(true) }
 }

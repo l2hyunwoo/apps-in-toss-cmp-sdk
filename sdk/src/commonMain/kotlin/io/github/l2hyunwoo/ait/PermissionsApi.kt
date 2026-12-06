@@ -2,6 +2,7 @@ package io.github.l2hyunwoo.ait
 
 import kotlinx.serialization.json.*
 
+/** 기기 권한 상태를 읽고 요청하는 API다. */
 public class PermissionsApi internal constructor(private val client: AppsInTossClient) {
     /** 권한 요청 창을 띄우지 않고 현재 상태를 읽는다. [Capability.PERMISSIONS]가 필요하다. */
     public suspend fun getPermission(permission: Permission): PermissionStatus {
@@ -40,6 +41,7 @@ public enum class Permission(internal val permissionName: String, internal val a
     MICROPHONE("microphone", "access"),
 }
 
+/** 공식 `PermissionStatus` 값이다. */
 public enum class PermissionStatus(private val wire: String) {
     NOT_DETERMINED("notDetermined"),
     DENIED("denied"),
@@ -54,6 +56,7 @@ public enum class PermissionStatus(private val wire: String) {
     }
 }
 
+/** 공식 `PermissionDialogResult` 값이다. */
 public enum class PermissionDialogResult {
     ALLOWED,
     DENIED,
@@ -69,7 +72,14 @@ public enum class PermissionDialogResult {
 
 /** 기기 권한이 필요한 API의 결과다. 거부는 예외가 아니라 결과다. */
 public sealed interface PermissionResult<out T> {
+    /**
+     * 권한이 허용되어 API가 결과를 반환했다.
+     *
+     * @property value API의 결과.
+     */
     public data class Granted<T>(val value: T) : PermissionResult<T>
+
+    /** 권한이 거부되었다. */
     public data object Denied : PermissionResult<Nothing>
 }
 

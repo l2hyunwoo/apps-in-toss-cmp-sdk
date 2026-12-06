@@ -3,6 +3,7 @@ package io.github.l2hyunwoo.ait
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.serialization.json.*
 
+/** 토스 로그인·연동 확인·토스 인증서 서명 API다. */
 public class AuthApi internal constructor(private val client: AppsInTossClient) {
     private val loginMutex = Mutex()
 
@@ -37,5 +38,11 @@ public class AuthApi internal constructor(private val client: AppsInTossClient) 
     }
 }
 
+/**
+ * [AuthApi.login]의 결과다. 두 값은 서버로 전달해 교환한다.
+ *
+ * @property authorizationCode 토스 로그인 인가 코드.
+ * @property referrer 공식 `referrer` 값. `DEFAULT` 또는 `SANDBOX`다.
+ */
 @ConsistentCopyVisibility
 public data class TossLoginAuthorization internal constructor(val authorizationCode: String, val referrer: String)
