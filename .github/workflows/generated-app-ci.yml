@@ -75,7 +75,7 @@ jobs:
         run: yarn lint:js
       - name: 생성 앱 Kotlin·Gradle 린트
         working-directory: ${{ env.APP_DIR }}
-        run: ./gradlew ktlintCheck --no-daemon --console=plain
+        run: ./gradlew spotlessCheck --no-daemon --console=plain
       - name: 생성 앱 Kotlin JVM 테스트
         working-directory: ${{ env.APP_DIR }}
         run: ./gradlew :shared-core:jvmTest --no-daemon --console=plain

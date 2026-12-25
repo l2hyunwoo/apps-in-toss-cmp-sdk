@@ -9,7 +9,9 @@ indent_size = 2
 
 [*.{kt,kts}]
 indent_size = 4
-ktlint_code_style = intellij_idea
+ktlint_code_style = ktlint_official
+# `@Inject constructor`를 클래스 이름과 같은 줄에 두기 위해 끈다. build.gradle.kts의 Spotless 설정과 같아야 한다.
+ktlint_standard_annotation = disabled
 ij_kotlin_imports_layout = *
 ktlint_function_naming_ignore_when_annotated_with = Composable
 ktlint_standard_no-wildcard-imports = disabled
