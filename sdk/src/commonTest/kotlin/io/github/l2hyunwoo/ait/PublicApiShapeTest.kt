@@ -7,6 +7,8 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.test.*
 
 /** 공개 API 전체를 한 번씩 호출해 시그니처와 브리지 method 연결을 고정한다. 응답 디코딩은 기능별 테스트가 맡는다. */
+// deprecated 별칭도 브리지 연결을 고정한다.
+@Suppress("DEPRECATION")
 @OptIn(ExperimentalCoroutinesApi::class)
 class PublicApiShapeTest {
     private val transport = FakeTransport().apply { reply = null }
@@ -46,6 +48,8 @@ class PublicApiShapeTest {
         expect("screenSecure") { client.screen.setSecure(true) }
         expect("screenIosSwipeBack") { client.screen.setIosSwipeBack(false) }
         expect("screenOrientation") { client.screen.setOrientation(DeviceOrientation.LANDSCAPE) }
+        expect("screenSetBrightness") { client.screen.setBrightness(0.5) }
+        expect("screenGetBrightness") { client.screen.getBrightness() }
         expect("navigationBarOptions") { client.navigationBar.setOptions(withTitle = true, theme = NavigationBarTheme.DARK) }
         expect("navigationBarAccessoryAdd") { client.navigationBar.addAccessoryButton("찜하기", "icon-heart-mono") }
         expect("navigationBarAccessoryRemove") { client.navigationBar.removeAccessoryButton() }
@@ -64,6 +68,9 @@ class PublicApiShapeTest {
         expect("openURL") { client.device.openURL("https://toss.im") }
         expect("foldableDisplayInfo") { client.device.getFoldableDisplayInfo() }
         expectFlow("hingeStates") { client.device.hingeStates() }
+        expect("openScanner") { client.device.openScanner() }
+        expectFlow("gyroscope") { client.device.gyroscope() }
+        expectFlow("gravity") { client.device.gravity(30) }
 
         expect("photosGet") { client.media.getPhotos() }
         expect("albumItemsGet") { client.media.getAlbumItems(setOf(AlbumItemType.PHOTO, AlbumItemType.VIDEO)) }
@@ -88,6 +95,7 @@ class PublicApiShapeTest {
         expect("serverTime") { client.environment.getServerTime() }
         expect("isMinVersionSupported") { client.environment.isMinVersionSupported("5.200.0", "5.200.0") }
         expect("appUpdateDialog") { client.environment.openAppUpdateDialog() }
+        expect("appsInTossGlobals") { client.environment.getAppsInTossGlobals() }
 
         expect("gameProfile") { client.game.getUserProfile() }
         expect("leaderboardSubmit") { client.game.setLeaderboardScore(1.0) }
@@ -111,14 +119,14 @@ class PublicApiShapeTest {
         expect("admobLoad") { client.ads.admob.loadAppsInTossAdMob("ad") }
         expectFlow("admobShow") { client.ads.admob.showAppsInTossAdMob("ad") }
         expect("admobLoaded") { client.ads.admob.isAppsInTossAdMobLoaded("ad") }
-        expect("bannerInitialize") { client.ads.tossAds.initialize() }
+        expect("bannerInitialize") { client.ads.initializeBanner() }
         expect("bannerAttach") {
-            val handle = client.ads.tossAds.attachBanner(this@runTest.backgroundScope, "ad", BannerBounds(0.0, 0.0, 320.0, 50.0), theme = BannerTheme.LIGHT)
+            val handle = client.ads.attachBanner(this@runTest.backgroundScope, "ad", BannerBounds(0.0, 0.0, 320.0, 50.0), theme = BannerTheme.LIGHT)
             handle.updateBounds(BannerBounds(0.0, 10.0, 320.0, 50.0))
             awaitCancellation()
         }
-        expect("bannerDestroy") { client.ads.tossAds.destroy("slot") }
-        expect("bannerDestroyAll") { client.ads.tossAds.destroyAll() }
+        expect("bannerDestroy") { client.ads.destroyBanner("slot") }
+        expect("bannerDestroyAll") { client.ads.destroyAllBanners() }
 
         expect("promotionGrantReward") { client.promotion.grantReward("CODE", 100) }
         expect("analyticsLog") { client.analytics.log("event", LogType.EVENT, mapOf("count" to 1)) }
@@ -132,6 +140,6 @@ class PublicApiShapeTest {
         expect("migrationOriginStorage") { client.migration.getOriginStorage() }
 
         // 커버리지 매니페스트의 브리지 method 수(reply 제외)와 같아야 한다. deviceValue·environmentValue는 여러 메서드가 공유한다.
-        assertEquals(80, reached.size)
+        assertEquals(86, reached.size)
     }
 }

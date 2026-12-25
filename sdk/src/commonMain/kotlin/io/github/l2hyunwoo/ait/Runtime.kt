@@ -40,6 +40,7 @@ public enum class Capability {
     SECURE_SCREEN,
     IOS_SWIPE_BACK,
     ORIENTATION,
+    SCREEN_BRIGHTNESS,
     NAVIGATION_BAR,
     NAVIGATION_BAR_ACCESSORY_BUTTON,
 
@@ -53,6 +54,9 @@ public enum class Capability {
     OPEN_URL,
     FOLDABLE_DISPLAY,
     HINGE_STATE,
+    CODE_SCANNER,
+    GYROSCOPE,
+    GRAVITY,
 
     // media, contacts, location, permissions
     PHOTOS,
@@ -71,6 +75,7 @@ public enum class Capability {
     NETWORK_STATUS,
     SERVER_TIME,
     APP_UPDATE_DIALOG,
+    APPS_IN_TOSS_GLOBALS,
 
     // game
     GAME_PROFILE,

@@ -20,6 +20,11 @@ function slotEvent(type, payload) {
   return event;
 }
 
+// 3.13부터 공식 SDK가 `Ads`로 옮기고 기존 경로를 deprecated로 바꿨다. 두 경로는 같은 함수이므로 새 경로를 먼저 쓴다.
+const fullScreen = (sdk, name) => sdk.Ads?.[name] ?? sdk[name];
+const BANNER = {initialize: 'initializeBanner', attachBanner: 'attachBanner', destroy: 'destroyBanner', destroyAll: 'destroyAllBanners'};
+const bannerApi = (sdk, legacy) => sdk.Ads?.[BANNER[legacy]] ?? sdk.TossAds?.[legacy];
+
 export default ({sdk, available, requireCapability}) => {
   const banners = new Set();
   const adStream = (capability, official, options) => ({emit, fail}) => {
@@ -28,9 +33,9 @@ export default ({sdk, available, requireCapability}) => {
   };
   return {
     capabilities: {
-      FULL_SCREEN_AD: () => [sdk.loadFullScreenAd, sdk.showFullScreenAd].every(available),
+      FULL_SCREEN_AD: () => ['loadFullScreenAd', 'showFullScreenAd'].every(name => available(fullScreen(sdk, name))),
       ADMOB: () => ['loadAppsInTossAdMob', 'showAppsInTossAdMob', 'isAppsInTossAdMobLoaded'].every(name => available(sdk.GoogleAdMob?.[name])),
-      BANNER_AD: () => ['initialize', 'attachBanner', 'destroy', 'destroyAll'].every(name => available(sdk.TossAds?.[name])),
+      BANNER_AD: () => Object.keys(BANNER).every(name => available(bannerApi(sdk, name))),
     },
     calls: {
       admobLoaded: ({adGroupId}) => {
@@ -39,27 +44,27 @@ export default ({sdk, available, requireCapability}) => {
       },
       bannerInitialize: () => () => {
         requireCapability('BANNER_AD');
-        return new Promise((resolve, reject) => sdk.TossAds.initialize({callbacks: {onInitialized: () => resolve(null), onInitializationFailed: reject}}));
+        return new Promise((resolve, reject) => bannerApi(sdk, 'initialize')({callbacks: {onInitialized: () => resolve(null), onInitializationFailed: reject}}));
       },
       bannerDestroy: ({slotId}) => {
         if (typeof slotId !== 'string' || !slotId) throw new TypeError('slotId is required');
         return () => {
           requireCapability('BANNER_AD');
-          sdk.TossAds.destroy(slotId);
+          bannerApi(sdk, 'destroy')(slotId);
           for (const banner of banners) if (banner.slotId === slotId) banner.end();
           return null;
         };
       },
       bannerDestroyAll: () => () => {
         requireCapability('BANNER_AD');
-        sdk.TossAds.destroyAll();
+        bannerApi(sdk, 'destroyAll')();
         for (const banner of [...banners]) banner.end();
         return null;
       },
     },
     streams: {
-      loadFullScreenAd: ({adGroupId}) => { requireAdGroupId(adGroupId); return adStream('FULL_SCREEN_AD', () => sdk.loadFullScreenAd, {adGroupId}); },
-      showFullScreenAd: ({adGroupId}) => { requireAdGroupId(adGroupId); return adStream('FULL_SCREEN_AD', () => sdk.showFullScreenAd, {adGroupId}); },
+      loadFullScreenAd: ({adGroupId}) => { requireAdGroupId(adGroupId); return adStream('FULL_SCREEN_AD', () => fullScreen(sdk, 'loadFullScreenAd'), {adGroupId}); },
+      showFullScreenAd: ({adGroupId}) => { requireAdGroupId(adGroupId); return adStream('FULL_SCREEN_AD', () => fullScreen(sdk, 'showFullScreenAd'), {adGroupId}); },
       admobLoad: ({adGroupId, referrer}) => {
         requireAdGroupId(adGroupId);
         if (referrer != null && typeof referrer !== 'string') throw new TypeError('referrer must be a string');
@@ -91,7 +96,7 @@ export default ({sdk, available, requireCapability}) => {
           };
           let result;
           try {
-            result = sdk.TossAds.attachBanner(adGroupId, element, {...options, callbacks: {
+            result = bannerApi(sdk, 'attachBanner')(adGroupId, element, {...options, callbacks: {
               onAdRendered: forward('rendered'), onAdViewable: forward('viewable'), onAdClicked: forward('clicked'),
               onAdImpression: forward('impression'), onAdFailedToRender: forward('failedToRender'), onNoFill: forward('noFill'),
             }});

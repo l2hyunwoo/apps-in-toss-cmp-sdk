@@ -87,4 +87,28 @@ class DeviceApiTest {
         assertEquals(ErrorCode.UNSUPPORTED, error.code)
         assertEquals(1, t.cleaned)
     }
+
+    @Test fun `스캐너는 출처를 보내고 모르는 코드 형식은 UNKNOWN이다`() = runTest {
+        val t = FakeTransport().apply { reply = """{"value":"https://toss.im","type":"QR_CODE"}""" }
+        val c = AppsInTossClient(t)
+        assertEquals(ScanResult("https://toss.im", ScanCodeType.QR_CODE), c.device.openScanner(ScanSource.ALBUM))
+        assertEquals("openScanner" to """{"source":"album"}""", t.calls.last())
+        t.reply = """{"value":"x","type":"MAXICODE"}"""
+        assertEquals(ScanCodeType.UNKNOWN, c.device.openScanner().type)
+        assertEquals("openScanner" to """{"source":"camera"}""", t.calls.last())
+        t.reply = """{"value":1,"type":"QR_CODE"}"""
+        assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.device.openScanner() }.code)
+    }
+
+    @Test fun `모션 센서는 주기를 검증하고 측정값을 디코딩한다`() = runTest {
+        val t = FakeTransport().apply { streamStarted = { onEvent("""{"x":0.1,"y":-0.2,"z":9.8,"timestamp":1767225600000}""") } }
+        val c = AppsInTossClient(t)
+        assertEquals(MotionReading(0.1, -0.2, 9.8, 1767225600000), c.device.gravity(30).first())
+        assertEquals("gravity" to """{"frequency":30}""", t.streams.last())
+        c.device.gyroscope().first()
+        assertEquals("gyroscope" to "{}", t.streams.last())
+        assertEquals(2, t.cleaned)
+        assertFailsWith<IllegalArgumentException> { c.device.gyroscope(0) }
+        assertFailsWith<IllegalArgumentException> { c.device.gravity(61) }
+    }
 }

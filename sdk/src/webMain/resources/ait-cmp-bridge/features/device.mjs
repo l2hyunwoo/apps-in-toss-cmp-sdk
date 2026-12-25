@@ -1,5 +1,20 @@
 const HAPTIC_TYPES = new Set(['tickWeak', 'tap', 'tickMedium', 'softMedium', 'basicWeak', 'basicMedium', 'success', 'error', 'wiggle', 'confetti']);
 const DEVICE_VALUES = new Set(['locale', 'os']);
+const SCAN_SOURCES = new Set(['camera', 'album']);
+
+function sensorOptions(frequency) {
+  if (frequency == null) return undefined;
+  if (!Number.isSafeInteger(frequency) || frequency < 1 || frequency > 60) throw new TypeError('frequency must be an integer from 1 to 60');
+  return {frequency};
+}
+
+const sensor = (requireCapability, capability, subscribe) => ({frequency}) => {
+  const options = sensorOptions(frequency);
+  return ({emit, fail}) => {
+    requireCapability(capability);
+    return subscribe()({onEvent: ({x, y, z, timestamp}) => emit({x, y, z, timestamp}), onError: fail, ...(options && {options})});
+  };
+};
 
 export default ({sdk, available, requireCapability}) => ({
   capabilities: {
@@ -9,6 +24,9 @@ export default ({sdk, available, requireCapability}) => ({
     OPEN_URL: () => available(sdk.Device?.openURL),
     FOLDABLE_DISPLAY: () => available(sdk.Device?.getFoldableDisplayInfo),
     HINGE_STATE: () => available(sdk.Device?.subscribeHingeState),
+    CODE_SCANNER: () => available(sdk.Device?.openScanner),
+    GYROSCOPE: () => available(sdk.Device?.subscribeGyroscope),
+    GRAVITY: () => available(sdk.Device?.subscribeGravity),
   },
   calls: {
     haptic: ({type}) => {
@@ -24,6 +42,10 @@ export default ({sdk, available, requireCapability}) => ({
       return () => { requireCapability('OPEN_URL'); return sdk.Device.openURL(url); };
     },
     foldableDisplayInfo: () => () => { requireCapability('FOLDABLE_DISPLAY'); return sdk.Device.getFoldableDisplayInfo(); },
+    openScanner: ({source}) => {
+      if (!SCAN_SOURCES.has(source)) throw new TypeError('source must be camera or album');
+      return () => { requireCapability('CODE_SCANNER'); return sdk.Device.openScanner({source}).then(({value, type}) => ({value, type})); };
+    },
   },
   streams: {
     // 공식 구독은 시작할 때 현재 상태를 한 번 보낸다.
@@ -31,5 +53,7 @@ export default ({sdk, available, requireCapability}) => ({
       requireCapability('HINGE_STATE');
       return sdk.Device.subscribeHingeState({onEvent: state => emit(state), onError: fail});
     },
+    gyroscope: sensor(requireCapability, 'GYROSCOPE', () => sdk.Device.subscribeGyroscope),
+    gravity: sensor(requireCapability, 'GRAVITY', () => sdk.Device.subscribeGravity),
   },
 });

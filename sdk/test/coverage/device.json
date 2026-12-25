@@ -7,6 +7,10 @@
     "bridge": "deviceValue",
     "capability": "DEVICE_INFO"
   },
+  "Device.openScanner": {
+    "bridge": "openScanner",
+    "capability": "CODE_SCANNER"
+  },
   "Device.openURL": {
     "bridge": "openURL",
     "capability": "OPEN_URL"
@@ -14,6 +18,14 @@
   "Device.os": {
     "bridge": "deviceValue",
     "capability": "DEVICE_INFO"
+  },
+  "Device.subscribeGravity": {
+    "bridge": "gravity",
+    "capability": "GRAVITY"
+  },
+  "Device.subscribeGyroscope": {
+    "bridge": "gyroscope",
+    "capability": "GYROSCOPE"
   },
   "Device.subscribeHingeState": {
     "bridge": "hingeStates",

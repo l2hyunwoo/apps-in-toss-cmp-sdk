@@ -76,17 +76,36 @@ async function withDocument(run) {
   try { await run(globalThis.document); } finally { if (previous === undefined) delete globalThis.document; else globalThis.document = previous; }
 }
 
+function adsNamespace(settle) {
+  const broken = supported(() => { throw Error('deprecated path used'); });
+  return {
+    TossAds: {initialize: broken, attachBanner: broken, destroy: broken, destroyAll: broken},
+    Ads: {
+      initializeBanner: supported(() => {}), attachBanner: supported(() => ({})),
+      destroyBanner: supported(() => { settle(null); }), destroyAllBanners: supported(() => {}),
+    },
+  };
+}
+
 const BOUNDS = {left: 10, top: 20, width: 300, height: 96};
 
 export default {
   calls: {
     admobLoaded: {payload: {adGroupId: 'ad'}, invalid: [{}, {adGroupId: ' '}], capability: 'ADMOB', sdk: admob, expect: true},
     bannerInitialize: {payload: {}, capability: 'BANNER_AD', sdk: tossAds, expect: null},
-    bannerDestroy: {payload: {slotId: 'slot'}, invalid: [{}, {slotId: 1}], capability: 'BANNER_AD', sdk: tossAds, expect: null},
     bannerDestroyAll: {payload: {}, capability: 'BANNER_AD', sdk: tossAds, expect: null},
+    // 3.13 `Ads` 경로가 있으면 deprecated `TossAds`보다 먼저 쓴다.
+    bannerDestroy: {payload: {slotId: 'slot'}, invalid: [{}, {slotId: 1}], capability: 'BANNER_AD', sdk: adsNamespace, expect: null},
   },
   streams: {
-    loadFullScreenAd: {payload: {adGroupId: 'ad'}, run: streamRun('loadFullScreenAd', {adGroupId: 'ad'}, [{}, {adGroupId: ''}], 'FULL_SCREEN_AD', fullScreen('load'))},
+    loadFullScreenAd: {
+      payload: {adGroupId: 'ad'},
+      run: async ctx => {
+        await streamRun('loadFullScreenAd', {adGroupId: 'ad'}, [{}, {adGroupId: ''}], 'FULL_SCREEN_AD', fullScreen('load'))(ctx);
+        // 3.13 `Ads` 경로가 deprecated 최상위 함수보다 먼저 쓰인다.
+        await streamRun('loadFullScreenAd', {adGroupId: 'ad'}, [], 'FULL_SCREEN_AD', fn => ({...fullScreen('load')(supported(() => assert.fail())), Ads: fullScreen('load')(fn)}))(ctx);
+      },
+    },
     showFullScreenAd: {
       payload: {adGroupId: 'ad'},
       run: async ctx => {

@@ -11,6 +11,10 @@
     "bridge": "environmentValue",
     "capability": "ENVIRONMENT_INFO"
   },
+  "Environment.getAppsInTossGlobals": {
+    "bridge": "appsInTossGlobals",
+    "capability": "APPS_IN_TOSS_GLOBALS"
+  },
   "Environment.getNetworkStatus": {
     "bridge": "networkStatus",
     "capability": "NETWORK_STATUS"
@@ -27,6 +31,10 @@
     "bridge": "environmentValue",
     "capability": "ENVIRONMENT_INFO"
   },
+  "Environment.isMinVersionSupported": {
+    "bridge": "isMinVersionSupported",
+    "capability": "ENVIRONMENT_INFO"
+  },
   "Environment.openAppUpdateDialog": {
     "bridge": "appUpdateDialog",
     "capability": "APP_UPDATE_DIALOG"
@@ -37,6 +45,9 @@
   },
   "env.getDeploymentId": {
     "replaced": "Environment.deploymentId"
+  },
+  "getAppsInTossGlobals": {
+    "replaced": "Environment.getAppsInTossGlobals"
   },
   "getDeviceId": {
     "replaced": "Environment.deviceId"
@@ -60,7 +71,6 @@
     "replaced": "Environment.tossAppVersion"
   },
   "isMinVersionSupported": {
-    "bridge": "isMinVersionSupported",
-    "capability": "ENVIRONMENT_INFO"
+    "replaced": "Environment.isMinVersionSupported"
   }
 }

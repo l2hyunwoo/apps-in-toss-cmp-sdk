@@ -86,7 +86,7 @@ private fun BannerSlot(client: AppsInTossClient, adGroupId: String, onStatus: (S
     var bounds by remember { mutableStateOf<BannerBounds?>(null) }
     LaunchedEffect(client) {
         try {
-            client.ads.tossAds.initialize()
+            client.ads.initializeBanner()
             ready = true
         } catch (e: AppsInTossException) {
             onStatus("배너를 초기화하지 못했어요: ${e.code}")
@@ -94,7 +94,7 @@ private fun BannerSlot(client: AppsInTossClient, adGroupId: String, onStatus: (S
     }
     val current = bounds
     if (ready && current != null) {
-        val handle = remember { client.ads.tossAds.attachBanner(scope, adGroupId, current, onError = { onStatus("배너를 붙이지 못했어요: ${it.code}") }) }
+        val handle = remember { client.ads.attachBanner(scope, adGroupId, current, onError = { onStatus("배너를 붙이지 못했어요: ${it.code}") }) }
         LaunchedEffect(current) { handle.updateBounds(current) }
         DisposableEffect(handle) { onDispose { handle.destroy() } }
     }

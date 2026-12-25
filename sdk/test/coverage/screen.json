@@ -3,9 +3,17 @@
     "bridge": "closeScreen",
     "capability": "CLOSE"
   },
+  "Screen.getBrightness": {
+    "bridge": "screenGetBrightness",
+    "capability": "SCREEN_BRIGHTNESS"
+  },
   "Screen.setAwakeMode": {
     "bridge": "screenAwakeMode",
     "capability": "SCREEN_AWAKE"
+  },
+  "Screen.setBrightness": {
+    "bridge": "screenSetBrightness",
+    "capability": "SCREEN_BRIGHTNESS"
   },
   "Screen.setIosSwipeBack": {
     "bridge": "screenIosSwipeBack",

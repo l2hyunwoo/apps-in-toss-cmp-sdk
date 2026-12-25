@@ -26,7 +26,7 @@ SDK를 쓰는 프로젝트는 Kotlin 2.5.0 이상이 필요합니다. SDK의 JS�
 |  | `client.user.getDeclaredAgeRange()` | `DECLARED_AGE_RANGE` |
 | `client.share` 공유 메시지·링크 | `client.share.sendMessage()` | `SHARE` |
 |  | `client.share.createLink()` | `SHARE_LINK` |
-| `client.screen` 화면 닫기·켜짐 유지·캡처 방지·방향 | `client.screen.close()` | `CLOSE` |
+| `client.screen` 화면 닫기·켜짐 유지·캡처 방지·방향·밝기 | `client.screen.close()` | `CLOSE` |
 |  | `client.screen.setAwakeMode()` | `SCREEN_AWAKE` |
 |  | `client.screen.setSecure()` | `SECURE_SCREEN` |
 |  | `client.screen.setIosSwipeBack()` | `IOS_SWIPE_BACK` |
@@ -41,12 +41,15 @@ SDK를 쓰는 프로젝트는 Kotlin 2.5.0 이상이 필요합니다. SDK의 JS�
 |  | `client.storage.setItems()` | `STORAGE_BATCH` |
 |  | `client.storage.removeItem()` | `STORAGE` |
 |  | `client.storage.clearItems()` | `STORAGE` |
-| `client.device` 햅틱·언어·OS·외부 URL·폴더블 | `client.device.triggerHaptic()` | `HAPTIC` |
+| `client.device` 햅틱·언어·OS·외부 URL·폴더블·코드 스캐너·모션 센서 | `client.device.triggerHaptic()` | `HAPTIC` |
 |  | `client.device.locale()` | `DEVICE_INFO` |
 |  | `client.device.os()` | `DEVICE_INFO` |
 |  | `client.device.openURL()` | `OPEN_URL` |
 |  | `client.device.getFoldableDisplayInfo()` | `FOLDABLE_DISPLAY` |
 |  | `client.device.hingeStates()` | `HINGE_STATE` |
+|  | `client.device.openScanner()` | `CODE_SCANNER` |
+|  | `client.device.gyroscope()` | `GYROSCOPE` |
+|  | `client.device.gravity()` | `GRAVITY` |
 | `client.media` 사진·앨범·카메라 | `client.media.getPhotos()` | `PHOTOS` |
 |  | `client.media.getAlbumItems()` | `ALBUM` |
 |  | `client.media.openCamera()` | `CAMERA` |
@@ -68,6 +71,7 @@ SDK를 쓰는 프로젝트는 Kotlin 2.5.0 이상이 필요합니다. SDK의 JS�
 |  | `client.environment.getServerTime()` | `SERVER_TIME` |
 |  | `client.environment.isMinVersionSupported()` | `ENVIRONMENT_INFO` |
 |  | `client.environment.openAppUpdateDialog()` | `APP_UPDATE_DIALOG` |
+|  | `client.environment.getAppsInTossGlobals()` | `APPS_IN_TOSS_GLOBALS` |
 | `client.game` 게임센터 프로필·리더보드 | `client.game.getUserProfile()` | `GAME_PROFILE` |
 |  | `client.game.setLeaderboardScore()` | `LEADERBOARD` |
 |  | `client.game.openLeaderboard()` | `LEADERBOARD` |
@@ -85,13 +89,12 @@ SDK를 쓰는 프로젝트는 Kotlin 2.5.0 이상이 필요합니다. SDK의 JS�
 |  | `client.transfer.getResult()` | `TRANSFER` |
 | `client.ads` 전면 광고·AdMob·배너 | `client.ads.loadFullScreenAd()` | `FULL_SCREEN_AD` |
 |  | `client.ads.showFullScreenAd()` | `FULL_SCREEN_AD` |
-|  | `client.ads.admob.loadAppsInTossAdMob()` | `ADMOB` |
-|  | `client.ads.admob.showAppsInTossAdMob()` | `ADMOB` |
-|  | `client.ads.admob.isAppsInTossAdMobLoaded()` | `ADMOB` |
-|  | `client.ads.tossAds.initialize()` | `BANNER_AD` |
-|  | `client.ads.tossAds.attachBanner()` | `BANNER_AD` |
-|  | `client.ads.tossAds.destroy()` | `BANNER_AD` |
-|  | `client.ads.tossAds.destroyAll()` | `BANNER_AD` |
+|  | `client.ads.initializeBanner()` | `BANNER_AD` |
+|  | `client.ads.attachBanner()` | `BANNER_AD` |
+|  | `client.ads.destroyBanner()` | `BANNER_AD` |
+|  | `client.ads.destroyAllBanners()` | `BANNER_AD` |
+|  | `client.ads.admob.*` (deprecated) | `ADMOB` |
+|  | `client.ads.tossAds.*` (deprecated) | `BANNER_AD` |
 | `client.promotion` 프로모션 리워드 | `client.promotion.grantReward()` | `PROMOTION_REWARD` |
 | `client.analytics` 로그 기록 | `client.analytics.log()` | `ANALYTICS` |
 |  | `client.analytics.screen()` | `ANALYTICS` |
@@ -112,7 +115,7 @@ SDK를 쓰는 프로젝트는 Kotlin 2.5.0 이상이 필요합니다. SDK의 JS�
 - 공식 SDK에 새 상태 값이나 결과가 생기면 이 SDK의 minor 버전에서 enum 값이나 `sealed` 하위 타입을 추가합니다. `else` 없는 `when`은 이때 컴파일 오류가 날 수 있으며, 추가한 값은 CHANGELOG에 적습니다.
 - 응답 타입(`HingeState`, `IapProduct` 등)은 앱에서 생성하거나 `copy`할 수 없습니다. 공식 응답에 필드가 늘면 이 SDK의 minor 버전에서 속성을 추가합니다. 테스트에서 응답을 바꾸려면 `@OptIn(AppsInTossTransportApi::class)`로 `AppsInTossTransport`를 직접 구현해 `AppsInTossClient(transport)`에 넘깁니다. transport에는 멤버가 추가될 수 있습니다.
 - 이미지와 파일 데이터는 공식 SDK가 주는 base64 문자열을 그대로 전달합니다.
-- 배너 광고(`ads.tossAds.attachBanner`)는 Compose 캔버스 위에 `data-ait-banner` HTML 요소를 CSS px 좌표로 배치합니다. 반환된 `BannerHandle`의 `updateBounds()`로 위치를 갱신하고 `destroy()`로 해제합니다.
+- 배너 광고(`ads.attachBanner`)는 Compose 캔버스 위에 `data-ait-banner` HTML 요소를 CSS px 좌표로 배치합니다. 반환된 `BannerHandle`의 `updateBounds()`로 위치를 갱신하고 `destroy()`로 해제합니다.
 
 ### 결제·리워드
 

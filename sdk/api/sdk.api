@@ -67,8 +67,13 @@ public final class io/github/l2hyunwoo/ait/AdNetworkInfo {
 }
 
 public final class io/github/l2hyunwoo/ait/AdsApi {
+	public final fun attachBanner (Lkotlinx/coroutines/CoroutineScope;Ljava/lang/String;Lio/github/l2hyunwoo/ait/BannerBounds;Lio/github/l2hyunwoo/ait/BannerTheme;Lio/github/l2hyunwoo/ait/BannerTone;Lio/github/l2hyunwoo/ait/BannerVariant;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lio/github/l2hyunwoo/ait/BannerHandle;
+	public static synthetic fun attachBanner$default (Lio/github/l2hyunwoo/ait/AdsApi;Lkotlinx/coroutines/CoroutineScope;Ljava/lang/String;Lio/github/l2hyunwoo/ait/BannerBounds;Lio/github/l2hyunwoo/ait/BannerTheme;Lio/github/l2hyunwoo/ait/BannerTone;Lio/github/l2hyunwoo/ait/BannerVariant;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lio/github/l2hyunwoo/ait/BannerHandle;
+	public final fun destroyAllBanners (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun destroyBanner (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getAdmob ()Lio/github/l2hyunwoo/ait/AdMobApi;
 	public final fun getTossAds ()Lio/github/l2hyunwoo/ait/TossAdsApi;
+	public final fun initializeBanner (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun loadFullScreenAd (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun showFullScreenAd (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 }
@@ -162,6 +167,20 @@ public final class io/github/l2hyunwoo/ait/AppsInTossException : java/lang/Excep
 	public fun <init> (Lio/github/l2hyunwoo/ait/ErrorCode;Ljava/lang/String;Ljava/lang/String;)V
 	public final fun getCode ()Lio/github/l2hyunwoo/ait/ErrorCode;
 	public final fun getReason ()Ljava/lang/String;
+}
+
+public final class io/github/l2hyunwoo/ait/AppsInTossGlobals {
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBrandDisplayName ()Ljava/lang/String;
+	public final fun getBrandIcon ()Ljava/lang/String;
+	public final fun getBrandPrimaryColor ()Ljava/lang/String;
+	public final fun getDeploymentId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public abstract interface class io/github/l2hyunwoo/ait/AppsInTossTransport {
@@ -318,11 +337,13 @@ public final class io/github/l2hyunwoo/ait/Capability : java/lang/Enum {
 	public static final field ADMOB Lio/github/l2hyunwoo/ait/Capability;
 	public static final field ALBUM Lio/github/l2hyunwoo/ait/Capability;
 	public static final field ANALYTICS Lio/github/l2hyunwoo/ait/Capability;
+	public static final field APPS_IN_TOSS_GLOBALS Lio/github/l2hyunwoo/ait/Capability;
 	public static final field APP_UPDATE_DIALOG Lio/github/l2hyunwoo/ait/Capability;
 	public static final field BANNER_AD Lio/github/l2hyunwoo/ait/Capability;
 	public static final field CAMERA Lio/github/l2hyunwoo/ait/Capability;
 	public static final field CLIPBOARD Lio/github/l2hyunwoo/ait/Capability;
 	public static final field CLOSE Lio/github/l2hyunwoo/ait/Capability;
+	public static final field CODE_SCANNER Lio/github/l2hyunwoo/ait/Capability;
 	public static final field CONSENTED_DATA Lio/github/l2hyunwoo/ait/Capability;
 	public static final field CONTACTS Lio/github/l2hyunwoo/ait/Capability;
 	public static final field DECLARED_AGE_RANGE Lio/github/l2hyunwoo/ait/Capability;
@@ -332,6 +353,8 @@ public final class io/github/l2hyunwoo/ait/Capability : java/lang/Enum {
 	public static final field FULL_SCREEN_AD Lio/github/l2hyunwoo/ait/Capability;
 	public static final field GAME_INFO_OVERLAY Lio/github/l2hyunwoo/ait/Capability;
 	public static final field GAME_PROFILE Lio/github/l2hyunwoo/ait/Capability;
+	public static final field GRAVITY Lio/github/l2hyunwoo/ait/Capability;
+	public static final field GYROSCOPE Lio/github/l2hyunwoo/ait/Capability;
 	public static final field HAPTIC Lio/github/l2hyunwoo/ait/Capability;
 	public static final field HINGE_STATE Lio/github/l2hyunwoo/ait/Capability;
 	public static final field HOST_EVENTS Lio/github/l2hyunwoo/ait/Capability;
@@ -355,6 +378,7 @@ public final class io/github/l2hyunwoo/ait/Capability : java/lang/Enum {
 	public static final field REVIEW Lio/github/l2hyunwoo/ait/Capability;
 	public static final field SAVE_FILE Lio/github/l2hyunwoo/ait/Capability;
 	public static final field SCREEN_AWAKE Lio/github/l2hyunwoo/ait/Capability;
+	public static final field SCREEN_BRIGHTNESS Lio/github/l2hyunwoo/ait/Capability;
 	public static final field SECURE_SCREEN Lio/github/l2hyunwoo/ait/Capability;
 	public static final field SERVER_TIME Lio/github/l2hyunwoo/ait/Capability;
 	public static final field SHARE Lio/github/l2hyunwoo/ait/Capability;
@@ -499,8 +523,14 @@ public final class io/github/l2hyunwoo/ait/DeclaredAgeRangeStatus : java/lang/En
 
 public final class io/github/l2hyunwoo/ait/DeviceApi {
 	public final fun getFoldableDisplayInfo (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun gravity (Ljava/lang/Integer;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun gravity$default (Lio/github/l2hyunwoo/ait/DeviceApi;Ljava/lang/Integer;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public final fun gyroscope (Ljava/lang/Integer;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun gyroscope$default (Lio/github/l2hyunwoo/ait/DeviceApi;Ljava/lang/Integer;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
 	public final fun hingeStates ()Lkotlinx/coroutines/flow/Flow;
 	public final fun locale (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun openScanner (Lio/github/l2hyunwoo/ait/ScanSource;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun openScanner$default (Lio/github/l2hyunwoo/ait/DeviceApi;Lio/github/l2hyunwoo/ait/ScanSource;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun openURL (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun os (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun triggerHaptic (Lio/github/l2hyunwoo/ait/HapticType;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -527,6 +557,7 @@ public final class io/github/l2hyunwoo/ait/EnvironmentApi {
 	public final fun deploymentId (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun deviceId (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun environment (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getAppsInTossGlobals (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getNetworkStatus (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getServerTime (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun groupId (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -926,6 +957,20 @@ public final class io/github/l2hyunwoo/ait/MigrationApi {
 	public final fun getOriginStorage (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
+public final class io/github/l2hyunwoo/ait/MotionReading {
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()J
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTimestamp ()J
+	public final fun getX ()D
+	public final fun getY ()D
+	public final fun getZ ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class io/github/l2hyunwoo/ait/NavigationBarApi {
 	public final fun accessoryButtonClicks ()Lkotlinx/coroutines/flow/Flow;
 	public final fun addAccessoryButton (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -1264,9 +1309,49 @@ public final class io/github/l2hyunwoo/ait/SafeAreaInsets$Companion {
 	public final fun getZero ()Lio/github/l2hyunwoo/ait/SafeAreaInsets;
 }
 
+public final class io/github/l2hyunwoo/ait/ScanCodeType : java/lang/Enum {
+	public static final field AZTEC Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public static final field CODABAR Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public static final field CODE_128 Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public static final field CODE_39 Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public static final field CODE_93 Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public static final field DATA_MATRIX Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public static final field EAN_13 Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public static final field EAN_8 Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public static final field ITF Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public static final field PDF_417 Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public static final field QR_CODE Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public static final field UNKNOWN Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public static final field UPC_A Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public static final field UPC_E Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public static fun values ()[Lio/github/l2hyunwoo/ait/ScanCodeType;
+}
+
+public final class io/github/l2hyunwoo/ait/ScanResult {
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Lio/github/l2hyunwoo/ait/ScanCodeType;
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/l2hyunwoo/ait/ScanSource : java/lang/Enum {
+	public static final field ALBUM Lio/github/l2hyunwoo/ait/ScanSource;
+	public static final field CAMERA Lio/github/l2hyunwoo/ait/ScanSource;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/github/l2hyunwoo/ait/ScanSource;
+	public static fun values ()[Lio/github/l2hyunwoo/ait/ScanSource;
+}
+
 public final class io/github/l2hyunwoo/ait/ScreenApi {
 	public final fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getBrightness (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun setAwakeMode (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun setBrightness (DLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun setIosSwipeBack (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun setOrientation (Lio/github/l2hyunwoo/ait/DeviceOrientation;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun setSecure (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
