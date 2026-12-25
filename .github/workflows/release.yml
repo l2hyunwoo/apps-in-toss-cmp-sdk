@@ -152,8 +152,9 @@ jobs:
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_IN_MEMORY_KEY }}
           ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_IN_MEMORY_KEY_PASSWORD }}
         run: |
-          url="https://repo.maven.apache.org/maven2/io/github/l2hyunwoo/apps-in-toss-sdk/$RELEASE_VERSION/apps-in-toss-sdk-$RELEASE_VERSION.pom"
-          if curl --fail --silent --head "$url" > /dev/null; then
+          # 요청이 막힌 상태를 미공개로 오해해 같은 버전을 다시 올리지 않도록 확인이 안 되면 멈춘다.
+          published="$(node scripts/maven-central.mjs published "$RELEASE_VERSION")"
+          if [ "$published" = true ]; then
             echo '이미 공개된 Maven 버전: npm 배포 재시도를 진행합니다.'
           else
             : "${ORG_GRADLE_PROJECT_mavenCentralUsername:?MAVEN_CENTRAL_USERNAME is required}"
@@ -163,18 +164,7 @@ jobs:
               -PsignAllPublications=true --no-daemon --console=plain
           fi
       - name: Maven 공개 확인
-        run: |
-          base="https://repo.maven.apache.org/maven2/io/github/l2hyunwoo"
-          for artifact in apps-in-toss-sdk apps-in-toss-sdk-js apps-in-toss-sdk-wasmjs apps-in-toss-sdk-jvm; do
-            extension=jar
-            case "$artifact" in *-js|*-wasmjs) extension=klib ;; esac
-            for file in pom module "$extension"; do
-              curl --fail --silent --show-error --retry 90 --retry-delay 20 --retry-all-errors \
-                --max-time 30 --head "$base/$artifact/$RELEASE_VERSION/$artifact-$RELEASE_VERSION.$file" > /dev/null
-            done
-          done
-          curl --fail --silent --show-error --retry 90 --retry-delay 20 --retry-all-errors \
-            --max-time 30 --head "$base/apps-in-toss-sdk/$RELEASE_VERSION/apps-in-toss-sdk-$RELEASE_VERSION-web-resources.jar" > /dev/null
+        run: node scripts/maven-central.mjs wait "$RELEASE_VERSION"
       - name: npm 배포
         working-directory: build/npm-publish/package
         run: |
