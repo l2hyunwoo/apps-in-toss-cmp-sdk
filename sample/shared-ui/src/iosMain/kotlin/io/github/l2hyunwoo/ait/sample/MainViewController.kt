@@ -13,21 +13,20 @@ import platform.UIKit.popoverPresentationController
 @Suppress("ktlint:standard:function-naming")
 fun MainViewController(): UIViewController {
     var host: WeakReference<UIViewController>? = null
-    val controller =
-        ComposeUIViewController {
-            val storage = remember { UserDefaultsDraftStorage(NSUserDefaults.standardUserDefaults) }
-            ServiceApp(storage = storage, onShare = { text ->
-                val presenter = host?.get()
-                if (presenter != null && presenter.presentedViewController == null) {
-                    val activity = UIActivityViewController(activityItems = listOf(text), applicationActivities = null)
-                    activity.popoverPresentationController?.let { popover ->
-                        popover.sourceView = presenter.view
-                        popover.sourceRect = presenter.view.bounds
-                    }
-                    presenter.presentViewController(activity, animated = true, completion = null)
+    val controller = ComposeUIViewController {
+        val storage = remember { UserDefaultsDraftStorage(NSUserDefaults.standardUserDefaults) }
+        ServiceApp(storage = storage, onShare = { text ->
+            val presenter = host?.get()
+            if (presenter != null && presenter.presentedViewController == null) {
+                val activity = UIActivityViewController(activityItems = listOf(text), applicationActivities = null)
+                activity.popoverPresentationController?.let { popover ->
+                    popover.sourceView = presenter.view
+                    popover.sourceRect = presenter.view.bounds
                 }
-            })
-        }
+                presenter.presentViewController(activity, animated = true, completion = null)
+            }
+        })
+    }
     host = WeakReference(controller)
     return controller
 }

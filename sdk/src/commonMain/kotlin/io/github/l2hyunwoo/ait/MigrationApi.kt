@@ -156,37 +156,31 @@ private fun JsonObject.toDump(): OriginStorageDump {
     val opfs = getValue("opfs").jsonObject
     return OriginStorageDump(
         origin = string("origin"),
-        localStorage =
-            getValue("localStorage").jsonObject.mapValues { (_, v) ->
-                if (v is JsonNull) null else v.jsonPrimitive.also { require(it.isString) }.content
-            },
-        indexedDB =
-            list("indexedDB") { db ->
-                IndexedDbDatabase(db.string("name"), db.long("version"), db.list("objectStores") { it.toStore() })
-            },
-        opfs =
-            OpfsSnapshot(
-                opfs.getValue("directories").jsonArray.map { it.jsonPrimitive.also { p -> require(p.isString) }.content },
-                opfs.list("files") { OpfsFile(it.string("path"), it.string("type"), it.long("lastModified"), it.string("data")) },
-            ),
+        localStorage = getValue("localStorage").jsonObject.mapValues { (_, v) ->
+            if (v is JsonNull) null else v.jsonPrimitive.also { require(it.isString) }.content
+        },
+        indexedDB = list("indexedDB") { db ->
+            IndexedDbDatabase(db.string("name"), db.long("version"), db.list("objectStores") { it.toStore() })
+        },
+        opfs = OpfsSnapshot(
+            opfs.getValue("directories").jsonArray.map { it.jsonPrimitive.also { p -> require(p.isString) }.content },
+            opfs.list("files") { OpfsFile(it.string("path"), it.string("type"), it.long("lastModified"), it.string("data")) },
+        ),
         errors = list("errors") { OriginStorageError(it.string("storage"), it.string("message")) },
     )
 }
 
-private fun JsonObject.toStore() =
-    IndexedDbObjectStore(
-        name = string("name"),
-        keyPathJson = getValue("keyPath").takeUnless { it is JsonNull }?.toString(),
-        autoIncrement = boolean("autoIncrement"),
-        indexes =
-            list("indexes") {
-                IndexedDbIndex(it.string("name"), it.getValue("keyPath").toString(), it.boolean("multiEntry"), it.boolean("unique"))
-            },
-        records =
-            list("records") {
-                IndexedDbRecord(it.getValue("key").toString(), it.getValue("primaryKey").toString(), it.getValue("value").toString())
-            },
-    )
+private fun JsonObject.toStore() = IndexedDbObjectStore(
+    name = string("name"),
+    keyPathJson = getValue("keyPath").takeUnless { it is JsonNull }?.toString(),
+    autoIncrement = boolean("autoIncrement"),
+    indexes = list("indexes") {
+        IndexedDbIndex(it.string("name"), it.getValue("keyPath").toString(), it.boolean("multiEntry"), it.boolean("unique"))
+    },
+    records = list("records") {
+        IndexedDbRecord(it.getValue("key").toString(), it.getValue("primaryKey").toString(), it.getValue("value").toString())
+    },
+)
 
 private fun <T> JsonObject.list(
     key: String,

@@ -13,43 +13,39 @@ public class ContactsApi internal constructor(
         contains: String? = null,
     ): PermissionResult<ContactResult> {
         require(size > 0 && offset >= 0)
-        val result =
-            client.call(
-                "contactsGet",
-                buildJsonObject {
-                    put("size", size)
-                    put("offset", offset)
-                    contains?.let { put("contains", it) }
-                },
-            )
+        val result = client.call(
+            "contactsGet",
+            buildJsonObject {
+                put("size", size)
+                put("offset", offset)
+                contains?.let { put("contains", it) }
+            },
+        )
         return decode("contacts") {
             Json.parseToJsonElement(result).jsonObject.permissionResult { value ->
                 val obj = value.jsonObject
-                val nextOffset =
-                    obj.getValue("nextOffset").let {
-                        if (it is JsonNull) {
-                            null
-                        } else {
-                            it.jsonPrimitive
-                                .also { p ->
-                                    require(!p.isString)
-                                }.int
-                        }
+                val nextOffset = obj.getValue("nextOffset").let {
+                    if (it is JsonNull) {
+                        null
+                    } else {
+                        it.jsonPrimitive
+                            .also { p ->
+                                require(!p.isString)
+                            }.int
                     }
+                }
                 ContactResult(
-                    result =
-                        obj
-                            .getValue(
-                                "result",
-                            ).jsonArray
-                            .map { ContactEntity(it.jsonObject.string("name"), it.jsonObject.string("phoneNumber")) },
+                    result = obj
+                        .getValue(
+                            "result",
+                        ).jsonArray
+                        .map { ContactEntity(it.jsonObject.string("name"), it.jsonObject.string("phoneNumber")) },
                     nextOffset = nextOffset,
-                    done =
-                        obj
-                            .getValue("done")
-                            .jsonPrimitive
-                            .also { require(!it.isString) }
-                            .boolean,
+                    done = obj
+                        .getValue("done")
+                        .jsonPrimitive
+                        .also { require(!it.isString) }
+                        .boolean,
                 )
             }
         }

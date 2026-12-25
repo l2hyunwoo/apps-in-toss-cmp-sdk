@@ -26,12 +26,11 @@ public class LocationApi internal constructor(
         distanceIntervalMeters: Double,
     ): Flow<PermissionResult<Location>> {
         require(timeIntervalMillis >= 0 && distanceIntervalMeters.isFinite() && distanceIntervalMeters >= 0)
-        val payload =
-            buildJsonObject {
-                put("accuracy", accuracy.value)
-                put("timeInterval", timeIntervalMillis)
-                put("distanceInterval", distanceIntervalMeters)
-            }
+        val payload = buildJsonObject {
+            put("accuracy", accuracy.value)
+            put("timeInterval", timeIntervalMillis)
+            put("distanceInterval", distanceIntervalMeters)
+        }
         return client
             .stream("locationSubscribe", payload)
             .map { event -> decode("location") { event.permissionResult { it.jsonObject.location() } } }
@@ -44,26 +43,24 @@ public class LocationApi internal constructor(
     private fun JsonObject.location(): Location {
         val coords = getValue("coords").jsonObject
         return Location(
-            accessLocation =
-                (this["accessLocation"] as? JsonPrimitive)?.takeUnless { it is JsonNull }?.let {
-                    AccessLocation.entries.decodeOr(
-                        AccessLocation.UNKNOWN,
-                        it
-                            .also { p ->
-                                require(p.isString)
-                            }.content,
-                    )
-                },
+            accessLocation = (this["accessLocation"] as? JsonPrimitive)?.takeUnless { it is JsonNull }?.let {
+                AccessLocation.entries.decodeOr(
+                    AccessLocation.UNKNOWN,
+                    it
+                        .also { p ->
+                            require(p.isString)
+                        }.content,
+                )
+            },
             timestamp = number("timestamp"),
-            coords =
-                LocationCoords(
-                    latitude = coords.number("latitude"),
-                    longitude = coords.number("longitude"),
-                    altitude = coords.number("altitude"),
-                    accuracy = coords.number("accuracy"),
-                    altitudeAccuracy = coords.number("altitudeAccuracy"),
-                    heading = coords.number("heading"),
-                ),
+            coords = LocationCoords(
+                latitude = coords.number("latitude"),
+                longitude = coords.number("longitude"),
+                altitude = coords.number("altitude"),
+                accuracy = coords.number("accuracy"),
+                altitudeAccuracy = coords.number("altitudeAccuracy"),
+                heading = coords.number("heading"),
+            ),
         )
     }
 

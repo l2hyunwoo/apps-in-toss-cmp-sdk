@@ -14,15 +14,14 @@ public class FileApi internal constructor(
     ) {
         require(data.isNotBlank()) { "PDF data cannot be blank" }
         require(filename == null || filename.isNotBlank()) { "File name cannot be blank" }
-        val event =
-            client
-                .stream(
-                    "pdfViewer",
-                    buildJsonObject {
-                        put("data", data)
-                        filename?.let { put("filename", it) }
-                    },
-                ).first()
+        val event = client
+            .stream(
+                "pdfViewer",
+                buildJsonObject {
+                    put("data", data)
+                    filename?.let { put("filename", it) }
+                },
+            ).first()
         decode("PDF viewer") { require(event.string("type") == "closed") }
     }
 

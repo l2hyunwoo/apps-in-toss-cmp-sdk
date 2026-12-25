@@ -28,11 +28,10 @@ public class IapApi internal constructor(
     ): PurchaseResult {
         require(sku.isNotBlank()) { "SKU cannot be blank" }
         require(offerId == null || offerId.isNotBlank()) { "Offer id cannot be blank" }
-        val payload =
-            buildJsonObject {
-                put("sku", sku)
-                put("offerId", offerId)
-            }
+        val payload = buildJsonObject {
+            put("sku", sku)
+            put("offerId", offerId)
+        }
         return order("iapSubscriptionOrder", payload) { grant(it.string("orderId"), it.optionalString("subscriptionId")) }
     }
 
@@ -69,16 +68,15 @@ public class IapApi internal constructor(
             CompletedOrRefundedOrders(
                 hasNext = obj.getValue("hasNext").jsonPrimitive.boolean,
                 nextKey = obj.optionalString("nextKey"),
-                orders =
-                    obj.getValue("orders").jsonArray.map {
-                        val order = it.jsonObject
-                        CompletedOrRefundedOrder(
-                            order.string("orderId"),
-                            order.string("sku"),
-                            OrderStatus.entries.decodeOr(OrderStatus.UNKNOWN, order.string("status")),
-                            order.string("date"),
-                        )
-                    },
+                orders = obj.getValue("orders").jsonArray.map {
+                    val order = it.jsonObject
+                    CompletedOrRefundedOrder(
+                        order.string("orderId"),
+                        order.string("sku"),
+                        OrderStatus.entries.decodeOr(OrderStatus.UNKNOWN, order.string("status")),
+                        order.string("date"),
+                    )
+                },
             )
         }
     }
@@ -95,12 +93,11 @@ public class IapApi internal constructor(
         require(orderId.isNotBlank()) { "Order id cannot be blank" }
         val result = client.call("iapSubscriptionInfo", buildJsonObject { put("orderId", orderId) })
         return decode("subscription info") {
-            val obj =
-                Json
-                    .parseToJsonElement(result)
-                    .jsonObject
-                    .getValue("subscription")
-                    .jsonObject
+            val obj = Json
+                .parseToJsonElement(result)
+                .jsonObject
+                .getValue("subscription")
+                .jsonObject
             SubscriptionInfo(
                 catalogId = obj.getValue("catalogId").jsonPrimitive.long,
                 status = obj.string("status"),
@@ -130,16 +127,15 @@ public class IapApi internal constructor(
 
 private fun JsonObject.optionalString(key: String): String? = this[key]?.takeUnless { it is JsonNull }?.let { string(key) }
 
-private fun JsonObject.toOrder() =
-    PurchaseOrder(
-        orderId = string("orderId"),
-        displayName = string("displayName"),
-        displayAmount = string("displayAmount"),
-        amount = getValue("amount").jsonPrimitive.double,
-        currency = string("currency"),
-        fraction = getValue("fraction").jsonPrimitive.int,
-        miniAppIconUrl = optionalString("miniAppIconUrl"),
-    )
+private fun JsonObject.toOrder() = PurchaseOrder(
+    orderId = string("orderId"),
+    displayName = string("displayName"),
+    displayAmount = string("displayAmount"),
+    amount = getValue("amount").jsonPrimitive.double,
+    currency = string("currency"),
+    fraction = getValue("fraction").jsonPrimitive.int,
+    miniAppIconUrl = optionalString("miniAppIconUrl"),
+)
 
 private fun JsonObject.toProduct(): IapProduct {
     val type = IapProductType.entries.decodeOr(IapProductType.UNKNOWN, string("type"))
@@ -150,29 +146,26 @@ private fun JsonObject.toProduct(): IapProduct {
         displayAmount = string("displayAmount"),
         iconUrl = string("iconUrl"),
         description = string("description"),
-        renewalCycle =
-            if (type ==
-                IapProductType.SUBSCRIPTION
-            ) {
-                RenewalCycle.entries.decodeOr(RenewalCycle.UNKNOWN, string("renewalCycle"))
-            } else {
-                null
-            },
-        offers =
-            this["offers"]
-                ?.takeUnless { it is JsonNull }
-                ?.jsonArray
-                ?.map {
-                    val offer = it.jsonObject
-                    val offerType = IapOfferType.entries.decodeOr(IapOfferType.UNKNOWN, offer.string("type"))
-                    val displayAmount =
-                        when (offerType) {
-                            IapOfferType.FREE_TRIAL -> null
-                            IapOfferType.UNKNOWN -> offer.optionalString("displayAmount")
-                            else -> offer.string("displayAmount")
-                        }
-                    IapOffer(offerType, offer.string("offerId"), offer.string("period"), displayAmount)
-                }.orEmpty(),
+        renewalCycle = if (type ==
+            IapProductType.SUBSCRIPTION
+        ) {
+            RenewalCycle.entries.decodeOr(RenewalCycle.UNKNOWN, string("renewalCycle"))
+        } else {
+            null
+        },
+        offers = this["offers"]
+            ?.takeUnless { it is JsonNull }
+            ?.jsonArray
+            ?.map {
+                val offer = it.jsonObject
+                val offerType = IapOfferType.entries.decodeOr(IapOfferType.UNKNOWN, offer.string("type"))
+                val displayAmount = when (offerType) {
+                    IapOfferType.FREE_TRIAL -> null
+                    IapOfferType.UNKNOWN -> offer.optionalString("displayAmount")
+                    else -> offer.string("displayAmount")
+                }
+                IapOffer(offerType, offer.string("offerId"), offer.string("period"), displayAmount)
+            }.orEmpty(),
     )
 }
 

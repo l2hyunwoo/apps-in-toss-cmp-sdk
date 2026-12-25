@@ -20,19 +20,18 @@ public class NavigationBarApi internal constructor(
         if (backgroundColor is NavigationBarBackground.Color) {
             require(COLOR.matches(backgroundColor.hex)) { "backgroundColor must be #RRGGBB or #RRGGBBAA" }
         }
-        val payload =
-            buildJsonObject {
-                withBackButton?.let { put("withBackButton", it) }
-                withHomeButton?.let { put("withHomeButton", it) }
-                withTitle?.let { put("withTitle", it) }
-                transparentBackground?.let { put("transparentBackground", it) }
-                when (backgroundColor) {
-                    is NavigationBarBackground.Color -> put("backgroundColor", backgroundColor.hex)
-                    NavigationBarBackground.ThemeDefault -> put("backgroundColor", JsonNull)
-                    null -> Unit
-                }
-                theme?.let { put("theme", it.name.lowercase()) }
+        val payload = buildJsonObject {
+            withBackButton?.let { put("withBackButton", it) }
+            withHomeButton?.let { put("withHomeButton", it) }
+            withTitle?.let { put("withTitle", it) }
+            transparentBackground?.let { put("transparentBackground", it) }
+            when (backgroundColor) {
+                is NavigationBarBackground.Color -> put("backgroundColor", backgroundColor.hex)
+                NavigationBarBackground.ThemeDefault -> put("backgroundColor", JsonNull)
+                null -> Unit
             }
+            theme?.let { put("theme", it.name.lowercase()) }
+        }
         client.call("navigationBarOptions", payload)
     }
 
@@ -48,11 +47,10 @@ public class NavigationBarApi internal constructor(
     ) {
         require(accessibilityLabel.isNotBlank()) { "accessibilityLabel must not be blank" }
         require(iconName.isNotBlank()) { "iconName must not be blank" }
-        val payload =
-            buildJsonObject {
-                put("accessibilityLabel", accessibilityLabel)
-                putJsonObject("icon") { put("name", iconName) }
-            }
+        val payload = buildJsonObject {
+            put("accessibilityLabel", accessibilityLabel)
+            putJsonObject("icon") { put("name", iconName) }
+        }
         client.call("navigationBarAccessoryAdd", payload)
     }
 

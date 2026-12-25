@@ -95,13 +95,12 @@ fun NoteDetail(
         OutlinedTextField(draft, { draft = it }, label = { Text("내용을 입력해요") }, modifier = Modifier.fillMaxWidth())
         if (loaded.isFailure) Text("저장된 내용을 불러오지 못했어요. 다시 열어 주세요.")
         Button(enabled = loaded.isSuccess, onClick = {
-            message =
-                try {
-                    storage.write(note.id, draft)
-                    "저장했어요."
-                } catch (_: Exception) {
-                    "저장하지 못했어요. 다시 시도해 주세요."
-                }
+            message = try {
+                storage.write(note.id, draft)
+                "저장했어요."
+            } catch (_: Exception) {
+                "저장하지 못했어요. 다시 시도해 주세요."
+            }
         }) { Text("저장해요") }
         message?.let { Text(it) }
         onShare?.let { share -> TextButton(onClick = { share(draft) }, enabled = draft.isNotBlank()) { Text("내용을 공유해요") } }

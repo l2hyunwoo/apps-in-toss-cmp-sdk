@@ -56,15 +56,14 @@ fun main() {
                 Text(status)
                 Button(enabled = client.supports(Capability.TOSS_LOGIN), onClick = {
                     scope.launch {
-                        status =
-                            try {
-                                client.auth.login()
-                                "인가 결과를 받았어요. 실제 서비스는 서버에서 교환해야 해요."
-                            } catch (e: CancellationException) {
-                                throw e
-                            } catch (e: AppsInTossException) {
-                                "로그인을 완료하지 못했어요: ${e.code}"
-                            }
+                        status = try {
+                            client.auth.login()
+                            "인가 결과를 받았어요. 실제 서비스는 서버에서 교환해야 해요."
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: AppsInTossException) {
+                            "로그인을 완료하지 못했어요: ${e.code}"
+                        }
                     }
                 }) { Text("토스로 로그인해요") }
                 // mock 호스트는 광고 그룹 ID 없이도 자리표시 배너를 그린다.
@@ -111,13 +110,12 @@ private fun BannerSlot(
     Box(
         Modifier.fillMaxWidth().height(96.dp).onGloballyPositioned { layout ->
             val position = layout.positionInWindow()
-            bounds =
-                BannerBounds(
-                    position.x / density.toDouble(),
-                    position.y / density.toDouble(),
-                    layout.size.width / density.toDouble(),
-                    layout.size.height / density.toDouble(),
-                )
+            bounds = BannerBounds(
+                position.x / density.toDouble(),
+                position.y / density.toDouble(),
+                layout.size.width / density.toDouble(),
+                layout.size.height / density.toDouble(),
+            )
         },
     )
 }

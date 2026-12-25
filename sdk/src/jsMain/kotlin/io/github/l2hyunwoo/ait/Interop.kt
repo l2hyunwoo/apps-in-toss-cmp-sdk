@@ -23,19 +23,17 @@ private external object Bridge {
     ): () -> Unit
 }
 
-internal actual fun bridgeHost(): String =
-    try {
-        Bridge.host()
-    } catch (_: Throwable) {
-        "browser"
-    }
+internal actual fun bridgeHost(): String = try {
+    Bridge.host()
+} catch (_: Throwable) {
+    "browser"
+}
 
-internal actual fun bridgeSupports(capability: String): Boolean =
-    try {
-        Bridge.supports(capability)
-    } catch (_: Throwable) {
-        false
-    }
+internal actual fun bridgeSupports(capability: String): Boolean = try {
+    Bridge.supports(capability)
+} catch (_: Throwable) {
+    false
+}
 
 internal actual fun bridgeCall(
     method: String,

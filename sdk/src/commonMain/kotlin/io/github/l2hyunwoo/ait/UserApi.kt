@@ -34,11 +34,10 @@ public class UserApi internal constructor(
         shouldRequestAgreementWhenUserDeclined: Boolean? = null,
     ): ConsentedDataResult {
         require(consentedUserDataKey.isNotBlank()) { "consentedUserDataKey cannot be blank" }
-        val payload =
-            buildJsonObject {
-                put("consentedUserDataKey", consentedUserDataKey)
-                shouldRequestAgreementWhenUserDeclined?.let { put("shouldRequestAgreementWhenUserDeclined", it) }
-            }
+        val payload = buildJsonObject {
+            put("consentedUserDataKey", consentedUserDataKey)
+            shouldRequestAgreementWhenUserDeclined?.let { put("shouldRequestAgreementWhenUserDeclined", it) }
+        }
         val result = client.call("consentedData", payload)
         return decode("consented data") {
             val obj = Json.parseToJsonElement(result).jsonObject
@@ -65,13 +64,12 @@ public class UserApi internal constructor(
                 lowerBound = obj.optional("lowerBound")?.int,
                 upperBound = obj.optional("upperBound")?.int,
                 ageRangeDeclaration = obj.optional("ageRangeDeclaration")?.also { require(it.isString) }?.content,
-                activeParentalControls =
-                    obj.getValue("activeParentalControls").jsonArray.map {
-                        it.jsonPrimitive
-                            .also { p ->
-                                require(p.isString)
-                            }.content
-                    },
+                activeParentalControls = obj.getValue("activeParentalControls").jsonArray.map {
+                    it.jsonPrimitive
+                        .also { p ->
+                            require(p.isString)
+                        }.content
+                },
                 isEligibleForAgeFeatures = obj.optional("isEligibleForAgeFeatures")?.boolean,
                 errorCode = obj.optional("errorCode")?.also { require(it.isString) }?.content,
             )

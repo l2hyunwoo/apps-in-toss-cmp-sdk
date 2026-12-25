@@ -13,15 +13,14 @@ public class MediaApi internal constructor(
         base64: Boolean = false,
     ): PermissionResult<List<ImageResponse>> {
         require(maxCount > 0 && maxWidth > 0)
-        val result =
-            client.call(
-                "photosGet",
-                buildJsonObject {
-                    put("maxCount", maxCount)
-                    put("maxWidth", maxWidth)
-                    put("base64", base64)
-                },
-            )
+        val result = client.call(
+            "photosGet",
+            buildJsonObject {
+                put("maxCount", maxCount)
+                put("maxWidth", maxWidth)
+                put("base64", base64)
+            },
+        )
         return decode("photos") {
             Json.parseToJsonElement(result).jsonObject.permissionResult {
                 it.jsonArray.map { image ->
@@ -39,16 +38,15 @@ public class MediaApi internal constructor(
         base64: Boolean = false,
     ): PermissionResult<List<AlbumItemResponse>> {
         require(types.isNotEmpty() && AlbumItemType.UNKNOWN !in types && maxCount > 0 && maxWidth > 0)
-        val result =
-            client.call(
-                "albumItemsGet",
-                buildJsonObject {
-                    putJsonArray("types") { types.forEach { add(it.name) } }
-                    put("maxCount", maxCount)
-                    put("maxWidth", maxWidth)
-                    put("base64", base64)
-                },
-            )
+        val result = client.call(
+            "albumItemsGet",
+            buildJsonObject {
+                putJsonArray("types") { types.forEach { add(it.name) } }
+                put("maxCount", maxCount)
+                put("maxWidth", maxWidth)
+                put("base64", base64)
+            },
+        )
         return decode("album items") {
             Json.parseToJsonElement(result).jsonObject.permissionResult { value ->
                 value.jsonArray.map {
@@ -69,14 +67,13 @@ public class MediaApi internal constructor(
         maxWidth: Int = 1024,
     ): PermissionResult<ImageResponse> {
         require(maxWidth > 0)
-        val result =
-            client.call(
-                "cameraOpen",
-                buildJsonObject {
-                    put("maxWidth", maxWidth)
-                    put("base64", base64)
-                },
-            )
+        val result = client.call(
+            "cameraOpen",
+            buildJsonObject {
+                put("maxWidth", maxWidth)
+                put("base64", base64)
+            },
+        )
         return decode("camera") { Json.parseToJsonElement(result).jsonObject.permissionResult { it.jsonObject.image() } }
     }
 

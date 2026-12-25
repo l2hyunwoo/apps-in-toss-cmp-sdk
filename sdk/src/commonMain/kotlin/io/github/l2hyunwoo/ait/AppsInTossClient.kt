@@ -102,10 +102,9 @@ public class AppsInTossClient(
     public val migration: MigrationApi = MigrationApi(this)
 
     /** 뒤로 가기, 홈, safe-area 이벤트다. [Capability.HOST_EVENTS]가 필요하다. */
-    public val events: Flow<HostEvent> =
-        stream("hostEvents").map { event ->
-            decode("host event") { decodeEvent(event) }
-        }
+    public val events: Flow<HostEvent> = stream("hostEvents").map { event ->
+        decode("host event") { decodeEvent(event) }
+    }
 
     /**
      * client를 닫는다. 진행 중인 요청과 stream은 [ErrorCode.HOST_UNAVAILABLE]로 끝나고, 이후 요청도 같은 코드로 실패한다.
@@ -137,50 +136,46 @@ public class AppsInTossClient(
         method: String,
         payload: JsonObject = EMPTY_PAYLOAD,
         answer: suspend (JsonObject) -> JsonElement = { JsonNull },
-    ): Flow<JsonObject> =
-        callbackFlow {
-            checkAvailable()
-            val cleanup =
-                transport.stream(method, payload.toString(), { raw ->
-                    val event =
-                        try {
-                            Json.parseToJsonElement(raw).jsonObject
-                        } catch (_: Exception) {
-                            close(AppsInTossException(ErrorCode.INVALID_RESPONSE, "Invalid $method event"))
-                            return@stream
-                        }
-                    val replyId = (event["replyId"] as? JsonPrimitive)?.takeIf { it.isString }?.content
-                    if (replyId == null) {
-                        trySend(event)
-                    } else {
-                        launch {
-                            val value =
-                                try {
-                                    answer(event)
-                                } catch (e: CancellationException) {
-                                    throw e
-                                } catch (_: Exception) {
-                                    JsonNull
-                                }
-                            runCatching {
-                                call(
-                                    "reply",
-                                    buildJsonObject {
-                                        put("replyId", replyId)
-                                        put("value", value)
-                                    },
-                                )
-                            }
-                        }
-                    }
-                }, { close(decodeError(it)) })
-            val stop: () -> Unit = { close(AppsInTossException(ErrorCode.HOST_UNAVAILABLE, "Client closed")) }
-            pending += stop
-            awaitClose {
-                pending -= stop
-                cleanup()
+    ): Flow<JsonObject> = callbackFlow {
+        checkAvailable()
+        val cleanup = transport.stream(method, payload.toString(), { raw ->
+            val event = try {
+                Json.parseToJsonElement(raw).jsonObject
+            } catch (_: Exception) {
+                close(AppsInTossException(ErrorCode.INVALID_RESPONSE, "Invalid $method event"))
+                return@stream
             }
+            val replyId = (event["replyId"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+            if (replyId == null) {
+                trySend(event)
+            } else {
+                launch {
+                    val value = try {
+                        answer(event)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        JsonNull
+                    }
+                    runCatching {
+                        call(
+                            "reply",
+                            buildJsonObject {
+                                put("replyId", replyId)
+                                put("value", value)
+                            },
+                        )
+                    }
+                }
+            }
+        }, { close(decodeError(it)) })
+        val stop: () -> Unit = { close(AppsInTossException(ErrorCode.HOST_UNAVAILABLE, "Client closed")) }
+        pending += stop
+        awaitClose {
+            pending -= stop
+            cleanup()
         }
+    }
 
     private suspend fun awaitResponse(start: ((String) -> Unit, (String) -> Unit) -> (() -> Unit)): String {
         checkAvailable()
@@ -206,18 +201,17 @@ public class AppsInTossClient(
                     pending += stop
                     continuation.invokeOnCancellation { finish() }
                     try {
-                        cleanup =
-                            start({ value ->
-                                if (continuation.isActive) {
-                                    finish()
-                                    continuation.resume(value)
-                                }
-                            }, { error ->
-                                if (continuation.isActive) {
-                                    finish()
-                                    continuation.resumeWithException(decodeError(error))
-                                }
-                            })
+                        cleanup = start({ value ->
+                            if (continuation.isActive) {
+                                finish()
+                                continuation.resume(value)
+                            }
+                        }, { error ->
+                            if (continuation.isActive) {
+                                finish()
+                                continuation.resumeWithException(decodeError(error))
+                            }
+                        })
                         if (completed || !continuation.isActive) finish()
                     } catch (e: Exception) {
                         finish()
@@ -237,12 +231,11 @@ internal val EMPTY_PAYLOAD = JsonObject(emptyMap())
 internal inline fun <T> decode(
     name: String,
     block: () -> T,
-): T =
-    try {
-        block()
-    } catch (_: Exception) {
-        throw AppsInTossException(ErrorCode.INVALID_RESPONSE, "Invalid $name response")
-    }
+): T = try {
+    block()
+} catch (_: Exception) {
+    throw AppsInTossException(ErrorCode.INVALID_RESPONSE, "Invalid $name response")
+}
 
 /** 공식 문자열 값은 버전마다 늘 수 있으므로 모르는 값은 예외 대신 [unknown]으로 받는다. */
 internal fun <E : Enum<E>> Iterable<E>.decodeOr(

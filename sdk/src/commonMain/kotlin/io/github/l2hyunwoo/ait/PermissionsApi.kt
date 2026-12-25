@@ -24,11 +24,10 @@ public class PermissionsApi internal constructor(
         return decode("permission") { PermissionDialogResult.decode(Json.parseToJsonElement(result).jsonPrimitive) }
     }
 
-    private fun Permission.payload() =
-        buildJsonObject {
-            put("name", permissionName)
-            put("access", access)
-        }
+    private fun Permission.payload() = buildJsonObject {
+        put("name", permissionName)
+        put("access", access)
+    }
 }
 
 /** 공식 `{name, access}` 조합이다. */
@@ -94,9 +93,8 @@ public sealed interface PermissionResult<out T> {
 }
 
 /** bridge 형식 `{permission: "allowed", value}` 또는 `{permission: "denied"}`를 디코딩한다. */
-internal fun <T> JsonObject.permissionResult(value: (JsonElement) -> T): PermissionResult<T> =
-    when (string("permission")) {
-        "allowed" -> PermissionResult.Granted(value(getValue("value")))
-        "denied" -> PermissionResult.Denied
-        else -> error("Unknown permission result")
-    }
+internal fun <T> JsonObject.permissionResult(value: (JsonElement) -> T): PermissionResult<T> = when (string("permission")) {
+    "allowed" -> PermissionResult.Granted(value(getValue("value")))
+    "denied" -> PermissionResult.Denied
+    else -> error("Unknown permission result")
+}

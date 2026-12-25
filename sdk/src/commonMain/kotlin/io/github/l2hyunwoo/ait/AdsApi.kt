@@ -61,32 +61,30 @@ public class AdsApi internal constructor(
         onEvent: (BannerEvent) -> Unit = {},
     ): BannerHandle {
         requireAdGroupId(adGroupId)
-        val payload =
-            buildJsonObject {
-                put("adGroupId", adGroupId)
-                put("bounds", bounds.toJson())
-                theme?.let { put("theme", it.value) }
-                tone?.let { put("tone", it.value) }
-                variant?.let { put("variant", it.value) }
-            }
+        val payload = buildJsonObject {
+            put("adGroupId", adGroupId)
+            put("bounds", bounds.toJson())
+            theme?.let { put("theme", it.value) }
+            tone?.let { put("tone", it.value) }
+            variant?.let { put("variant", it.value) }
+        }
         val handle = BannerHandle(bounds)
         var sent = bounds
-        handle.job =
-            scope.launch {
-                try {
-                    // bridge는 응답할 때마다 bounds를 다시 물으므로 여기서는 다음 변경을 기다린다.
-                    client
-                        .stream("bannerAttach", payload) {
-                            handle.bounds
-                                .first { it != sent }
-                                .also { sent = it }
-                                .toJson()
-                        }.takeWhile { decode("banner event") { it.string("type") } != "destroyed" }
-                        .collect { event -> decode("banner event") { event.toBannerEvent() }?.let(onEvent) }
-                } catch (e: AppsInTossException) {
-                    onError(e)
-                }
+        handle.job = scope.launch {
+            try {
+                // bridge는 응답할 때마다 bounds를 다시 물으므로 여기서는 다음 변경을 기다린다.
+                client
+                    .stream("bannerAttach", payload) {
+                        handle.bounds
+                            .first { it != sent }
+                            .also { sent = it }
+                            .toJson()
+                    }.takeWhile { decode("banner event") { it.string("type") } != "destroyed" }
+                    .collect { event -> decode("banner event") { event.toBannerEvent() }?.let(onEvent) }
+            } catch (e: AppsInTossException) {
+                onError(e)
             }
+        }
         return handle
     }
 
@@ -119,16 +117,14 @@ public class AdMobApi internal constructor(
             AdMobLoadResult(
                 adGroupId = data.string("adGroupId"),
                 adUnitId = data.string("adUnitId"),
-                responseInfo =
-                    AdMobResponseInfo(
-                        adNetworkInfoArray = info.getValue("adNetworkInfoArray").jsonArray.map { it.jsonObject.toAdNetworkInfo() },
-                        loadedAdNetworkInfo =
-                            info
-                                .getValue(
-                                    "loadedAdNetworkInfo",
-                                ).let { if (it is JsonNull) null else it.jsonObject.toAdNetworkInfo() },
-                        responseId = info.optionalString("responseId"),
-                    ),
+                responseInfo = AdMobResponseInfo(
+                    adNetworkInfoArray = info.getValue("adNetworkInfoArray").jsonArray.map { it.jsonObject.toAdNetworkInfo() },
+                    loadedAdNetworkInfo = info
+                        .getValue(
+                            "loadedAdNetworkInfo",
+                        ).let { if (it is JsonNull) null else it.jsonObject.toAdNetworkInfo() },
+                    responseId = info.optionalString("responseId"),
+                ),
             )
         }
     }
@@ -429,59 +425,57 @@ private fun adGroupPayload(adGroupId: String): JsonObject {
 private fun AppsInTossClient.adEvents(
     method: String,
     payload: JsonObject,
-): Flow<FullScreenAdEvent> =
-    stream(method, payload)
-        .mapNotNull { decode("ad event") { it.toAdEvent() } }
-        .transformWhile {
-            emit(it)
-            it != FullScreenAdEvent.Dismissed && it != FullScreenAdEvent.FailedToShow
-        }
+): Flow<FullScreenAdEvent> = stream(method, payload)
+    .mapNotNull { decode("ad event") { it.toAdEvent() } }
+    .transformWhile {
+        emit(it)
+        it != FullScreenAdEvent.Dismissed && it != FullScreenAdEvent.FailedToShow
+    }
 
 // 기존 광고 흐름이 계속 동작하도록 새 SDK의 알 수 없는 이벤트 타입은 건너뛴다.
-private fun JsonObject.toAdEvent(): FullScreenAdEvent? =
-    when (string("type")) {
-        "requested" -> {
-            FullScreenAdEvent.Requested
-        }
+private fun JsonObject.toAdEvent(): FullScreenAdEvent? = when (string("type")) {
+    "requested" -> {
+        FullScreenAdEvent.Requested
+    }
 
-        "show" -> {
-            FullScreenAdEvent.Show
-        }
+    "show" -> {
+        FullScreenAdEvent.Show
+    }
 
-        "impression" -> {
-            FullScreenAdEvent.Impression
-        }
+    "impression" -> {
+        FullScreenAdEvent.Impression
+    }
 
-        "clicked" -> {
-            FullScreenAdEvent.Clicked
-        }
+    "clicked" -> {
+        FullScreenAdEvent.Clicked
+    }
 
-        "dismissed" -> {
-            FullScreenAdEvent.Dismissed
-        }
+    "dismissed" -> {
+        FullScreenAdEvent.Dismissed
+    }
 
-        "failedToShow" -> {
-            FullScreenAdEvent.FailedToShow
-        }
+    "failedToShow" -> {
+        FullScreenAdEvent.FailedToShow
+    }
 
-        "userEarnedReward" -> {
-            getValue("data").jsonObject.let {
-                FullScreenAdEvent.UserEarnedReward(
-                    it.string("unitType"),
-                    it
-                        .getValue("unitAmount")
-                        .jsonPrimitive
-                        .also { amount ->
-                            require(!amount.isString)
-                        }.double,
-                )
-            }
-        }
-
-        else -> {
-            null
+    "userEarnedReward" -> {
+        getValue("data").jsonObject.let {
+            FullScreenAdEvent.UserEarnedReward(
+                it.string("unitType"),
+                it
+                    .getValue("unitAmount")
+                    .jsonPrimitive
+                    .also { amount ->
+                        require(!amount.isString)
+                    }.double,
+            )
         }
     }
+
+    else -> {
+        null
+    }
+}
 
 private fun JsonObject.toBannerEvent(): BannerEvent? {
     val slotId = string("slotId")
@@ -497,21 +491,19 @@ private fun JsonObject.toBannerEvent(): BannerEvent? {
     }
 }
 
-private fun JsonObject.toAdNetworkInfo() =
-    AdNetworkInfo(
-        adSourceId = string("adSourceId"),
-        adSourceName = string("adSourceName"),
-        adSourceInstanceId = string("adSourceInstanceId"),
-        adSourceInstanceName = string("adSourceInstanceName"),
-        adNetworkClassName = optionalString("adNetworkClassName"),
-    )
+private fun JsonObject.toAdNetworkInfo() = AdNetworkInfo(
+    adSourceId = string("adSourceId"),
+    adSourceName = string("adSourceName"),
+    adSourceInstanceId = string("adSourceInstanceId"),
+    adSourceInstanceName = string("adSourceInstanceName"),
+    adNetworkClassName = optionalString("adNetworkClassName"),
+)
 
 private fun JsonObject.optionalString(key: String): String? = if (getValue(key) is JsonNull) null else string(key)
 
-private fun BannerBounds.toJson() =
-    buildJsonObject {
-        put("left", left)
-        put("top", top)
-        put("width", width)
-        put("height", height)
-    }
+private fun BannerBounds.toJson() = buildJsonObject {
+    put("left", left)
+    put("top", top)
+    put("width", width)
+    put("height", height)
+}

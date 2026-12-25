@@ -12,14 +12,13 @@ public class PromotionApi internal constructor(
         amount: Long,
     ): PromotionRewardResult {
         require(promotionCode.isNotBlank()) { "Promotion code cannot be blank" }
-        val result =
-            client.call(
-                "promotionGrantReward",
-                buildJsonObject {
-                    put("promotionCode", promotionCode)
-                    put("amount", amount)
-                },
-            )
+        val result = client.call(
+            "promotionGrantReward",
+            buildJsonObject {
+                put("promotionCode", promotionCode)
+                put("amount", amount)
+            },
+        )
         return decode("promotion reward") {
             val obj = Json.parseToJsonElement(result).jsonObject
             if ("key" in obj) {

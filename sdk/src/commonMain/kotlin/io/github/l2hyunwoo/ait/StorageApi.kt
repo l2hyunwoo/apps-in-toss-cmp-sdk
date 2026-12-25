@@ -59,13 +59,12 @@ public class StorageApi internal constructor(
 
     private fun requireKey(key: String) = require(key.isNotBlank()) { "Storage key cannot be blank" }
 
-    private fun nullableString(value: JsonElement): String? =
-        if (value is JsonNull) {
-            null
-        } else {
-            value.jsonPrimitive
-                .also {
-                    require(it.isString)
-                }.content
-        }
+    private fun nullableString(value: JsonElement): String? = if (value is JsonNull) {
+        null
+    } else {
+        value.jsonPrimitive
+            .also {
+                require(it.isString)
+            }.content
+    }
 }

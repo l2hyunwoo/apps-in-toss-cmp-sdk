@@ -33,12 +33,11 @@ public class EnvironmentApi internal constructor(
         return decode("apps in toss globals") {
             val obj = Json.parseToJsonElement(result).jsonObject
 
-            fun text(key: String) =
-                obj
-                    .getValue(key)
-                    .jsonPrimitive
-                    .also { require(it.isString) }
-                    .content
+            fun text(key: String) = obj
+                .getValue(key)
+                .jsonPrimitive
+                .also { require(it.isString) }
+                .content
             AppsInTossGlobals(text("deploymentId"), text("brandDisplayName"), text("brandIcon"), text("brandPrimaryColor"))
         }
     }
@@ -47,12 +46,11 @@ public class EnvironmentApi internal constructor(
     public suspend fun getNetworkStatus(): NetworkStatus {
         val result = client.call("networkStatus")
         return decode("network status") {
-            val wire =
-                Json
-                    .parseToJsonElement(result)
-                    .jsonPrimitive
-                    .also { require(it.isString) }
-                    .content
+            val wire = Json
+                .parseToJsonElement(result)
+                .jsonPrimitive
+                .also { require(it.isString) }
+                .content
             // 공식 wire 타입은 열린 문자열이므로 알 수 없는 값도 그대로 쓸 수 있다.
             NetworkStatus.entries.firstOrNull { it.wire == wire } ?: NetworkStatus.UNKNOWN
         }
@@ -76,14 +74,13 @@ public class EnvironmentApi internal constructor(
         ios: String,
     ): Boolean {
         require(VERSION.matches(android) && VERSION.matches(ios)) { "Version must be major.minor.patch, always or never" }
-        val result =
-            client.call(
-                "isMinVersionSupported",
-                buildJsonObject {
-                    put("android", android)
-                    put("ios", ios)
-                },
-            )
+        val result = client.call(
+            "isMinVersionSupported",
+            buildJsonObject {
+                put("android", android)
+                put("ios", ios)
+            },
+        )
         return decode("min version") {
             Json
                 .parseToJsonElement(result)
@@ -103,20 +100,18 @@ public class EnvironmentApi internal constructor(
         description: String? = null,
         closeOnDimmerClick: Boolean? = null,
     ): AppUpdateDialogResult {
-        val payload =
-            buildJsonObject {
-                title?.let { put("title", it) }
-                description?.let { put("description", it) }
-                closeOnDimmerClick?.let { put("closeOnDimmerClick", it) }
-            }
+        val payload = buildJsonObject {
+            title?.let { put("title", it) }
+            description?.let { put("description", it) }
+            closeOnDimmerClick?.let { put("closeOnDimmerClick", it) }
+        }
         val result = client.call("appUpdateDialog", payload)
         return decode("app update dialog") {
-            val wire =
-                Json
-                    .parseToJsonElement(result)
-                    .jsonPrimitive
-                    .also { require(it.isString) }
-                    .content
+            val wire = Json
+                .parseToJsonElement(result)
+                .jsonPrimitive
+                .also { require(it.isString) }
+                .content
             AppUpdateDialogResult.entries.decodeOr(AppUpdateDialogResult.UNKNOWN, wire) { it.name.lowercase() }
         }
     }

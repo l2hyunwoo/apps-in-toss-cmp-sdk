@@ -58,14 +58,13 @@ public class ScreenApi internal constructor(
     private fun enabledResult(
         name: String,
         result: String,
-    ): Boolean =
-        decode(name) {
-            Json
-                .parseToJsonElement(result)
-                .jsonObject
-                .getValue("enabled")
-                .jsonPrimitive.boolean
-        }
+    ): Boolean = decode(name) {
+        Json
+            .parseToJsonElement(result)
+            .jsonObject
+            .getValue("enabled")
+            .jsonPrimitive.boolean
+    }
 }
 
 /** [ScreenApi.setOrientation]에 넘기는 화면 방향이다. */

@@ -13,17 +13,15 @@ kotlin {
     targets.withType<KotlinMultiplatformAndroidLibraryTarget>().configureEach {
         namespace = "__PACKAGE_NAME__.core"
         compileSdk {
-            version =
-                release(
-                    libs.versions.android.compileSdk
-                        .get()
-                        .toInt(),
-                ) {
-                    minorApiLevel =
-                        libs.versions.android.compileSdkMinor
-                            .get()
-                            .toInt()
-                }
+            version = release(
+                libs.versions.android.compileSdk
+                    .get()
+                    .toInt(),
+            ) {
+                minorApiLevel = libs.versions.android.compileSdkMinor
+                    .get()
+                    .toInt()
+            }
         }
         minSdk = 24
         compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }

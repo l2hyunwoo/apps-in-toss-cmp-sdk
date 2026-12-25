@@ -22,11 +22,10 @@ public class ShareApi internal constructor(
     ): String {
         require(path.startsWith("intoss://")) { "path must start with intoss://" }
         require(ogImageUrl == null || ogImageUrl.isNotBlank()) { "ogImageUrl cannot be blank" }
-        val payload =
-            buildJsonObject {
-                put("path", path)
-                ogImageUrl?.let { put("ogImageUrl", it) }
-            }
+        val payload = buildJsonObject {
+            put("path", path)
+            ogImageUrl?.let { put("ogImageUrl", it) }
+        }
         val result = client.call("shareLink", payload)
         return decode("share link") {
             Json

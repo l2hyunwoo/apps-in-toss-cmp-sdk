@@ -57,12 +57,11 @@ public class DeviceApi internal constructor(
         val result = client.call("openScanner", buildJsonObject { put("source", source.wire) })
         return decode("scan result") {
             val obj = Json.parseToJsonElement(result).jsonObject
-            val type =
-                obj
-                    .getValue("type")
-                    .jsonPrimitive
-                    .also { require(it.isString) }
-                    .content
+            val type = obj
+                .getValue("type")
+                .jsonPrimitive
+                .also { require(it.isString) }
+                .content
             ScanResult(
                 obj
                     .getValue("value")

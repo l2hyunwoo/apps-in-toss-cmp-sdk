@@ -11,25 +11,27 @@ plugins {
 
 repositories { mavenCentral() }
 
-val generated =
-    listOf(
-        "**/build/**",
-        "**/node_modules/**",
-        "**/.gradle/**",
-        "**/.kotlin/**",
-        "**/.yarn/**",
-        "**/vendor/**",
-        "packages/create-ait-cmp-app/templates/**",
-    )
+val generated = listOf(
+    "**/build/**",
+    "**/node_modules/**",
+    "**/.gradle/**",
+    "**/.kotlin/**",
+    "**/.yarn/**",
+    "**/vendor/**",
+    "packages/create-ait-cmp-app/templates/**",
+)
 
 // Spotless는 .editorconfig의 ktlint_code_style을 자체 기본값(intellij_idea)으로 덮어쓰므로 여기서 다시 지정한다.
-// ktlint_official의 annotation 규칙은 `@Inject constructor`를 클래스 이름 다음 줄로 내리므로 끈다.
-// `@Composable` 위치는 아래 replaceRegex 단계가 맞춘다.
-val ktlintStyle =
-    mapOf(
-        "ktlint_code_style" to "ktlint_official",
-        "ktlint_standard_annotation" to "disabled",
-    )
+// ktlint_official에서 팀 스타일과 다른 규칙을 끈다. .editorconfig와 같아야 한다.
+val ktlintStyle = mapOf(
+    "ktlint_code_style" to "ktlint_official",
+    // `@Inject constructor`를 클래스 이름 다음 줄로 내린다. `@Composable` 위치는 아래 replaceRegex 단계가 맞춘다.
+    "ktlint_standard_annotation" to "disabled",
+    // 여러 줄 식을 `=` 다음 줄로 내린다. `val x = remember {`처럼 같은 줄에서 시작한다.
+    "ktlint_standard_multiline-expression-wrapping" to "disabled",
+    "ktlint_standard_string-template-indent" to "disabled",
+    "ktlint_function_signature_body_expression_wrapping" to "default",
+)
 
 spotless {
     kotlin {

@@ -29,7 +29,7 @@ Kotlin SDK(`io.github.l2hyunwoo:apps-in-toss-sdk`)와 생성 CLI(`create-ait-cmp
 - 샘플 배너가 `ads.attachBanner()`를 씁니다.
 - 생성 프로젝트의 CI가 Gradle 플러그인을 먼저 내려받고, 네트워크 오류로 실패하면 최대 3번 시도합니다.
 - 생성 프로젝트가 Kotlin 린트·포맷을 Spotless로 실행합니다. `./gradlew spotlessCheck`로 검사하고 `./gradlew spotlessApply`로 고칩니다. 기존 `ktlintCheck`, `ktlintFormat` 태스크는 없어졌습니다.
-- 코드 스타일이 ktlint `ktlint_official`(줄 길이 140)로 바뀌고, Compose 규칙(compose-rules)을 검사합니다. `@Composable`은 함수 위 줄에, `@Inject`는 클래스 이름·`constructor`와 같은 줄에 둡니다.
+- 코드 스타일이 ktlint `ktlint_official`(줄 길이 140)로 바뀌고, Compose 규칙(compose-rules)을 검사합니다. `@Composable`은 함수 위 줄에, `@Inject`는 클래스 이름·`constructor`와 같은 줄에 둡니다. 여러 줄 식은 `val x = remember {`처럼 `=`와 같은 줄에서 시작합니다.
 - 샘플의 `ServiceApp`이 `modifier` 매개변수를 받습니다.
 
 ## 1.0.0-beta04

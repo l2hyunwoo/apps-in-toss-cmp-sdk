@@ -25,17 +25,16 @@ public class TransferApi internal constructor(
         deposit: TransferDeposit? = null,
     ): TransferRequestResult {
         require(amount == null || amount in 1..MAX_SAFE_INTEGER) { "Amount must be a positive safe integer" }
-        val result =
-            client.call(
-                "transferRequest",
-                buildJsonObject {
-                    amount?.let { put("amount", it) }
-                    deposit?.let {
-                        put("depositBankCode", it.bankCode)
-                        put("depositAccountNo", it.accountNo)
-                    }
-                },
-            )
+        val result = client.call(
+            "transferRequest",
+            buildJsonObject {
+                amount?.let { put("amount", it) }
+                deposit?.let {
+                    put("depositBankCode", it.bankCode)
+                    put("depositAccountNo", it.accountNo)
+                }
+            },
+        )
         return decode("Transfer") {
             val obj = Json.parseToJsonElement(result).jsonObject
             TransferRequestResult(obj.getValue("success").jsonPrimitive.boolean, obj.string("transferId"))
