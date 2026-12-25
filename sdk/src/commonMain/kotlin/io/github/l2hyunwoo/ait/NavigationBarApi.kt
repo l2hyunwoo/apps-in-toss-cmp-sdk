@@ -5,7 +5,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.*
 
 /** 상단 내비게이션 바의 옵션과 액세서리 버튼 API다. */
-public class NavigationBarApi internal constructor(private val client: AppsInTossClient) {
+public class NavigationBarApi internal constructor(
+    private val client: AppsInTossClient,
+) {
     /** 넘긴 옵션만 바꾼다. null 인자는 마지막에 적용한 값을 유지한다. [Capability.NAVIGATION_BAR]가 필요하다. */
     public suspend fun setOptions(
         withBackButton: Boolean? = null,
@@ -39,7 +41,10 @@ public class NavigationBarApi internal constructor(private val client: AppsInTos
      * [iconName]은 모노톤 아이콘 이름이다(예: "icon-heart-mono").
      * 클릭은 [accessoryButtonClicks]로 받는다. [Capability.NAVIGATION_BAR_ACCESSORY_BUTTON]이 필요하다.
      */
-    public suspend fun addAccessoryButton(accessibilityLabel: String, iconName: String) {
+    public suspend fun addAccessoryButton(
+        accessibilityLabel: String,
+        iconName: String,
+    ) {
         require(accessibilityLabel.isNotBlank()) { "accessibilityLabel must not be blank" }
         require(iconName.isNotBlank()) { "iconName must not be blank" }
         val payload = buildJsonObject {
@@ -73,7 +78,9 @@ public sealed interface NavigationBarBackground {
      *
      * @property hex `#RRGGBB` 또는 `#RRGGBBAA` 형식의 색 문자열.
      */
-    public data class Color(val hex: String) : NavigationBarBackground
+    public data class Color(
+        val hex: String,
+    ) : NavigationBarBackground
 
     /** 테마의 기본 배경으로 되돌린다(공식 `null`). */
     public data object ThemeDefault : NavigationBarBackground

@@ -3,9 +3,15 @@ package io.github.l2hyunwoo.ait
 import kotlinx.serialization.json.*
 
 /** 앨범과 카메라에서 이미지를 가져오는 API다. */
-public class MediaApi internal constructor(private val client: AppsInTossClient) {
+public class MediaApi internal constructor(
+    private val client: AppsInTossClient,
+) {
     /** 앨범에서 사진을 읽는다. [base64]를 켜면 `dataUri`에 base64 데이터가 담긴다. [Capability.PHOTOS]가 필요하다. */
-    public suspend fun getPhotos(maxCount: Int = 10, maxWidth: Int = 1024, base64: Boolean = false): PermissionResult<List<ImageResponse>> {
+    public suspend fun getPhotos(
+        maxCount: Int = 10,
+        maxWidth: Int = 1024,
+        base64: Boolean = false,
+    ): PermissionResult<List<ImageResponse>> {
         require(maxCount > 0 && maxWidth > 0)
         val result = client.call(
             "photosGet",
@@ -15,7 +21,13 @@ public class MediaApi internal constructor(private val client: AppsInTossClient)
                 put("base64", base64)
             },
         )
-        return decode("photos") { Json.parseToJsonElement(result).jsonObject.permissionResult { it.jsonArray.map { image -> image.jsonObject.image() } } }
+        return decode("photos") {
+            Json.parseToJsonElement(result).jsonObject.permissionResult {
+                it.jsonArray.map { image ->
+                    image.jsonObject.image()
+                }
+            }
+        }
     }
 
     /** 사용자가 앨범 항목을 고르게 한다. 선택을 취소하면 빈 목록을 반환한다. [Capability.ALBUM]가 필요하다. */
@@ -39,14 +51,21 @@ public class MediaApi internal constructor(private val client: AppsInTossClient)
             Json.parseToJsonElement(result).jsonObject.permissionResult { value ->
                 value.jsonArray.map {
                     val obj = it.jsonObject
-                    AlbumItemResponse(obj.string("id"), obj.string("dataUri"), AlbumItemType.entries.decodeOr(AlbumItemType.UNKNOWN, obj.string("type")))
+                    AlbumItemResponse(
+                        obj.string("id"),
+                        obj.string("dataUri"),
+                        AlbumItemType.entries.decodeOr(AlbumItemType.UNKNOWN, obj.string("type")),
+                    )
                 }
             }
         }
     }
 
     /** 카메라를 열고 촬영한 이미지를 반환한다. [Capability.CAMERA]가 필요하다. */
-    public suspend fun openCamera(base64: Boolean = false, maxWidth: Int = 1024): PermissionResult<ImageResponse> {
+    public suspend fun openCamera(
+        base64: Boolean = false,
+        maxWidth: Int = 1024,
+    ): PermissionResult<ImageResponse> {
         require(maxWidth > 0)
         val result = client.call(
             "cameraOpen",
@@ -68,7 +87,10 @@ public class MediaApi internal constructor(private val client: AppsInTossClient)
  * @property id 이미지 ID.
  */
 @ConsistentCopyVisibility
-public data class ImageResponse internal constructor(val id: String, val dataUri: String)
+public data class ImageResponse internal constructor(
+    val id: String,
+    val dataUri: String,
+)
 
 /**
  * 사용자가 고른 앨범 항목이다.
@@ -78,7 +100,11 @@ public data class ImageResponse internal constructor(val id: String, val dataUri
  * @property type 항목 종류.
  */
 @ConsistentCopyVisibility
-public data class AlbumItemResponse internal constructor(val id: String, val dataUri: String, val type: AlbumItemType)
+public data class AlbumItemResponse internal constructor(
+    val id: String,
+    val dataUri: String,
+    val type: AlbumItemType,
+)
 
 /** 공식 `AlbumItemType` 값이다. */
 public enum class AlbumItemType {

@@ -28,19 +28,29 @@ class FutureValueTest {
 
     @Test fun `미래값 - 인앱 결제 상품·주문 값은 UNKNOWN이다`() = runTest {
         t.reply = """{"products":[
-            {"sku":"a","type":"FUTURE_TYPE","displayName":"","displayAmount":"","iconUrl":"","description":""},
-            {"sku":"b","type":"SUBSCRIPTION","displayName":"","displayAmount":"","iconUrl":"","description":"","renewalCycle":"DAILY",
-             "offers":[{"type":"FUTURE_OFFER","offerId":"o","period":"P1D"}]}]}"""
+        {"sku":"a","type":"FUTURE_TYPE","displayName":"","displayAmount":"","iconUrl":"","description":""},
+        {"sku":"b","type":"SUBSCRIPTION","displayName":"","displayAmount":"","iconUrl":"","description":"","renewalCycle":"DAILY",
+         "offers":[{"type":"FUTURE_OFFER","offerId":"o","period":"P1D"}]}]}"""
         val (future, subscription) = c.iap.getProductItemList()
         assertEquals(IapProductType.UNKNOWN, future.type)
         assertEquals(RenewalCycle.UNKNOWN, subscription.renewalCycle)
         assertEquals(IapOffer(IapOfferType.UNKNOWN, "o", "P1D", null), subscription.offers.single())
         t.reply = """{"hasNext":false,"orders":[{"orderId":"o1","sku":"a","status":"futureStatus","date":"d"}]}"""
-        assertEquals(OrderStatus.UNKNOWN, c.iap.getCompletedOrRefundedOrders().orders.single().status)
+        assertEquals(
+            OrderStatus.UNKNOWN,
+            c.iap
+                .getCompletedOrRefundedOrders()
+                .orders
+                .single()
+                .status,
+        )
     }
 
     @Test fun `미래값 - 위치 정밀도와 앨범 항목 종류는 UNKNOWN이다`() = runTest {
-        t.reply = """{"permission":"allowed","value":{"accessLocation":"FUTURE","timestamp":0,"coords":{"latitude":0,"longitude":0,"altitude":0,"accuracy":0,"altitudeAccuracy":0,"heading":0}}}"""
+        t.reply = """
+        {"permission":"allowed","value":{"accessLocation":"FUTURE","timestamp":0,"coords":{
+          "latitude":0,"longitude":0,"altitude":0,"accuracy":0,"altitudeAccuracy":0,"heading":0}}}
+        """.trimIndent()
         assertEquals(AccessLocation.UNKNOWN, (c.location.getLocation(Accuracy.HIGH) as PermissionResult.Granted).value.accessLocation)
         t.reply = """{"permission":"allowed","value":[{"id":"a","dataUri":"d","type":"AUDIO"}]}"""
         assertEquals(AlbumItemType.UNKNOWN, (c.media.getAlbumItems() as PermissionResult.Granted).value.single().type)

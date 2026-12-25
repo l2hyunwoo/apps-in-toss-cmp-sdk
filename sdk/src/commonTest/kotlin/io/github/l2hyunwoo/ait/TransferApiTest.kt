@@ -31,8 +31,14 @@ class TransferApiTest {
     @Test fun `송금 결과는 상태와 null 값을 디코딩하고 모르는 상태는 UNKNOWN이다`() = runTest {
         val t = FakeTransport()
         val c = AppsInTossClient(t)
-        t.reply = """{"transferId":"tr","status":"SUCCESS","amount":1000,"completedAt":"2026-12-06T10:00:00","expiredAt":"2026-12-06T10:10:00"}"""
-        assertEquals(TransferResult("tr", TransferStatus.SUCCESS, 1000, "2026-12-06T10:00:00", "2026-12-06T10:10:00"), c.transfer.getResult("tr"))
+        t.reply = """
+        {"transferId":"tr","status":"SUCCESS","amount":1000,
+          "completedAt":"2026-12-06T10:00:00","expiredAt":"2026-12-06T10:10:00"}
+        """.trimIndent()
+        assertEquals(
+            TransferResult("tr", TransferStatus.SUCCESS, 1000, "2026-12-06T10:00:00", "2026-12-06T10:10:00"),
+            c.transfer.getResult("tr"),
+        )
         assertEquals("transferResult" to """{"transferId":"tr"}""", t.calls.last())
         t.reply = """{"transferId":"tr","status":"CANCELLED","amount":null,"completedAt":null,"expiredAt":"2026-12-06T10:10:00"}"""
         assertEquals(TransferResult("tr", TransferStatus.UNKNOWN, null, null, "2026-12-06T10:10:00"), c.transfer.getResult("tr"))

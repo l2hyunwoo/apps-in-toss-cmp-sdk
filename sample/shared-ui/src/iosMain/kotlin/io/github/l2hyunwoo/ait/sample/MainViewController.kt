@@ -31,10 +31,15 @@ fun MainViewController(): UIViewController {
     return controller
 }
 
-private class UserDefaultsDraftStorage(private val defaults: NSUserDefaults) : DraftStorage {
+private class UserDefaultsDraftStorage(
+    private val defaults: NSUserDefaults,
+) : DraftStorage {
     override fun read(id: String): String? = defaults.stringForKey("draft:$id")
 
-    override fun write(id: String, body: String) {
+    override fun write(
+        id: String,
+        body: String,
+    ) {
         defaults.setObject(body, forKey = "draft:$id")
     }
 }

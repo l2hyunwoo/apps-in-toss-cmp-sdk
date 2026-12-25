@@ -4,14 +4,20 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 @Serializable
-data class Note(val id: String, val title: String, val body: String)
+data class Note(
+    val id: String,
+    val title: String,
+    val body: String,
+)
 
 interface NotesRepository {
     suspend fun list(): List<Note>
 }
 
 // HTTPS, 인증, 플랫폼별 네트워킹은 transport가 맡는다.
-class NotesApiClient(private val getNotesJson: suspend () -> String) : NotesRepository {
+class NotesApiClient(
+    private val getNotesJson: suspend () -> String,
+) : NotesRepository {
     override suspend fun list(): List<Note> = parseNotes(getNotesJson())
 }
 
@@ -24,12 +30,22 @@ class DemoNotesRepository : NotesRepository {
 
 interface DraftStorage {
     fun read(id: String): String?
-    fun write(id: String, body: String)
+
+    fun write(
+        id: String,
+        body: String,
+    )
 }
+
 class MemoryDraftStorage : DraftStorage {
     private val drafts = mutableMapOf<String, String>()
+
     override fun read(id: String) = drafts[id]
-    override fun write(id: String, body: String) {
+
+    override fun write(
+        id: String,
+        body: String,
+    ) {
         drafts[id] = body
     }
 }

@@ -3,7 +3,9 @@ package io.github.l2hyunwoo.ait
 import kotlinx.serialization.json.*
 
 /** 기기 권한 상태를 읽고 요청하는 API다. */
-public class PermissionsApi internal constructor(private val client: AppsInTossClient) {
+public class PermissionsApi internal constructor(
+    private val client: AppsInTossClient,
+) {
     /** 권한 요청 창을 띄우지 않고 현재 상태를 읽는다. [Capability.PERMISSIONS]가 필요하다. */
     public suspend fun getPermission(permission: Permission): PermissionStatus {
         val result = client.call("permissionGet", permission.payload())
@@ -29,7 +31,10 @@ public class PermissionsApi internal constructor(private val client: AppsInTossC
 }
 
 /** 공식 `{name, access}` 조합이다. */
-public enum class Permission(internal val permissionName: String, internal val access: String) {
+public enum class Permission(
+    internal val permissionName: String,
+    internal val access: String,
+) {
     CLIPBOARD_READ("clipboard", "read"),
     CLIPBOARD_WRITE("clipboard", "write"),
     CONTACTS_READ("contacts", "read"),
@@ -42,7 +47,9 @@ public enum class Permission(internal val permissionName: String, internal val a
 }
 
 /** 공식 `PermissionStatus` 값이다. */
-public enum class PermissionStatus(private val wire: String) {
+public enum class PermissionStatus(
+    private val wire: String,
+) {
     NOT_DETERMINED("notDetermined"),
     DENIED("denied"),
     ALLOWED("allowed"),
@@ -77,7 +84,9 @@ public sealed interface PermissionResult<out T> {
      *
      * @property value API의 결과.
      */
-    public data class Granted<T>(val value: T) : PermissionResult<T>
+    public data class Granted<T>(
+        val value: T,
+    ) : PermissionResult<T>
 
     /** 권한이 거부되었다. */
     public data object Denied : PermissionResult<Nothing>

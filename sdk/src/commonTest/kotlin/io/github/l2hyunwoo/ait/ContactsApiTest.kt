@@ -8,7 +8,10 @@ class ContactsApiTest {
         val t = FakeTransport()
         val c = AppsInTossClient(t)
         t.reply = """{"permission":"allowed","value":{"result":[{"name":"김","phoneNumber":"010"}],"nextOffset":10,"done":false}}"""
-        assertEquals(PermissionResult.Granted(ContactResult(listOf(ContactEntity("김", "010")), 10, false)), c.contacts.getContacts(10, 0, contains = "김"))
+        assertEquals(
+            PermissionResult.Granted(ContactResult(listOf(ContactEntity("김", "010")), 10, false)),
+            c.contacts.getContacts(10, 0, contains = "김"),
+        )
         assertEquals("contactsGet" to """{"size":10,"offset":0,"contains":"김"}""", t.calls.last())
         t.reply = """{"permission":"allowed","value":{"result":[],"nextOffset":null,"done":true}}"""
         assertEquals(PermissionResult.Granted(ContactResult(emptyList(), null, true)), c.contacts.getContacts(10, 10))

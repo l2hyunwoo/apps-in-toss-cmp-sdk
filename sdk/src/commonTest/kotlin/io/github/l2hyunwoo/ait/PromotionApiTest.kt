@@ -20,7 +20,11 @@ class PromotionApiTest {
         assertTrue(t.calls.isEmpty())
         for (reply in listOf("""{"key":""}""", """{"errorCode":4100}""", "null")) {
             t.reply = reply
-            assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.promotion.grantReward("CODE", 1) }.code, reply)
+            assertEquals(
+                ErrorCode.INVALID_RESPONSE,
+                assertFailsWith<AppsInTossException> { c.promotion.grantReward("CODE", 1) }.code,
+                reply,
+            )
         }
     }
 }

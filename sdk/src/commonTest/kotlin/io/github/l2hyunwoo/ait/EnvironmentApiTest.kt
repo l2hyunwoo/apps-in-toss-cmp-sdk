@@ -17,7 +17,8 @@ class EnvironmentApiTest {
         transport.reply = "\"sandbox\""
         assertEquals(OperationalEnvironment.SANDBOX, environment.environment())
         assertEquals(
-            listOf("deviceId", "groupId", "tossAppVersion", "deploymentId", "initialURL", "environment").map { "environmentValue" to """{"name":"$it"}""" },
+            listOf("deviceId", "groupId", "tossAppVersion", "deploymentId", "initialURL", "environment")
+                .map { "environmentValue" to """{"name":"$it"}""" },
             transport.calls,
         )
     }
@@ -42,7 +43,8 @@ class EnvironmentApiTest {
         transport.reply = "null"
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { environment.deviceId() }.code)
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { environment.getNetworkStatus() }.code)
-        assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { environment.isMinVersionSupported("1.0.0", "never") }.code)
+        val error = assertFailsWith<AppsInTossException> { environment.isMinVersionSupported("1.0.0", "never") }
+        assertEquals(ErrorCode.INVALID_RESPONSE, error.code)
         transport.reply = "\"1767225600000\""
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { environment.getServerTime() }.code)
     }
@@ -70,14 +72,23 @@ class EnvironmentApiTest {
     @Test fun `업데이트 다이얼로그의 형식이 잘못된 결과는 INVALID_RESPONSE다`() = runTest {
         for (reply in listOf("true", "null")) {
             transport.reply = reply
-            assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException>(reply) { environment.openAppUpdateDialog() }.code)
+            assertEquals(
+                ErrorCode.INVALID_RESPONSE,
+                assertFailsWith<AppsInTossException>(reply) { environment.openAppUpdateDialog() }.code,
+            )
         }
     }
 
     @Test fun `전역 값은 네 필드를 읽는다`() = runTest {
-        val t = FakeTransport().apply { reply = """{"deploymentId":"local","brandDisplayName":"가위바위보","brandIcon":"https://static.toss.im/icon.png","brandPrimaryColor":"#3182F6"}""" }
+        val t = FakeTransport().apply {
+            reply =
+                """{"deploymentId":"local","brandDisplayName":"가위바위보","brandIcon":"https://static.toss.im/icon.png","brandPrimaryColor":"#3182F6"}"""
+        }
         val c = AppsInTossClient(t)
-        assertEquals(AppsInTossGlobals("local", "가위바위보", "https://static.toss.im/icon.png", "#3182F6"), c.environment.getAppsInTossGlobals())
+        assertEquals(
+            AppsInTossGlobals("local", "가위바위보", "https://static.toss.im/icon.png", "#3182F6"),
+            c.environment.getAppsInTossGlobals(),
+        )
         assertEquals("appsInTossGlobals" to "{}", t.calls.last())
         t.reply = """{"deploymentId":"local"}"""
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.environment.getAppsInTossGlobals() }.code)

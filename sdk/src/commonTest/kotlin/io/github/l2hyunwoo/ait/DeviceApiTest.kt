@@ -20,7 +20,11 @@ class DeviceApiTest {
         transport.reply = "null"
         device.openURL("https://toss.im")
         assertEquals(
-            listOf("deviceValue" to """{"name":"locale"}""", "deviceValue" to """{"name":"os"}""", "openURL" to """{"url":"https://toss.im"}"""),
+            listOf(
+                "deviceValue" to """{"name":"locale"}""",
+                "deviceValue" to """{"name":"os"}""",
+                "openURL" to """{"url":"https://toss.im"}""",
+            ),
             transport.calls,
         )
     }
@@ -53,7 +57,10 @@ class DeviceApiTest {
             """{"isFoldableDisplay":true}""",
         )) {
             transport.reply = reply
-            assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException>(reply) { device.getFoldableDisplayInfo() }.code)
+            assertEquals(
+                ErrorCode.INVALID_RESPONSE,
+                assertFailsWith<AppsInTossException>(reply) { device.getFoldableDisplayInfo() }.code,
+            )
         }
     }
 

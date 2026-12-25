@@ -14,7 +14,11 @@ class StorageApiTest {
         storage.setItems(mapOf("a" to "1"))
         storage.clearItems()
         assertEquals(
-            listOf("storageGetItems" to """{"keys":["a","b"]}""", "storageSetItems" to """{"items":{"a":"1"}}""", "storageClear" to "{}"),
+            listOf(
+                "storageGetItems" to """{"keys":["a","b"]}""",
+                "storageSetItems" to """{"items":{"a":"1"}}""",
+                "storageClear" to "{}",
+            ),
             transport.calls,
         )
     }

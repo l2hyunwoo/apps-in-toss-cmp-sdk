@@ -17,6 +17,7 @@ import org.jetbrains.compose.resources.Font
 
 class ServiceNavigation {
     var selectedId by mutableStateOf<String?>(null)
+
     fun back(): Boolean {
         if (selectedId == null) return false
         selectedId = null
@@ -26,6 +27,7 @@ class ServiceNavigation {
 
 @Composable
 fun ServiceApp(
+    modifier: Modifier = Modifier,
     state: ServiceNavigation = remember { ServiceNavigation() },
     storage: DraftStorage = remember { MemoryDraftStorage() },
     onShare: ((String) -> Unit)? = null,
@@ -45,7 +47,7 @@ fun ServiceApp(
         }
     }
     MaterialTheme(colorScheme = lightColorScheme(), typography = serviceTypography()) {
-        Surface(Modifier.fillMaxSize()) {
+        Surface(modifier.fillMaxSize()) {
             Column(Modifier.safeDrawingPadding().imePadding().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text("나의 작은 서비스", style = MaterialTheme.typography.headlineMedium)
                 Text("데모 데이터예요. 필요한 화면과 API를 함께 사용해요.")
@@ -64,7 +66,11 @@ fun ServiceApp(
 }
 
 @Composable
-fun NotesList(notes: List<Note>, onSelect: (String) -> Unit, modifier: Modifier = Modifier) {
+fun NotesList(
+    notes: List<Note>,
+    onSelect: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     LazyColumn(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         items(notes, key = { it.id }) { note ->
             Card(Modifier.fillMaxWidth().clickable(onClickLabel = "상세 보기", onClick = { onSelect(note.id) })) {
@@ -75,7 +81,12 @@ fun NotesList(notes: List<Note>, onSelect: (String) -> Unit, modifier: Modifier 
 }
 
 @Composable
-fun NoteDetail(note: Note, modifier: Modifier = Modifier, storage: DraftStorage = remember { MemoryDraftStorage() }, onShare: ((String) -> Unit)? = null) {
+fun NoteDetail(
+    note: Note,
+    modifier: Modifier = Modifier,
+    storage: DraftStorage = remember { MemoryDraftStorage() },
+    onShare: ((String) -> Unit)? = null,
+) {
     val loaded = remember(note.id, storage) { runCatching { storage.read(note.id) } }
     var draft by rememberSaveable(note.id) { mutableStateOf(loaded.getOrNull() ?: note.body) }
     var message by remember(note.id) { mutableStateOf<String?>(null) }

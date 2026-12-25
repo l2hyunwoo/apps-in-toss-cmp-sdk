@@ -68,7 +68,11 @@ fun main() {
                 }) { Text("토스로 로그인해요") }
                 // mock 호스트는 광고 그룹 ID 없이도 자리표시 배너를 그린다.
                 val bannerAdGroupId = BANNER_AD_GROUP_ID.ifEmpty { if (client.host == RuntimeHost.MOCK) "mock-banner" else "" }
-                if (bannerAdGroupId.isNotEmpty() && client.supports(Capability.BANNER_AD)) BannerSlot(client, bannerAdGroupId) { status = it }
+                if (bannerAdGroupId.isNotEmpty() &&
+                    client.supports(Capability.BANNER_AD)
+                ) {
+                    BannerSlot(client, bannerAdGroupId) { status = it }
+                }
             })
         }
     }
@@ -79,17 +83,22 @@ private const val BANNER_AD_GROUP_ID = ""
 
 // 배너는 bridge가 Compose canvas 위에 올리는 HTML 요소라, 이 자리의 위치를 CSS px로 알려 준다.
 @Composable
-private fun BannerSlot(client: AppsInTossClient, adGroupId: String, onStatus: (String) -> Unit) {
+private fun BannerSlot(
+    client: AppsInTossClient,
+    adGroupId: String,
+    onStatus: (String) -> Unit,
+) {
     val scope = rememberCoroutineScope()
     val density = LocalDensity.current.density
     var ready by remember { mutableStateOf(false) }
     var bounds by remember { mutableStateOf<BannerBounds?>(null) }
+    val currentOnStatus by rememberUpdatedState(onStatus)
     LaunchedEffect(client) {
         try {
             client.ads.initializeBanner()
             ready = true
         } catch (e: AppsInTossException) {
-            onStatus("배너를 초기화하지 못했어요: ${e.code}")
+            currentOnStatus("배너를 초기화하지 못했어요: ${e.code}")
         }
     }
     val current = bounds
@@ -101,7 +110,12 @@ private fun BannerSlot(client: AppsInTossClient, adGroupId: String, onStatus: (S
     Box(
         Modifier.fillMaxWidth().height(96.dp).onGloballyPositioned { layout ->
             val position = layout.positionInWindow()
-            bounds = BannerBounds(position.x / density.toDouble(), position.y / density.toDouble(), layout.size.width / density.toDouble(), layout.size.height / density.toDouble())
+            bounds = BannerBounds(
+                position.x / density.toDouble(),
+                position.y / density.toDouble(),
+                layout.size.width / density.toDouble(),
+                layout.size.height / density.toDouble(),
+            )
         },
     )
 }

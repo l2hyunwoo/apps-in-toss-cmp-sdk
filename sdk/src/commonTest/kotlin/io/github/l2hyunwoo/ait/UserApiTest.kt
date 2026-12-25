@@ -16,10 +16,16 @@ class UserApiTest {
     @Test fun `동의 데이터 결과를 디코딩하고 입력을 검증한다`() = runTest {
         val t = FakeTransport().apply { reply = """{"data":{"USER_NAME":"nunu","USER_PHONE":"010"}}""" }
         val c = AppsInTossClient(t)
-        assertEquals(ConsentedDataResult.Consented(mapOf("USER_NAME" to "nunu", "USER_PHONE" to "010")), c.user.getConsentedData("cud_delivery"))
+        assertEquals(
+            ConsentedDataResult.Consented(mapOf("USER_NAME" to "nunu", "USER_PHONE" to "010")),
+            c.user.getConsentedData("cud_delivery"),
+        )
         assertEquals("consentedData" to """{"consentedUserDataKey":"cud_delivery"}""", t.calls.last())
         t.reply = """{"errorCode":"USER_DECLINED"}"""
-        assertEquals(ConsentedDataResult.Failed(ConsentedDataError.USER_DECLINED), c.user.getConsentedData("k", shouldRequestAgreementWhenUserDeclined = true))
+        assertEquals(
+            ConsentedDataResult.Failed(ConsentedDataError.USER_DECLINED),
+            c.user.getConsentedData("k", shouldRequestAgreementWhenUserDeclined = true),
+        )
         assertEquals("""{"consentedUserDataKey":"k","shouldRequestAgreementWhenUserDeclined":true}""", t.calls.last().second)
         for (bad in listOf("""{"errorCode":"OTHER"}""", """{"data":{"USER_NAME":1}}""", "{}")) {
             t.reply = bad
@@ -31,7 +37,12 @@ class UserApiTest {
     }
 
     @Test fun `사용자가 밝힌 연령대를 읽고 응답을 검증한다`() = runTest {
-        val t = FakeTransport().apply { reply = """{"status":"SHARING","lowerBound":18,"activeParentalControls":["communicationLimits"],"isEligibleForAgeFeatures":true}""" }
+        val t = FakeTransport().apply {
+            reply = """
+            {"status":"SHARING","lowerBound":18,"activeParentalControls":["communicationLimits"],
+              "isEligibleForAgeFeatures":true}
+            """.trimIndent()
+        }
         val c = AppsInTossClient(t)
         assertEquals(
             DeclaredAgeRange(DeclaredAgeRangeStatus.SHARING, 18, null, null, listOf("communicationLimits"), true, null),

@@ -5,17 +5,19 @@ import kotlinx.coroutines.test.runTest
 
 class MigrationApiTest {
     private fun dump(origin: String) = """
-        {"origin":"$origin","localStorage":{"a":"1","b":null},
-         "indexedDB":[{"name":"db","version":2,"objectStores":[{"name":"s","keyPath":["a","b"],"autoIncrement":false,
-           "indexes":[{"name":"i","keyPath":"x","multiEntry":false,"unique":true}],
-           "records":[{"key":1,"primaryKey":1,"value":{"n":[1,"x",null]}}]},
-           {"name":"t","keyPath":null,"autoIncrement":true,"indexes":[],"records":[]}]}],
-         "opfs":{"directories":["d"],"files":[{"path":"d/f.txt","type":"text/plain","lastModified":1700000000000,"data":"aGk="}]},
-         "errors":[{"storage":"opfs","message":"m"}]}
-    """.trimIndent()
+    {"origin":"$origin","localStorage":{"a":"1","b":null},
+     "indexedDB":[{"name":"db","version":2,"objectStores":[{"name":"s","keyPath":["a","b"],"autoIncrement":false,
+       "indexes":[{"name":"i","keyPath":"x","multiEntry":false,"unique":true}],
+       "records":[{"key":1,"primaryKey":1,"value":{"n":[1,"x",null]}}]},
+       {"name":"t","keyPath":null,"autoIncrement":true,"indexes":[],"records":[]}]}],
+     "opfs":{"directories":["d"],"files":[{"path":"d/f.txt","type":"text/plain","lastModified":1700000000000,"data":"aGk="}]},
+     "errors":[{"storage":"opfs","message":"m"}]}
+        """.trimIndent()
 
     @Test fun `origin 저장소 덤프를 디코딩한다`() = runTest {
-        val t = FakeTransport().apply { reply = """{"previous":${dump("https://web.tossmini.com")},"current":${dump("https://apps.tossmini.com")}}""" }
+        val previousDump = dump("https://web.tossmini.com")
+        val currentDump = dump("https://apps.tossmini.com")
+        val t = FakeTransport().apply { reply = """{"previous":$previousDump,"current":$currentDump}""" }
         val storage = AppsInTossClient(t).migration.getOriginStorage()
         assertEquals("migrationOriginStorage" to "{}", t.calls.single())
         assertEquals("https://web.tossmini.com", storage.previous.origin)
@@ -37,9 +39,14 @@ class MigrationApiTest {
         val t = FakeTransport()
         val c = AppsInTossClient(t)
         val valid = dump("o")
-        for (reply in listOf("null", """{"previous":$valid}""", """{"previous":$valid,"current":${valid.replace("\"version\":2", "\"version\":\"2\"")}}""")) {
+        val stringVersion = valid.replace("\"version\":2", "\"version\":\"2\"")
+        for (reply in listOf("null", """{"previous":$valid}""", """{"previous":$valid,"current":$stringVersion}""")) {
             t.reply = reply
-            assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.migration.getOriginStorage() }.code, reply)
+            assertEquals(
+                ErrorCode.INVALID_RESPONSE,
+                assertFailsWith<AppsInTossException> { c.migration.getOriginStorage() }.code,
+                reply,
+            )
         }
     }
 }

@@ -3,7 +3,9 @@ package io.github.l2hyunwoo.ait
 import kotlinx.serialization.json.*
 
 /** 실행 환경·네트워크·서버 시간·앱 버전 API다. */
-public class EnvironmentApi internal constructor(private val client: AppsInTossClient) {
+public class EnvironmentApi internal constructor(
+    private val client: AppsInTossClient,
+) {
     /** [Capability.ENVIRONMENT_INFO]가 필요하다. */
     public suspend fun deviceId(): String = value("deviceId")
 
@@ -30,7 +32,12 @@ public class EnvironmentApi internal constructor(private val client: AppsInTossC
         val result = client.call("appsInTossGlobals")
         return decode("apps in toss globals") {
             val obj = Json.parseToJsonElement(result).jsonObject
-            fun text(key: String) = obj.getValue(key).jsonPrimitive.also { require(it.isString) }.content
+
+            fun text(key: String) = obj
+                .getValue(key)
+                .jsonPrimitive
+                .also { require(it.isString) }
+                .content
             AppsInTossGlobals(text("deploymentId"), text("brandDisplayName"), text("brandIcon"), text("brandPrimaryColor"))
         }
     }
@@ -39,7 +46,11 @@ public class EnvironmentApi internal constructor(private val client: AppsInTossC
     public suspend fun getNetworkStatus(): NetworkStatus {
         val result = client.call("networkStatus")
         return decode("network status") {
-            val wire = Json.parseToJsonElement(result).jsonPrimitive.also { require(it.isString) }.content
+            val wire = Json
+                .parseToJsonElement(result)
+                .jsonPrimitive
+                .also { require(it.isString) }
+                .content
             // 공식 wire 타입은 열린 문자열이므로 알 수 없는 값도 그대로 쓸 수 있다.
             NetworkStatus.entries.firstOrNull { it.wire == wire } ?: NetworkStatus.UNKNOWN
         }
@@ -58,7 +69,10 @@ public class EnvironmentApi internal constructor(private val client: AppsInTossC
      * 토스 앱 버전이 현재 플랫폼의 최소 버전 이상이면 true다. 각 버전은
      * `major.minor.patch`, `always`, `never` 중 하나이고, sandbox는 항상 true를 반환한다. [Capability.ENVIRONMENT_INFO]가 필요하다.
      */
-    public suspend fun isMinVersionSupported(android: String, ios: String): Boolean {
+    public suspend fun isMinVersionSupported(
+        android: String,
+        ios: String,
+    ): Boolean {
         require(VERSION.matches(android) && VERSION.matches(ios)) { "Version must be major.minor.patch, always or never" }
         val result = client.call(
             "isMinVersionSupported",
@@ -67,7 +81,13 @@ public class EnvironmentApi internal constructor(private val client: AppsInTossC
                 put("ios", ios)
             },
         )
-        return decode("min version") { Json.parseToJsonElement(result).jsonPrimitive.also { require(!it.isString) }.boolean }
+        return decode("min version") {
+            Json
+                .parseToJsonElement(result)
+                .jsonPrimitive
+                .also { require(!it.isString) }
+                .boolean
+        }
     }
 
     /**
@@ -87,14 +107,24 @@ public class EnvironmentApi internal constructor(private val client: AppsInTossC
         }
         val result = client.call("appUpdateDialog", payload)
         return decode("app update dialog") {
-            val wire = Json.parseToJsonElement(result).jsonPrimitive.also { require(it.isString) }.content
+            val wire = Json
+                .parseToJsonElement(result)
+                .jsonPrimitive
+                .also { require(it.isString) }
+                .content
             AppUpdateDialogResult.entries.decodeOr(AppUpdateDialogResult.UNKNOWN, wire) { it.name.lowercase() }
         }
     }
 
     private suspend fun value(name: String): String {
         val result = client.call("environmentValue", buildJsonObject { put("name", name) })
-        return decode("environment $name") { Json.parseToJsonElement(result).jsonPrimitive.also { require(it.isString) }.content }
+        return decode("environment $name") {
+            Json
+                .parseToJsonElement(result)
+                .jsonPrimitive
+                .also { require(it.isString) }
+                .content
+        }
     }
 
     private companion object {
@@ -103,7 +133,9 @@ public class EnvironmentApi internal constructor(private val client: AppsInTossC
 }
 
 /** 미니앱이 실행 중인 공식 운영 환경이다. */
-public enum class OperationalEnvironment(internal val wire: String) {
+public enum class OperationalEnvironment(
+    internal val wire: String,
+) {
     TOSS("toss"),
     SANDBOX("sandbox"),
 
@@ -112,7 +144,9 @@ public enum class OperationalEnvironment(internal val wire: String) {
 }
 
 /** [EnvironmentApi.getNetworkStatus]가 반환하는 네트워크 연결 상태다. */
-public enum class NetworkStatus(internal val wire: String) {
+public enum class NetworkStatus(
+    internal val wire: String,
+) {
     OFFLINE("OFFLINE"),
     WIFI("WIFI"),
     CELLULAR_2G("2G"),

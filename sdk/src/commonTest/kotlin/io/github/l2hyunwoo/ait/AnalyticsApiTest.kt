@@ -8,7 +8,8 @@ class AnalyticsApiTest {
         val t = FakeTransport()
         val c = AppsInTossClient(t)
         c.analytics.log("purchase", LogType.EVENT, mapOf("id" to 7, "price" to 1.5, "ok" to true, "name" to "x", "none" to null))
-        assertEquals("analyticsLog" to """{"logName":"purchase","logType":"event","params":{"id":7,"price":1.5,"ok":true,"name":"x","none":null}}""", t.calls.last())
+        val params = """{"id":7,"price":1.5,"ok":true,"name":"x","none":null}"""
+        assertEquals("analyticsLog" to """{"logName":"purchase","logType":"event","params":$params}""", t.calls.last())
         c.analytics.screen()
         assertEquals("analyticsScreen" to """{"params":{}}""", t.calls.last())
         c.analytics.impression("banner", mapOf("slot" to "top"))

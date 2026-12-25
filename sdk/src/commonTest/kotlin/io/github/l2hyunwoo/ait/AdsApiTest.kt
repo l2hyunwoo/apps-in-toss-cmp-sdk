@@ -25,12 +25,26 @@ class AdsApiTest {
     @Test fun `전면 광고 표시는 닫힌 뒤 완료된다`() = runTest {
         val t = FakeTransport().apply {
             streamStarted = {
-                listOf("""{"type":"requested"}""", """{"type":"show"}""", """{"type":"impression"}""", """{"type":"future"}""", """{"type":"userEarnedReward","data":{"unitType":"coin","unitAmount":10}}""", """{"type":"dismissed"}""", """{"type":"clicked"}""").forEach(onEvent)
+                listOf(
+                    """{"type":"requested"}""",
+                    """{"type":"show"}""",
+                    """{"type":"impression"}""",
+                    """{"type":"future"}""",
+                    """{"type":"userEarnedReward","data":{"unitType":"coin","unitAmount":10}}""",
+                    """{"type":"dismissed"}""",
+                    """{"type":"clicked"}""",
+                ).forEach(onEvent)
             }
         }
         val events = AppsInTossClient(t).ads.showFullScreenAd("ad").toList()
         assertEquals(
-            listOf(FullScreenAdEvent.Requested, FullScreenAdEvent.Show, FullScreenAdEvent.Impression, FullScreenAdEvent.UserEarnedReward("coin", 10.0), FullScreenAdEvent.Dismissed),
+            listOf(
+                FullScreenAdEvent.Requested,
+                FullScreenAdEvent.Show,
+                FullScreenAdEvent.Impression,
+                FullScreenAdEvent.UserEarnedReward("coin", 10.0),
+                FullScreenAdEvent.Dismissed,
+            ),
             events,
         )
         assertEquals("showFullScreenAd" to """{"adGroupId":"ad"}""", t.streams.single())
@@ -50,8 +64,15 @@ class AdsApiTest {
     }
 
     @Test fun `형식이 잘못된 광고 이벤트는 실패한다`() = runTest {
-        val t = FakeTransport().apply { streamStarted = { onEvent("""{"type":"userEarnedReward","data":{"unitType":"coin","unitAmount":"10"}}""") } }
-        assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { AppsInTossClient(t).ads.admob.showAppsInTossAdMob("ad").toList() }.code)
+        val badReward = """{"type":"userEarnedReward","data":{"unitType":"coin","unitAmount":"10"}}"""
+        val t = FakeTransport().apply { streamStarted = { onEvent(badReward) } }
+        val error = assertFailsWith<AppsInTossException> {
+            AppsInTossClient(t)
+                .ads.admob
+                .showAppsInTossAdMob("ad")
+                .toList()
+        }
+        assertEquals(ErrorCode.INVALID_RESPONSE, error.code)
         assertEquals("admobShow", t.streams.single().first)
     }
 
@@ -59,14 +80,20 @@ class AdsApiTest {
         val t = FakeTransport().apply {
             streamStarted = {
                 onEvent(
-                    """{"type":"loaded","data":{"adGroupId":"ad","adUnitId":"unit","responseInfo":{"adNetworkInfoArray":[{"adSourceId":"1","adSourceName":"AdMob","adSourceInstanceId":"2","adSourceInstanceName":"default","adNetworkClassName":null}],"loadedAdNetworkInfo":null,"responseId":"res"}}}""",
+                    """
+                    {"type":"loaded","data":{"adGroupId":"ad","adUnitId":"unit","responseInfo":{
+                      "adNetworkInfoArray":[{"adSourceId":"1","adSourceName":"AdMob","adSourceInstanceId":"2",
+                        "adSourceInstanceName":"default","adNetworkClassName":null}],
+                      "loadedAdNetworkInfo":null,"responseId":"res"}}}
+                    """.trimIndent(),
                 )
             }
         }
         val c = AppsInTossClient(t)
         val result = c.ads.admob.loadAppsInTossAdMob("ad", referrer = "home")
         assertEquals("admobLoad" to """{"adGroupId":"ad","referrer":"home"}""", t.streams.single())
-        assertEquals(AdMobLoadResult("ad", "unit", AdMobResponseInfo(listOf(AdNetworkInfo("1", "AdMob", "2", "default", null)), null, "res")), result)
+        val network = AdNetworkInfo("1", "AdMob", "2", "default", null)
+        assertEquals(AdMobLoadResult("ad", "unit", AdMobResponseInfo(listOf(network), null, "res")), result)
 
         t.streamStarted = { t.onEvent("""{"type":"loaded","data":{"adGroupId":"ad"}}""") }
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.ads.admob.loadAppsInTossAdMob("ad") }.code)
@@ -76,7 +103,10 @@ class AdsApiTest {
         assertTrue(c.ads.admob.isAppsInTossAdMobLoaded("ad"))
         assertEquals("admobLoaded" to """{"adGroupId":"ad"}""", t.calls.last())
         t.reply = "\"true\""
-        assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.ads.admob.isAppsInTossAdMobLoaded("ad") }.code)
+        assertEquals(
+            ErrorCode.INVALID_RESPONSE,
+            assertFailsWith<AppsInTossException> { c.ads.admob.isAppsInTossAdMobLoaded("ad") }.code,
+        )
     }
 
     @Test fun `배너 호출은 payload를 보낸다`() = runTest {
@@ -85,7 +115,10 @@ class AdsApiTest {
         c.ads.initializeBanner()
         c.ads.destroyBanner("slot")
         c.ads.destroyAllBanners()
-        assertEquals(listOf("bannerInitialize" to "{}", "bannerDestroy" to """{"slotId":"slot"}""", "bannerDestroyAll" to "{}"), t.calls)
+        assertEquals(
+            listOf("bannerInitialize" to "{}", "bannerDestroy" to """{"slotId":"slot"}""", "bannerDestroyAll" to "{}"),
+            t.calls,
+        )
         assertFailsWith<IllegalArgumentException> { c.ads.destroyBanner("") }
         assertFailsWith<IllegalArgumentException> { BannerBounds(0.0, 0.0, -1.0, 10.0) }
     }
@@ -96,7 +129,10 @@ class AdsApiTest {
         c.ads.tossAds.initialize()
         c.ads.tossAds.destroy("slot")
         c.ads.tossAds.destroyAll()
-        assertEquals(listOf("bannerInitialize" to "{}", "bannerDestroy" to """{"slotId":"slot"}""", "bannerDestroyAll" to "{}"), t.calls)
+        assertEquals(
+            listOf("bannerInitialize" to "{}", "bannerDestroy" to """{"slotId":"slot"}""", "bannerDestroyAll" to "{}"),
+            t.calls,
+        )
     }
 
     @Test fun `배너 핸들은 위치를 갱신하고 배너를 제거한다`() = runTest {
@@ -104,7 +140,13 @@ class AdsApiTest {
         val c = AppsInTossClient(t)
         val events = mutableListOf<BannerEvent>()
         val errors = mutableListOf<AppsInTossException>()
-        val handle = c.ads.attachBanner(this, "ad", BannerBounds(1.0, 2.0, 300.0, 96.0), variant = BannerVariant.CARD, onError = { errors += it }) { events += it }
+        val handle = c.ads.attachBanner(
+            this,
+            "ad",
+            BannerBounds(1.0, 2.0, 300.0, 96.0),
+            variant = BannerVariant.CARD,
+            onError = { errors += it },
+        ) { events += it }
         runCurrent()
         assertEquals(
             "bannerAttach" to """{"adGroupId":"ad","bounds":{"left":1.0,"top":2.0,"width":300.0,"height":96.0},"variant":"card"}""",

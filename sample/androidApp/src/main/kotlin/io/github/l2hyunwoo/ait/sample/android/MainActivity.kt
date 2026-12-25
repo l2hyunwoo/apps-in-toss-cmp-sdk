@@ -40,10 +40,15 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private class PreferencesDraftStorage(private val preferences: SharedPreferences) : DraftStorage {
+private class PreferencesDraftStorage(
+    private val preferences: SharedPreferences,
+) : DraftStorage {
     override fun read(id: String): String? = preferences.getString("draft:$id", null)
 
-    override fun write(id: String, body: String) {
+    override fun write(
+        id: String,
+        body: String,
+    ) {
         preferences.edit().putString("draft:$id", body).apply()
     }
 }

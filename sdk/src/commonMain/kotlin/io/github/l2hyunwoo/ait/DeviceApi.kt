@@ -5,7 +5,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.*
 
 /** 햅틱·기기 정보·URL 열기·폴더블 디스플레이·코드 스캐너·모션 센서 API다. */
-public class DeviceApi internal constructor(private val client: AppsInTossClient) {
+public class DeviceApi internal constructor(
+    private val client: AppsInTossClient,
+) {
     /** [Capability.HAPTIC]가 필요하다. */
     public suspend fun triggerHaptic(type: HapticType) {
         client.call("haptic", buildJsonObject { put("type", type.wire) })
@@ -55,8 +57,20 @@ public class DeviceApi internal constructor(private val client: AppsInTossClient
         val result = client.call("openScanner", buildJsonObject { put("source", source.wire) })
         return decode("scan result") {
             val obj = Json.parseToJsonElement(result).jsonObject
-            val type = obj.getValue("type").jsonPrimitive.also { require(it.isString) }.content
-            ScanResult(obj.getValue("value").jsonPrimitive.also { require(it.isString) }.content, ScanCodeType.entries.decodeOr(ScanCodeType.UNKNOWN, type))
+            val type = obj
+                .getValue("type")
+                .jsonPrimitive
+                .also { require(it.isString) }
+                .content
+            ScanResult(
+                obj
+                    .getValue("value")
+                    .jsonPrimitive
+                    .also {
+                        require(it.isString)
+                    }.content,
+                ScanCodeType.entries.decodeOr(ScanCodeType.UNKNOWN, type),
+            )
         }
     }
 
@@ -72,10 +86,26 @@ public class DeviceApi internal constructor(private val client: AppsInTossClient
      */
     public fun gravity(frequencyHz: Int? = null): Flow<MotionReading> = motion("gravity", frequencyHz)
 
-    private fun motion(method: String, frequencyHz: Int?): Flow<MotionReading> {
+    private fun motion(
+        method: String,
+        frequencyHz: Int?,
+    ): Flow<MotionReading> {
         require(frequencyHz == null || frequencyHz in 1..60) { "frequencyHz must be from 1 to 60" }
         return client.stream(method, buildJsonObject { frequencyHz?.let { put("frequency", it) } }).map {
-            decode("$method reading") { MotionReading(it.number("x"), it.number("y"), it.number("z"), it.getValue("timestamp").jsonPrimitive.also { p -> require(!p.isString) }.double.toLong()) }
+            decode("$method reading") {
+                MotionReading(
+                    it.number("x"),
+                    it.number("y"),
+                    it.number("z"),
+                    it
+                        .getValue("timestamp")
+                        .jsonPrimitive
+                        .also { p ->
+                            require(!p.isString)
+                        }.double
+                        .toLong(),
+                )
+            }
         }
     }
 
@@ -96,12 +126,20 @@ public class DeviceApi internal constructor(private val client: AppsInTossClient
 
     private suspend fun value(name: String): String {
         val result = client.call("deviceValue", buildJsonObject { put("name", name) })
-        return decode("device $name") { Json.parseToJsonElement(result).jsonPrimitive.also { require(it.isString) }.content }
+        return decode("device $name") {
+            Json
+                .parseToJsonElement(result)
+                .jsonPrimitive
+                .also { require(it.isString) }
+                .content
+        }
     }
 }
 
 /** 기기 운영체제다. */
-public enum class DeviceOs(internal val wire: String) {
+public enum class DeviceOs(
+    internal val wire: String,
+) {
     IOS("ios"),
     ANDROID("android"),
 
@@ -110,7 +148,9 @@ public enum class DeviceOs(internal val wire: String) {
 }
 
 /** [DeviceApi.triggerHaptic]에 넘기는 공식 햅틱 종류다. */
-public enum class HapticType(internal val wire: String) {
+public enum class HapticType(
+    internal val wire: String,
+) {
     TICK_WEAK("tickWeak"),
     TAP("tap"),
     TICK_MEDIUM("tickMedium"),
@@ -144,7 +184,9 @@ public data class HingeState internal constructor(
 )
 
 /** 기기가 접힌 정도다. */
-public enum class HingeStatus(internal val wire: String) {
+public enum class HingeStatus(
+    internal val wire: String,
+) {
     /** 판별할 수 없다. */
     UNKNOWN("unknown"),
 
@@ -159,7 +201,9 @@ public enum class HingeStatus(internal val wire: String) {
 }
 
 /** [DeviceApi.openScanner]가 코드를 읽을 곳이다. */
-public enum class ScanSource(internal val wire: String) {
+public enum class ScanSource(
+    internal val wire: String,
+) {
     /** 카메라로 읽는다. */
     CAMERA("camera"),
 

@@ -18,7 +18,14 @@ class GameApiTest {
                 onEvent("{}")
             }
         }
-        assertEquals(listOf(Unit, Unit), AppsInTossClient(t).game.subscribeInfoOverlayHidden().take(2).toList())
+        assertEquals(
+            listOf(Unit, Unit),
+            AppsInTossClient(t)
+                .game
+                .subscribeInfoOverlayHidden()
+                .take(2)
+                .toList(),
+        )
         assertEquals("gameInfoOverlayHidden" to "{}", t.streams.single())
         assertEquals(1, t.cleaned)
     }
@@ -33,7 +40,12 @@ class GameApiTest {
 
     @Test fun `bridge 실패는 Flow를 끝낸다`() = runTest {
         val t = FakeTransport().apply { streamStarted = { streamFailure("""{"code":"UNSUPPORTED"}""") } }
-        assertEquals(ErrorCode.UNSUPPORTED, assertFailsWith<AppsInTossException> { AppsInTossClient(t).game.subscribeInfoOverlayHidden().toList() }.code)
+        assertEquals(
+            ErrorCode.UNSUPPORTED,
+            assertFailsWith<AppsInTossException> {
+                AppsInTossClient(t).game.subscribeInfoOverlayHidden().toList()
+            }.code,
+        )
         assertEquals(1, t.cleaned)
     }
 }

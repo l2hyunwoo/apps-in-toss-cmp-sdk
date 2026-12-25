@@ -4,7 +4,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.serialization.json.*
 
 /** 토스 로그인·연동 확인·토스 인증서 서명 API다. */
-public class AuthApi internal constructor(private val client: AppsInTossClient) {
+public class AuthApi internal constructor(
+    private val client: AppsInTossClient,
+) {
     private val loginMutex = Mutex()
 
     /** [Capability.TOSS_LOGIN]가 필요하다. 다른 로그인이 진행 중이면 [ErrorCode.IN_PROGRESS]로 실패한다. */
@@ -45,4 +47,7 @@ public class AuthApi internal constructor(private val client: AppsInTossClient) 
  * @property referrer 공식 `referrer` 값. `DEFAULT` 또는 `SANDBOX`다.
  */
 @ConsistentCopyVisibility
-public data class TossLoginAuthorization internal constructor(val authorizationCode: String, val referrer: String)
+public data class TossLoginAuthorization internal constructor(
+    val authorizationCode: String,
+    val referrer: String,
+)

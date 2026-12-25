@@ -5,7 +5,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.*
 
 /** 게임 프로필·리더보드·게임 정보 overlay API다. */
-public class GameApi internal constructor(private val client: AppsInTossClient) {
+public class GameApi internal constructor(
+    private val client: AppsInTossClient,
+) {
     /** [Capability.GAME_PROFILE]가 필요하다. */
     public suspend fun getUserProfile(): GameProfile {
         val result = client.call("gameProfile")
@@ -24,7 +26,10 @@ public class GameApi internal constructor(private val client: AppsInTossClient) 
         require(score.isFinite()) { "Score must be finite" }
         val result = client.call("leaderboardSubmit", buildJsonObject { put("score", score.toString()) })
         return decode("leaderboard") {
-            LeaderboardSubmitResult.entries.decodeOr(LeaderboardSubmitResult.UNKNOWN, Json.parseToJsonElement(result).jsonObject.string("statusCode"))
+            LeaderboardSubmitResult.entries.decodeOr(
+                LeaderboardSubmitResult.UNKNOWN,
+                Json.parseToJsonElement(result).jsonObject.string("statusCode"),
+            )
         }
     }
 
@@ -49,7 +54,10 @@ public sealed interface GameProfile {
      * @property profileImageUri 프로필 이미지 URI.
      */
     @ConsistentCopyVisibility
-    public data class Found internal constructor(val nickname: String, val profileImageUri: String) : GameProfile
+    public data class Found internal constructor(
+        val nickname: String,
+        val profileImageUri: String,
+    ) : GameProfile
 
     /** 게임 프로필이 없다(공식 `PROFILE_NOT_FOUND`). */
     public data object NotFound : GameProfile
@@ -60,7 +68,9 @@ public sealed interface GameProfile {
      * @property statusCode 공식 SDK가 보낸 상태 코드 원문.
      */
     @ConsistentCopyVisibility
-    public data class Unknown internal constructor(val statusCode: String) : GameProfile
+    public data class Unknown internal constructor(
+        val statusCode: String,
+    ) : GameProfile
 }
 
 /** [GameApi.setLeaderboardScore]의 결과로, 공식 `statusCode` 값에 대응한다. */

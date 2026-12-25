@@ -6,8 +6,10 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.test.*
 
-/** 공개 API 전체를 한 번씩 호출해 시그니처와 브리지 method 연결을 고정한다. 응답 디코딩은 기능별 테스트가 맡는다. */
-// deprecated 별칭도 브리지 연결을 고정한다.
+/**
+ * 공개 API 전체를 한 번씩 호출해 시그니처와 브리지 method 연결을 고정한다. 응답 디코딩은 기능별 테스트가 맡는다.
+ * deprecated 별칭도 브리지 연결을 고정한다.
+ */
 @Suppress("DEPRECATION")
 @OptIn(ExperimentalCoroutinesApi::class)
 class PublicApiShapeTest {
@@ -15,7 +17,10 @@ class PublicApiShapeTest {
     private val client = AppsInTossClient(transport)
     private val reached = mutableSetOf<String>()
 
-    private fun TestScope.expect(bridge: String, block: suspend () -> Unit) {
+    private fun TestScope.expect(
+        bridge: String,
+        block: suspend () -> Unit,
+    ) {
         transport.calls.clear()
         transport.streams.clear()
         val job = backgroundScope.launch { runCatching { block() } }
@@ -27,7 +32,10 @@ class PublicApiShapeTest {
         runCurrent()
     }
 
-    private fun TestScope.expectFlow(bridge: String, flow: () -> Flow<*>) = expect(bridge) { flow().collect() }
+    private fun TestScope.expectFlow(
+        bridge: String,
+        flow: () -> Flow<*>,
+    ) = expect(bridge) { flow().collect() }
 
     @Test fun `공개 API가 모두 브리지 method로 연결된다`() = runTest {
         expectFlow("hostEvents") { client.events }
@@ -121,7 +129,12 @@ class PublicApiShapeTest {
         expect("admobLoaded") { client.ads.admob.isAppsInTossAdMobLoaded("ad") }
         expect("bannerInitialize") { client.ads.initializeBanner() }
         expect("bannerAttach") {
-            val handle = client.ads.attachBanner(this@runTest.backgroundScope, "ad", BannerBounds(0.0, 0.0, 320.0, 50.0), theme = BannerTheme.LIGHT)
+            val handle = client.ads.attachBanner(
+                this@runTest.backgroundScope,
+                "ad",
+                BannerBounds(0.0, 0.0, 320.0, 50.0),
+                theme = BannerTheme.LIGHT,
+            )
             handle.updateBounds(BannerBounds(0.0, 10.0, 320.0, 50.0))
             awaitCancellation()
         }

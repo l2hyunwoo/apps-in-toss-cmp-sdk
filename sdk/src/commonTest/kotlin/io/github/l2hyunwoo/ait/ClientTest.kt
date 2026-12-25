@@ -9,7 +9,9 @@ import kotlinx.serialization.json.*
 
 /** 가짜 bridge다. 호출을 기록하고, 테스트가 호출을 완료하거나 stream 이벤트를 넣게 한다. */
 @OptIn(AppsInTossTransportApi::class)
-internal class FakeTransport(override val host: RuntimeHost = RuntimeHost.SANDBOX) : AppsInTossTransport {
+internal class FakeTransport(
+    override val host: RuntimeHost = RuntimeHost.SANDBOX,
+) : AppsInTossTransport {
     val calls = mutableListOf<Pair<String, String>>()
     var reply: String? = "null"
     var success: (String) -> Unit = {}
@@ -20,7 +22,12 @@ internal class FakeTransport(override val host: RuntimeHost = RuntimeHost.SANDBO
     var streamStarted: (String) -> Unit = {}
     val streams = mutableListOf<Pair<String, String>>()
 
-    override fun call(method: String, payload: String, success: (String) -> Unit, failure: (String) -> Unit): () -> Unit {
+    override fun call(
+        method: String,
+        payload: String,
+        success: (String) -> Unit,
+        failure: (String) -> Unit,
+    ): () -> Unit {
         calls += method to payload
         this.success = success
         this.failure = failure
@@ -28,7 +35,12 @@ internal class FakeTransport(override val host: RuntimeHost = RuntimeHost.SANDBO
         return { cleaned++ }
     }
 
-    override fun stream(method: String, payload: String, onEvent: (String) -> Unit, failure: (String) -> Unit): () -> Unit {
+    override fun stream(
+        method: String,
+        payload: String,
+        onEvent: (String) -> Unit,
+        failure: (String) -> Unit,
+    ): () -> Unit {
         streams += method to payload
         this.onEvent = onEvent
         streamFailure = failure
@@ -178,7 +190,13 @@ class ClientTest {
         t.onEvent("""{"type":"grant","orderId":"o1","replyId":"r1"}""")
         t.onEvent("""{"type":"grant","orderId":"o2","replyId":"r2"}""")
         runCurrent()
-        assertEquals(listOf("""{"replyId":"r1","value":true}""", """{"replyId":"r2","value":null}"""), t.calls.filter { it.first == "reply" }.map { it.second })
+        assertEquals(
+            listOf("""{"replyId":"r1","value":true}""", """{"replyId":"r2","value":null}"""),
+            t.calls
+                .filter {
+                    it.first == "reply"
+                }.map { it.second },
+        )
         t.onEvent("""{"type":"success"}""")
         assertEquals("success", events.await().string("type"))
         assertEquals(1 + 2, t.cleaned)

@@ -3,7 +3,9 @@ package io.github.l2hyunwoo.ait
 import kotlinx.serialization.json.*
 
 /** 사용자 키와 동의 데이터를 다루는 공식 `User` API다. */
-public class UserApi internal constructor(private val client: AppsInTossClient) {
+public class UserApi internal constructor(
+    private val client: AppsInTossClient,
+) {
     /** 익명 사용자 키 해시를 반환한다. [Capability.USER_ID]가 필요하다. */
     public suspend fun getAnonymousKey(): String {
         val result = client.call("anonymousKey")
@@ -27,7 +29,10 @@ public class UserApi internal constructor(private val client: AppsInTossClient) 
      * [consentedUserDataKey]로 등록한 데이터 묶음을 요청하고, 동의가 필요하면 약관을 보여 준다.
      * [Capability.CONSENTED_DATA]가 필요하다.
      */
-    public suspend fun getConsentedData(consentedUserDataKey: String, shouldRequestAgreementWhenUserDeclined: Boolean? = null): ConsentedDataResult {
+    public suspend fun getConsentedData(
+        consentedUserDataKey: String,
+        shouldRequestAgreementWhenUserDeclined: Boolean? = null,
+    ): ConsentedDataResult {
         require(consentedUserDataKey.isNotBlank()) { "consentedUserDataKey cannot be blank" }
         val payload = buildJsonObject {
             put("consentedUserDataKey", consentedUserDataKey)
@@ -38,7 +43,11 @@ public class UserApi internal constructor(private val client: AppsInTossClient) 
             val obj = Json.parseToJsonElement(result).jsonObject
             val data = obj["data"]
             if (data != null) {
-                ConsentedDataResult.Consented(data.jsonObject.mapValues { (_, value) -> value.jsonPrimitive.also { require(it.isString) }.content })
+                ConsentedDataResult.Consented(
+                    data.jsonObject.mapValues { (_, value) ->
+                        value.jsonPrimitive.also { require(it.isString) }.content
+                    },
+                )
             } else {
                 ConsentedDataResult.Failed(ConsentedDataError.valueOf(obj.string("errorCode")))
             }
@@ -55,7 +64,12 @@ public class UserApi internal constructor(private val client: AppsInTossClient) 
                 lowerBound = obj.optional("lowerBound")?.int,
                 upperBound = obj.optional("upperBound")?.int,
                 ageRangeDeclaration = obj.optional("ageRangeDeclaration")?.also { require(it.isString) }?.content,
-                activeParentalControls = obj.getValue("activeParentalControls").jsonArray.map { it.jsonPrimitive.also { p -> require(p.isString) }.content },
+                activeParentalControls = obj.getValue("activeParentalControls").jsonArray.map {
+                    it.jsonPrimitive
+                        .also { p ->
+                            require(p.isString)
+                        }.content
+                },
                 isEligibleForAgeFeatures = obj.optional("isEligibleForAgeFeatures")?.boolean,
                 errorCode = obj.optional("errorCode")?.also { require(it.isString) }?.content,
             )
@@ -72,7 +86,10 @@ public class UserApi internal constructor(private val client: AppsInTossClient) 
  * @property expiresIn 코드의 유효 시간(초).
  */
 @ConsistentCopyVisibility
-public data class AnonymousKeyAuthCode internal constructor(val code: String, val expiresIn: Int)
+public data class AnonymousKeyAuthCode internal constructor(
+    val code: String,
+    val expiresIn: Int,
+)
 
 /** [UserApi.getConsentedData]의 결과다. */
 public sealed interface ConsentedDataResult {
@@ -82,7 +99,9 @@ public sealed interface ConsentedDataResult {
      * @property data 동의 데이터의 키와 값.
      */
     @ConsistentCopyVisibility
-    public data class Consented internal constructor(val data: Map<String, String>) : ConsentedDataResult
+    public data class Consented internal constructor(
+        val data: Map<String, String>,
+    ) : ConsentedDataResult
 
     /**
      * 데이터를 받지 못했다.
@@ -90,7 +109,9 @@ public sealed interface ConsentedDataResult {
      * @property code 공식 오류 코드.
      */
     @ConsistentCopyVisibility
-    public data class Failed internal constructor(val code: ConsentedDataError) : ConsentedDataResult
+    public data class Failed internal constructor(
+        val code: ConsentedDataError,
+    ) : ConsentedDataResult
 }
 
 /** 공식 `GetConsentedUserDataErrorCode` 값이다. */

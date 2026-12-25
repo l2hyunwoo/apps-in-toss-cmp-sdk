@@ -13,7 +13,12 @@ import kotlinx.serialization.json.jsonPrimitive
  * @property bottom 아래쪽 여백.
  */
 @ConsistentCopyVisibility
-public data class SafeAreaInsets internal constructor(val top: Double, val left: Double, val right: Double, val bottom: Double) {
+public data class SafeAreaInsets internal constructor(
+    val top: Double,
+    val left: Double,
+    val right: Double,
+    val bottom: Double,
+) {
     /** [SafeAreaInsets]의 상수다. */
     public companion object {
         /** 네 여백이 모두 0이다. 첫 [HostEvent.SafeArea]를 받기 전 초기값으로 쓴다. */
@@ -35,14 +40,20 @@ public sealed interface HostEvent {
      * @property insets 화면 가장자리 여백.
      */
     @ConsistentCopyVisibility
-    public data class SafeArea internal constructor(val insets: SafeAreaInsets) : HostEvent
+    public data class SafeArea internal constructor(
+        val insets: SafeAreaInsets,
+    ) : HostEvent
 }
 
 internal fun decodeEvent(obj: JsonObject): HostEvent {
     return when (obj.getValue("type").jsonPrimitive.content) {
-        "back" -> HostEvent.Back
+        "back" -> {
+            HostEvent.Back
+        }
 
-        "home" -> HostEvent.Home
+        "home" -> {
+            HostEvent.Home
+        }
 
         "safeArea" -> {
             fun inset(key: String): Double {
@@ -53,6 +64,8 @@ internal fun decodeEvent(obj: JsonObject): HostEvent {
             HostEvent.SafeArea(SafeAreaInsets(inset("top"), inset("left"), inset("right"), inset("bottom")))
         }
 
-        else -> error("Unknown host event")
+        else -> {
+            error("Unknown host event")
+        }
     }
 }

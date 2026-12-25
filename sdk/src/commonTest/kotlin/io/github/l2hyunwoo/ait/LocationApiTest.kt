@@ -9,7 +9,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 
-private const val HERE = """{"accessLocation":"FINE","timestamp":1700000000000,"coords":{"latitude":37.5,"longitude":127.0,"altitude":0,"accuracy":5,"altitudeAccuracy":0,"heading":-1}}"""
+private const val HERE = """{"accessLocation":"FINE","timestamp":1700000000000,"coords":""" +
+    """{"latitude":37.5,"longitude":127.0,"altitude":0,"accuracy":5,"altitudeAccuracy":0,"heading":-1}}"""
 private val here = Location(AccessLocation.FINE, 1.7e12, LocationCoords(37.5, 127.0, 0.0, 5.0, 0.0, -1.0))
 
 class LocationApiTest {
@@ -19,7 +20,10 @@ class LocationApiTest {
         t.reply = """{"permission":"allowed","value":$HERE}"""
         assertEquals(PermissionResult.Granted(here), c.location.getLocation(Accuracy.BALANCED))
         assertEquals("locationGet" to """{"accuracy":3}""", t.calls.last())
-        t.reply = """{"permission":"allowed","value":{"timestamp":1,"coords":{"latitude":1,"longitude":2,"altitude":3,"accuracy":4,"altitudeAccuracy":5,"heading":6}}}"""
+        t.reply = """
+        {"permission":"allowed","value":{"timestamp":1,"coords":{
+          "latitude":1,"longitude":2,"altitude":3,"accuracy":4,"altitudeAccuracy":5,"heading":6}}}
+        """.trimIndent()
         assertNull((c.location.getLocation(Accuracy.BEST_FOR_NAVIGATION) as PermissionResult.Granted).value.accessLocation)
         assertEquals("""{"accuracy":6}""", t.calls.last().second)
         t.reply = """{"permission":"denied"}"""

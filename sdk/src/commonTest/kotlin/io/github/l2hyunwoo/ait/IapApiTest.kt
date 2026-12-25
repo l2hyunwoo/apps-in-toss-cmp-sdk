@@ -6,7 +6,10 @@ import kotlinx.coroutines.test.*
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class IapApiTest {
-    private val order = """{"orderId":"o1","displayName":"Coin","displayAmount":"1,000원","amount":1000,"currency":"KRW","fraction":0,"miniAppIconUrl":null}"""
+    private val order = """
+    {"orderId":"o1","displayName":"Coin","displayAmount":"1,000원","amount":1000,"currency":"KRW",
+      "fraction":0,"miniAppIconUrl":null}
+    """.trimIndent()
 
     // 모든 지급 사례를 두 주문 종류에서 실행하도록 한 형태로 묶는다.
     private val kinds: List<Pair<String, suspend (AppsInTossClient, suspend (String) -> Boolean) -> PurchaseResult>> = listOf(
@@ -90,9 +93,9 @@ class IapApiTest {
         assertEquals("""{"sku":"premium","offerId":null}""", t.streams.last().second)
 
         t.streamStarted = { t.onEvent("""{"type":"success","data":{"orderId":"o1"}}""") }
-        assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.iap.createOneTimePurchaseOrder("coin") { true } }.code)
+        assertInvalidOrder(c)
         t.streamStarted = { t.onEvent("""{"type":"error","code":"SOMETHING"}""") }
-        assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.iap.createOneTimePurchaseOrder("coin") { true } }.code)
+        assertInvalidOrder(c)
 
         val streams = t.streams.size
         assertFailsWith<IllegalArgumentException> { c.iap.createOneTimePurchaseOrder(" ") { true } }
@@ -121,9 +124,11 @@ class IapApiTest {
         val t = FakeTransport()
         val c = AppsInTossClient(t)
         t.reply = """{"products":[
-            {"sku":"coin","type":"CONSUMABLE","displayName":"Coin","displayAmount":"1,000원","iconUrl":"i","description":"d"},
-            {"sku":"premium","type":"SUBSCRIPTION","displayName":"Premium","displayAmount":"4,900원","iconUrl":"i","description":"d","renewalCycle":"MONTHLY",
-             "offers":[{"type":"FREE_TRIAL","offerId":"trial","period":"P7D"},{"type":"RETURNING","offerId":"back","period":"P1M","displayAmount":"2,900원"}]}]}"""
+        {"sku":"coin","type":"CONSUMABLE","displayName":"Coin","displayAmount":"1,000원","iconUrl":"i","description":"d"},
+        {"sku":"premium","type":"SUBSCRIPTION","displayName":"Premium","displayAmount":"4,900원","iconUrl":"i",
+         "description":"d","renewalCycle":"MONTHLY",
+         "offers":[{"type":"FREE_TRIAL","offerId":"trial","period":"P7D"},
+           {"type":"RETURNING","offerId":"back","period":"P1M","displayAmount":"2,900원"}]}]}"""
         assertEquals(
             listOf(
                 IapProduct("coin", IapProductType.CONSUMABLE, "Coin", "1,000원", "i", "d", null, emptyList()),
@@ -135,7 +140,10 @@ class IapApiTest {
                     "i",
                     "d",
                     RenewalCycle.MONTHLY,
-                    listOf(IapOffer(IapOfferType.FREE_TRIAL, "trial", "P7D", null), IapOffer(IapOfferType.RETURNING, "back", "P1M", "2,900원")),
+                    listOf(
+                        IapOffer(IapOfferType.FREE_TRIAL, "trial", "P7D", null),
+                        IapOffer(IapOfferType.RETURNING, "back", "P1M", "2,900원"),
+                    ),
                 ),
             ),
             c.iap.getProductItemList(),
@@ -145,9 +153,13 @@ class IapApiTest {
         t.reply = """{"orders":[{"orderId":"o1","sku":"coin","paymentCompletedDate":"2026-01-01"}]}"""
         assertEquals(listOf(PendingOrder("o1", "coin", "2026-01-01")), c.iap.getPendingOrders())
 
-        t.reply = """{"hasNext":true,"nextKey":"n2","orders":[{"orderId":"o1","sku":"coin","status":"REFUNDED","date":"2025-09-22T00:00:00"}]}"""
+        t.reply = """{"hasNext":true,"nextKey":"n2","orders":[$REFUNDED_ORDER]}"""
         assertEquals(
-            CompletedOrRefundedOrders(true, "n2", listOf(CompletedOrRefundedOrder("o1", "coin", OrderStatus.REFUNDED, "2025-09-22T00:00:00"))),
+            CompletedOrRefundedOrders(
+                true,
+                "n2",
+                listOf(CompletedOrRefundedOrder("o1", "coin", OrderStatus.REFUNDED, "2025-09-22T00:00:00")),
+            ),
             c.iap.getCompletedOrRefundedOrders("n1"),
         )
         assertEquals("iapCompletedOrders" to """{"key":"n1"}""", t.calls.last())
@@ -159,7 +171,10 @@ class IapApiTest {
         assertTrue(c.iap.completeProductGrant("o1"))
         assertEquals("iapCompleteGrant" to """{"orderId":"o1"}""", t.calls.last())
 
-        t.reply = """{"subscription":{"catalogId":7,"status":"SOMETHING_NEW","expiresAt":"2026-02-01","isAutoRenew":true,"gracePeriodExpiresAt":null,"isAccessible":true}}"""
+        t.reply = """
+        {"subscription":{"catalogId":7,"status":"SOMETHING_NEW","expiresAt":"2026-02-01","isAutoRenew":true,
+          "gracePeriodExpiresAt":null,"isAccessible":true}}
+        """.trimIndent()
         assertEquals(SubscriptionInfo(7, "SOMETHING_NEW", "2026-02-01", true, null, true), c.iap.getSubscriptionInfo("o1"))
         assertEquals("iapSubscriptionInfo" to """{"orderId":"o1"}""", t.calls.last())
     }
@@ -182,4 +197,11 @@ class IapApiTest {
         t.reply = """{"subscription":{"catalogId":7}}"""
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.iap.getSubscriptionInfo("o1") }.code)
     }
+
+    private suspend fun assertInvalidOrder(c: AppsInTossClient) {
+        val error = assertFailsWith<AppsInTossException> { c.iap.createOneTimePurchaseOrder("coin") { true } }
+        assertEquals(ErrorCode.INVALID_RESPONSE, error.code)
+    }
 }
+
+private const val REFUNDED_ORDER = """{"orderId":"o1","sku":"coin","status":"REFUNDED","date":"2025-09-22T00:00:00"}"""

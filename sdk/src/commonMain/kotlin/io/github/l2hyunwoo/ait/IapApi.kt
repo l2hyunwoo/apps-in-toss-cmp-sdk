@@ -8,9 +8,14 @@ import kotlinx.serialization.json.*
  * `grant`가 false를 반환하거나 예외를 던지거나 끝나지 않으면(취소 또는 [AppsInTossClient.close]) 호스트는
  * 지급 실패로 기록한다. 이런 주문은 [getPendingOrders]와 [completeProductGrant]로 복구한다.
  */
-public class IapApi internal constructor(private val client: AppsInTossClient) {
+public class IapApi internal constructor(
+    private val client: AppsInTossClient,
+) {
     /** 단건 주문 페이지를 연다. 앱 서버가 주문을 지급하면 [grant]가 true를 반환한다. [Capability.IAP]가 필요하다. */
-    public suspend fun createOneTimePurchaseOrder(sku: String, grant: suspend (orderId: String) -> Boolean): PurchaseResult {
+    public suspend fun createOneTimePurchaseOrder(
+        sku: String,
+        grant: suspend (orderId: String) -> Boolean,
+    ): PurchaseResult {
         require(sku.isNotBlank()) { "SKU cannot be blank" }
         return order("iapOneTimeOrder", buildJsonObject { put("sku", sku) }) { grant(it.string("orderId")) }
     }
@@ -34,7 +39,12 @@ public class IapApi internal constructor(private val client: AppsInTossClient) {
     public suspend fun getProductItemList(): List<IapProduct> {
         val result = client.call("iapProducts")
         return decode("product list") {
-            Json.parseToJsonElement(result).jsonObject.getValue("products").jsonArray.map { it.jsonObject.toProduct() }
+            Json
+                .parseToJsonElement(result)
+                .jsonObject
+                .getValue("products")
+                .jsonArray
+                .map { it.jsonObject.toProduct() }
         }
     }
 
@@ -60,7 +70,12 @@ public class IapApi internal constructor(private val client: AppsInTossClient) {
                 nextKey = obj.optionalString("nextKey"),
                 orders = obj.getValue("orders").jsonArray.map {
                     val order = it.jsonObject
-                    CompletedOrRefundedOrder(order.string("orderId"), order.string("sku"), OrderStatus.entries.decodeOr(OrderStatus.UNKNOWN, order.string("status")), order.string("date"))
+                    CompletedOrRefundedOrder(
+                        order.string("orderId"),
+                        order.string("sku"),
+                        OrderStatus.entries.decodeOr(OrderStatus.UNKNOWN, order.string("status")),
+                        order.string("date"),
+                    )
                 },
             )
         }
@@ -78,7 +93,11 @@ public class IapApi internal constructor(private val client: AppsInTossClient) {
         require(orderId.isNotBlank()) { "Order id cannot be blank" }
         val result = client.call("iapSubscriptionInfo", buildJsonObject { put("orderId", orderId) })
         return decode("subscription info") {
-            val obj = Json.parseToJsonElement(result).jsonObject.getValue("subscription").jsonObject
+            val obj = Json
+                .parseToJsonElement(result)
+                .jsonObject
+                .getValue("subscription")
+                .jsonObject
             SubscriptionInfo(
                 catalogId = obj.getValue("catalogId").jsonPrimitive.long,
                 status = obj.string("status"),
@@ -90,7 +109,11 @@ public class IapApi internal constructor(private val client: AppsInTossClient) {
         }
     }
 
-    private suspend fun order(method: String, payload: JsonObject, grant: suspend (JsonObject) -> Boolean): PurchaseResult {
+    private suspend fun order(
+        method: String,
+        payload: JsonObject,
+        grant: suspend (JsonObject) -> Boolean,
+    ): PurchaseResult {
         val event = client.stream(method, payload) { JsonPrimitive(grant(it)) }.first()
         return decode("purchase order") {
             when (event.string("type")) {
@@ -123,17 +146,26 @@ private fun JsonObject.toProduct(): IapProduct {
         displayAmount = string("displayAmount"),
         iconUrl = string("iconUrl"),
         description = string("description"),
-        renewalCycle = if (type == IapProductType.SUBSCRIPTION) RenewalCycle.entries.decodeOr(RenewalCycle.UNKNOWN, string("renewalCycle")) else null,
-        offers = this["offers"]?.takeUnless { it is JsonNull }?.jsonArray?.map {
-            val offer = it.jsonObject
-            val offerType = IapOfferType.entries.decodeOr(IapOfferType.UNKNOWN, offer.string("type"))
-            val displayAmount = when (offerType) {
-                IapOfferType.FREE_TRIAL -> null
-                IapOfferType.UNKNOWN -> offer.optionalString("displayAmount")
-                else -> offer.string("displayAmount")
-            }
-            IapOffer(offerType, offer.string("offerId"), offer.string("period"), displayAmount)
-        }.orEmpty(),
+        renewalCycle = if (type ==
+            IapProductType.SUBSCRIPTION
+        ) {
+            RenewalCycle.entries.decodeOr(RenewalCycle.UNKNOWN, string("renewalCycle"))
+        } else {
+            null
+        },
+        offers = this["offers"]
+            ?.takeUnless { it is JsonNull }
+            ?.jsonArray
+            ?.map {
+                val offer = it.jsonObject
+                val offerType = IapOfferType.entries.decodeOr(IapOfferType.UNKNOWN, offer.string("type"))
+                val displayAmount = when (offerType) {
+                    IapOfferType.FREE_TRIAL -> null
+                    IapOfferType.UNKNOWN -> offer.optionalString("displayAmount")
+                    else -> offer.string("displayAmount")
+                }
+                IapOffer(offerType, offer.string("offerId"), offer.string("period"), displayAmount)
+            }.orEmpty(),
     )
 }
 
@@ -145,7 +177,9 @@ public sealed interface PurchaseResult {
      * @property order 공식 성공 이벤트의 주문 정보.
      */
     @ConsistentCopyVisibility
-    public data class Success internal constructor(val order: PurchaseOrder) : PurchaseResult
+    public data class Success internal constructor(
+        val order: PurchaseOrder,
+    ) : PurchaseResult
 
     /**
      * 주문이 실패했다.
@@ -153,7 +187,9 @@ public sealed interface PurchaseResult {
      * @property error 공식 주문 오류 코드.
      */
     @ConsistentCopyVisibility
-    public data class Failure internal constructor(val error: PurchaseError) : PurchaseResult
+    public data class Failure internal constructor(
+        val error: PurchaseError,
+    ) : PurchaseResult
 }
 
 /** 문서화된 주문 오류 코드다. [PRODUCT_NOT_GRANTED_BY_PARTNER]는 지급이 false이거나 실패한 뒤에 온다. */
@@ -256,7 +292,12 @@ public data class IapProduct internal constructor(
  * @property displayAmount 공식 응답의 `displayAmount` 값.
  */
 @ConsistentCopyVisibility
-public data class IapOffer internal constructor(val type: IapOfferType, val offerId: String, val period: String, val displayAmount: String?)
+public data class IapOffer internal constructor(
+    val type: IapOfferType,
+    val offerId: String,
+    val period: String,
+    val displayAmount: String?,
+)
 
 /**
  * 결제는 됐지만 아직 지급 완료를 보고하지 않은 주문이다.
@@ -266,7 +307,11 @@ public data class IapOffer internal constructor(val type: IapOfferType, val offe
  * @property paymentCompletedDate 공식 응답의 `paymentCompletedDate` 값.
  */
 @ConsistentCopyVisibility
-public data class PendingOrder internal constructor(val orderId: String, val sku: String, val paymentCompletedDate: String)
+public data class PendingOrder internal constructor(
+    val orderId: String,
+    val sku: String,
+    val paymentCompletedDate: String,
+)
 
 /** 완료·환불 주문의 상태다. */
 public enum class OrderStatus {
@@ -286,7 +331,12 @@ public enum class OrderStatus {
  * @property date 공식 응답의 `date` 값.
  */
 @ConsistentCopyVisibility
-public data class CompletedOrRefundedOrder internal constructor(val orderId: String, val sku: String, val status: OrderStatus, val date: String)
+public data class CompletedOrRefundedOrder internal constructor(
+    val orderId: String,
+    val sku: String,
+    val status: OrderStatus,
+    val date: String,
+)
 
 /**
  * 완료·환불 주문 목록의 한 페이지다.
@@ -296,7 +346,11 @@ public data class CompletedOrRefundedOrder internal constructor(val orderId: Str
  * @property orders 이 페이지의 주문 목록.
  */
 @ConsistentCopyVisibility
-public data class CompletedOrRefundedOrders internal constructor(val hasNext: Boolean, val nextKey: String?, val orders: List<CompletedOrRefundedOrder>)
+public data class CompletedOrRefundedOrders internal constructor(
+    val hasNext: Boolean,
+    val nextKey: String?,
+    val orders: List<CompletedOrRefundedOrder>,
+)
 
 /**
  * 공식 타입이 문서에 없는 값도 허용하므로 [status]는 문자열로 둔다.

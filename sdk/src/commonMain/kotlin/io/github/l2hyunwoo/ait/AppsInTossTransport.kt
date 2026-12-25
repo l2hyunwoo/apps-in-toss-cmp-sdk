@@ -13,13 +13,23 @@ public interface AppsInTossTransport {
     public fun supports(capability: Capability): Boolean = host != RuntimeHost.BROWSER
 
     /** 일회성 요청을 실행한다. [success]와 [failure] 중 정확히 하나만 호출된다. */
-    public fun call(method: String, payload: String, success: (String) -> Unit, failure: (String) -> Unit): () -> Unit
+    public fun call(
+        method: String,
+        payload: String,
+        success: (String) -> Unit,
+        failure: (String) -> Unit,
+    ): () -> Unit
 
     /**
      * 이벤트 stream을 연다. `replyId`가 있는 이벤트는 호스트 질문이며
      * `call("reply", {"replyId": ..., "value": ...})`로 답한다.
      */
-    public fun stream(method: String, payload: String, onEvent: (String) -> Unit, failure: (String) -> Unit): () -> Unit
+    public fun stream(
+        method: String,
+        payload: String,
+        onEvent: (String) -> Unit,
+        failure: (String) -> Unit,
+    ): () -> Unit
 }
 
 /**

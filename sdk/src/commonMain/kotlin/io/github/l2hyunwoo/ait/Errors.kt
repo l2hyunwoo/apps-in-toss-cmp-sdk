@@ -38,7 +38,11 @@ public enum class ErrorCode {
  * @property code 실패 종류.
  * @property reason 공식 SDK의 도메인 오류 코드. 예: [TransferErrorReasons]. 없으면 null이다.
  */
-public class AppsInTossException(public val code: ErrorCode, message: String, public val reason: String?) : Exception(message) {
+public class AppsInTossException(
+    public val code: ErrorCode,
+    message: String,
+    public val reason: String?,
+) : Exception(message) {
     /** [reason] 없이 만든다. */
     public constructor(code: ErrorCode, message: String) : this(code, message, null)
 }

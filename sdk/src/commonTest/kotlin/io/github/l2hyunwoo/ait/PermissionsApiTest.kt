@@ -23,9 +23,15 @@ class PermissionsApiTest {
         val c = AppsInTossClient(t)
         for (reply in listOf("1", "null")) {
             t.reply = reply
-            assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.permissions.requestPermission(Permission.CAMERA) }.code)
+            assertEquals(
+                ErrorCode.INVALID_RESPONSE,
+                assertFailsWith<AppsInTossException> { c.permissions.requestPermission(Permission.CAMERA) }.code,
+            )
         }
         t.reply = "true"
-        assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.permissions.getPermission(Permission.CAMERA) }.code)
+        assertEquals(
+            ErrorCode.INVALID_RESPONSE,
+            assertFailsWith<AppsInTossException> { c.permissions.getPermission(Permission.CAMERA) }.code,
+        )
     }
 }
