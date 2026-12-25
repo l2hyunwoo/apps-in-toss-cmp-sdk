@@ -4,7 +4,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.*
 
 /** 알림(스마트 메시지) 수신 동의 API다. */
-public class NotificationApi internal constructor(private val client: AppsInTossClient) {
+public class NotificationApi internal constructor(
+    private val client: AppsInTossClient,
+) {
     /** 콘솔 스마트 메시지 [templateCode]의 동의 화면을 보여 준다. [Capability.NOTIFICATION_AGREEMENT]가 필요하다. */
     public suspend fun requestAgreement(templateCode: String): NotificationAgreementResult {
         require(templateCode.isNotBlank()) { "Template code cannot be blank" }

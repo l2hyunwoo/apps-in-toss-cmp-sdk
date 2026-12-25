@@ -3,7 +3,9 @@ package io.github.l2hyunwoo.ait
 import kotlinx.serialization.json.*
 
 /** 이전 origin의 웹 저장소를 읽는 공식 `Migration` API다. */
-public class MigrationApi internal constructor(private val client: AppsInTossClient) {
+public class MigrationApi internal constructor(
+    private val client: AppsInTossClient,
+) {
     /**
      * 이전 origin과 현재 origin의 localStorage, IndexedDB, OPFS를 읽는다. 두 `errors` 목록이 모두 비어 있을 때만
      * 이전한다. 일반 JSON이 아닌 레코드는 건너뛰고 그 목록에 보고한다.
@@ -25,7 +27,10 @@ public class MigrationApi internal constructor(private val client: AppsInTossCli
  * @property previous 이전 origin의 저장소 덤프.
  */
 @ConsistentCopyVisibility
-public data class OriginStorage internal constructor(val previous: OriginStorageDump, val current: OriginStorageDump)
+public data class OriginStorage internal constructor(
+    val previous: OriginStorageDump,
+    val current: OriginStorageDump,
+)
 
 /**
  * origin 하나의 localStorage, IndexedDB, OPFS 내용이다.
@@ -53,7 +58,11 @@ public data class OriginStorageDump internal constructor(
  * @property version 데이터베이스 버전.
  */
 @ConsistentCopyVisibility
-public data class IndexedDbDatabase internal constructor(val name: String, val version: Long, val objectStores: List<IndexedDbObjectStore>)
+public data class IndexedDbDatabase internal constructor(
+    val name: String,
+    val version: Long,
+    val objectStores: List<IndexedDbObjectStore>,
+)
 
 /**
  * [keyPathJson]은 key path(문자열 또는 배열)의 JSON 텍스트이고, out-of-line key이면 null이다.
@@ -82,7 +91,12 @@ public data class IndexedDbObjectStore internal constructor(
  * @property unique 인덱스의 `unique` 값.
  */
 @ConsistentCopyVisibility
-public data class IndexedDbIndex internal constructor(val name: String, val keyPathJson: String, val multiEntry: Boolean, val unique: Boolean)
+public data class IndexedDbIndex internal constructor(
+    val name: String,
+    val keyPathJson: String,
+    val multiEntry: Boolean,
+    val unique: Boolean,
+)
 
 /**
  * 키와 값은 JSON 텍스트다. 앱의 타입으로 디코딩한다.
@@ -92,7 +106,11 @@ public data class IndexedDbIndex internal constructor(val name: String, val keyP
  * @property valueJson 레코드 값의 JSON 텍스트.
  */
 @ConsistentCopyVisibility
-public data class IndexedDbRecord internal constructor(val keyJson: String, val primaryKeyJson: String, val valueJson: String)
+public data class IndexedDbRecord internal constructor(
+    val keyJson: String,
+    val primaryKeyJson: String,
+    val valueJson: String,
+)
 
 /**
  * OPFS의 디렉터리와 파일 목록이다.
@@ -101,7 +119,10 @@ public data class IndexedDbRecord internal constructor(val keyJson: String, val 
  * @property files 파일 목록.
  */
 @ConsistentCopyVisibility
-public data class OpfsSnapshot internal constructor(val directories: List<String>, val files: List<OpfsFile>)
+public data class OpfsSnapshot internal constructor(
+    val directories: List<String>,
+    val files: List<OpfsFile>,
+)
 
 /**
  * [data]는 base64로 된 파일 내용이다. [lastModified]는 Unix epoch 밀리초다.
@@ -112,7 +133,12 @@ public data class OpfsSnapshot internal constructor(val directories: List<String
  * @property type 공식 응답의 `type` 값.
  */
 @ConsistentCopyVisibility
-public data class OpfsFile internal constructor(val path: String, val type: String, val lastModified: Long, val data: String)
+public data class OpfsFile internal constructor(
+    val path: String,
+    val type: String,
+    val lastModified: Long,
+    val data: String,
+)
 
 /**
  * [storage]는 `localStorage`, `indexedDB`, `opfs` 중 하나다.
@@ -121,33 +147,51 @@ public data class OpfsFile internal constructor(val path: String, val type: Stri
  * @property storage 오류가 난 저장소.
  */
 @ConsistentCopyVisibility
-public data class OriginStorageError internal constructor(val storage: String, val message: String)
+public data class OriginStorageError internal constructor(
+    val storage: String,
+    val message: String,
+)
 
 private fun JsonObject.toDump(): OriginStorageDump {
     val opfs = getValue("opfs").jsonObject
     return OriginStorageDump(
         origin = string("origin"),
-        localStorage = getValue("localStorage").jsonObject.mapValues { (_, v) -> if (v is JsonNull) null else v.jsonPrimitive.also { require(it.isString) }.content },
-        indexedDB = list("indexedDB") { db ->
-            IndexedDbDatabase(db.string("name"), db.long("version"), db.list("objectStores") { it.toStore() })
-        },
-        opfs = OpfsSnapshot(
-            opfs.getValue("directories").jsonArray.map { it.jsonPrimitive.also { p -> require(p.isString) }.content },
-            opfs.list("files") { OpfsFile(it.string("path"), it.string("type"), it.long("lastModified"), it.string("data")) },
-        ),
+        localStorage =
+            getValue("localStorage").jsonObject.mapValues { (_, v) ->
+                if (v is JsonNull) null else v.jsonPrimitive.also { require(it.isString) }.content
+            },
+        indexedDB =
+            list("indexedDB") { db ->
+                IndexedDbDatabase(db.string("name"), db.long("version"), db.list("objectStores") { it.toStore() })
+            },
+        opfs =
+            OpfsSnapshot(
+                opfs.getValue("directories").jsonArray.map { it.jsonPrimitive.also { p -> require(p.isString) }.content },
+                opfs.list("files") { OpfsFile(it.string("path"), it.string("type"), it.long("lastModified"), it.string("data")) },
+            ),
         errors = list("errors") { OriginStorageError(it.string("storage"), it.string("message")) },
     )
 }
 
-private fun JsonObject.toStore() = IndexedDbObjectStore(
-    name = string("name"),
-    keyPathJson = getValue("keyPath").takeUnless { it is JsonNull }?.toString(),
-    autoIncrement = boolean("autoIncrement"),
-    indexes = list("indexes") { IndexedDbIndex(it.string("name"), it.getValue("keyPath").toString(), it.boolean("multiEntry"), it.boolean("unique")) },
-    records = list("records") { IndexedDbRecord(it.getValue("key").toString(), it.getValue("primaryKey").toString(), it.getValue("value").toString()) },
-)
+private fun JsonObject.toStore() =
+    IndexedDbObjectStore(
+        name = string("name"),
+        keyPathJson = getValue("keyPath").takeUnless { it is JsonNull }?.toString(),
+        autoIncrement = boolean("autoIncrement"),
+        indexes =
+            list("indexes") {
+                IndexedDbIndex(it.string("name"), it.getValue("keyPath").toString(), it.boolean("multiEntry"), it.boolean("unique"))
+            },
+        records =
+            list("records") {
+                IndexedDbRecord(it.getValue("key").toString(), it.getValue("primaryKey").toString(), it.getValue("value").toString())
+            },
+    )
 
-private fun <T> JsonObject.list(key: String, item: (JsonObject) -> T): List<T> = getValue(key).jsonArray.map { item(it.jsonObject) }
+private fun <T> JsonObject.list(
+    key: String,
+    item: (JsonObject) -> T,
+): List<T> = getValue(key).jsonArray.map { item(it.jsonObject) }
 
 private fun JsonObject.long(key: String): Long = getValue(key).jsonPrimitive.also { require(!it.isString) }.long
 

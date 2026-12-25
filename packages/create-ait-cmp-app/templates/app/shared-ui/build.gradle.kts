@@ -13,7 +13,19 @@ if (hasAndroid) pluginManager.apply("com.android.kotlin.multiplatform.library")
 kotlin {
     targets.withType<KotlinMultiplatformAndroidLibraryTarget>().configureEach {
         namespace = "__PACKAGE_NAME__.ui"
-        compileSdk { version = release(libs.versions.android.compileSdk.get().toInt()) { minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt() } }
+        compileSdk {
+            version =
+                release(
+                    libs.versions.android.compileSdk
+                        .get()
+                        .toInt(),
+                ) {
+                    minorApiLevel =
+                        libs.versions.android.compileSdkMinor
+                            .get()
+                            .toInt()
+                }
+        }
         minSdk = 24
         compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
         androidResources { enable = true }

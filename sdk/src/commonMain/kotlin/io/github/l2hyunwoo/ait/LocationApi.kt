@@ -6,7 +6,9 @@ import kotlinx.coroutines.flow.transformWhile
 import kotlinx.serialization.json.*
 
 /** 기기 위치를 읽고 구독하는 API다. */
-public class LocationApi internal constructor(private val client: AppsInTossClient) {
+public class LocationApi internal constructor(
+    private val client: AppsInTossClient,
+) {
     /** 현재 위치를 한 번 읽는다. [Capability.LOCATION]가 필요하다. */
     public suspend fun getLocation(accuracy: Accuracy): PermissionResult<Location> {
         val result = client.call("locationGet", buildJsonObject { put("accuracy", accuracy.value) })
@@ -18,14 +20,20 @@ public class LocationApi internal constructor(private val client: AppsInTossClie
      * 권한이 거부되면 [PermissionResult.Denied]를 한 번 방출하고 완료한다.
      * [Capability.LOCATION_UPDATES]가 필요하다.
      */
-    public fun subscribeLocation(accuracy: Accuracy, timeIntervalMillis: Long, distanceIntervalMeters: Double): Flow<PermissionResult<Location>> {
+    public fun subscribeLocation(
+        accuracy: Accuracy,
+        timeIntervalMillis: Long,
+        distanceIntervalMeters: Double,
+    ): Flow<PermissionResult<Location>> {
         require(timeIntervalMillis >= 0 && distanceIntervalMeters.isFinite() && distanceIntervalMeters >= 0)
-        val payload = buildJsonObject {
-            put("accuracy", accuracy.value)
-            put("timeInterval", timeIntervalMillis)
-            put("distanceInterval", distanceIntervalMeters)
-        }
-        return client.stream("locationSubscribe", payload)
+        val payload =
+            buildJsonObject {
+                put("accuracy", accuracy.value)
+                put("timeInterval", timeIntervalMillis)
+                put("distanceInterval", distanceIntervalMeters)
+            }
+        return client
+            .stream("locationSubscribe", payload)
             .map { event -> decode("location") { event.permissionResult { it.jsonObject.location() } } }
             .transformWhile {
                 emit(it)
@@ -36,16 +44,26 @@ public class LocationApi internal constructor(private val client: AppsInTossClie
     private fun JsonObject.location(): Location {
         val coords = getValue("coords").jsonObject
         return Location(
-            accessLocation = (this["accessLocation"] as? JsonPrimitive)?.takeUnless { it is JsonNull }?.let { AccessLocation.entries.decodeOr(AccessLocation.UNKNOWN, it.also { p -> require(p.isString) }.content) },
+            accessLocation =
+                (this["accessLocation"] as? JsonPrimitive)?.takeUnless { it is JsonNull }?.let {
+                    AccessLocation.entries.decodeOr(
+                        AccessLocation.UNKNOWN,
+                        it
+                            .also { p ->
+                                require(p.isString)
+                            }.content,
+                    )
+                },
             timestamp = number("timestamp"),
-            coords = LocationCoords(
-                latitude = coords.number("latitude"),
-                longitude = coords.number("longitude"),
-                altitude = coords.number("altitude"),
-                accuracy = coords.number("accuracy"),
-                altitudeAccuracy = coords.number("altitudeAccuracy"),
-                heading = coords.number("heading"),
-            ),
+            coords =
+                LocationCoords(
+                    latitude = coords.number("latitude"),
+                    longitude = coords.number("longitude"),
+                    altitude = coords.number("altitude"),
+                    accuracy = coords.number("accuracy"),
+                    altitudeAccuracy = coords.number("altitudeAccuracy"),
+                    heading = coords.number("heading"),
+                ),
         )
     }
 
@@ -57,7 +75,9 @@ public class LocationApi internal constructor(private val client: AppsInTossClie
 }
 
 /** 공식 `Accuracy` 상수다. */
-public enum class Accuracy(internal val value: Int) {
+public enum class Accuracy(
+    internal val value: Int,
+) {
     LOWEST(1),
     LOW(2),
     BALANCED(3),
@@ -74,7 +94,11 @@ public enum class Accuracy(internal val value: Int) {
  * @property timestamp 위치를 얻은 시각.
  */
 @ConsistentCopyVisibility
-public data class Location internal constructor(val accessLocation: AccessLocation?, val timestamp: Double, val coords: LocationCoords)
+public data class Location internal constructor(
+    val accessLocation: AccessLocation?,
+    val timestamp: Double,
+    val coords: LocationCoords,
+)
 
 /**
  * 공식 `LocationCoords` 값이다.

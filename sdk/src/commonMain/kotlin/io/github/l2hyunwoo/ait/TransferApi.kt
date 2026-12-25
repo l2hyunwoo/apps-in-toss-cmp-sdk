@@ -7,7 +7,9 @@ import kotlinx.serialization.json.*
  *
  * 공식 송금 오류는 [ErrorCode.SDK_FAILURE]로 실패하고, [AppsInTossException.reason]에 [TransferErrorReasons]의 값이 들어간다.
  */
-public class TransferApi internal constructor(private val client: AppsInTossClient) {
+public class TransferApi internal constructor(
+    private val client: AppsInTossClient,
+) {
     /**
      * 송금 화면을 연다. [Capability.TRANSFER]가 필요하다.
      *
@@ -18,18 +20,22 @@ public class TransferApi internal constructor(private val client: AppsInTossClie
      * @param amount 원 단위 금액. 양수여야 하며, null이면 사용자가 화면에서 입력한다.
      * @param deposit 입금 계좌. null이면 사용자가 화면에서 고른다.
      */
-    public suspend fun request(amount: Long? = null, deposit: TransferDeposit? = null): TransferRequestResult {
+    public suspend fun request(
+        amount: Long? = null,
+        deposit: TransferDeposit? = null,
+    ): TransferRequestResult {
         require(amount == null || amount in 1..MAX_SAFE_INTEGER) { "Amount must be a positive safe integer" }
-        val result = client.call(
-            "transferRequest",
-            buildJsonObject {
-                amount?.let { put("amount", it) }
-                deposit?.let {
-                    put("depositBankCode", it.bankCode)
-                    put("depositAccountNo", it.accountNo)
-                }
-            },
-        )
+        val result =
+            client.call(
+                "transferRequest",
+                buildJsonObject {
+                    amount?.let { put("amount", it) }
+                    deposit?.let {
+                        put("depositBankCode", it.bankCode)
+                        put("depositAccountNo", it.accountNo)
+                    }
+                },
+            )
         return decode("Transfer") {
             val obj = Json.parseToJsonElement(result).jsonObject
             TransferRequestResult(obj.getValue("success").jsonPrimitive.boolean, obj.string("transferId"))
@@ -66,7 +72,10 @@ public class TransferApi internal constructor(private val client: AppsInTossClie
  * @property bankCode 은행 코드. [TransferBankCodes]의 값을 쓴다.
  * @property accountNo 계좌번호.
  */
-public class TransferDeposit(public val bankCode: Int, public val accountNo: String) {
+public class TransferDeposit(
+    public val bankCode: Int,
+    public val accountNo: String,
+) {
     init {
         require(bankCode >= 0) { "Bank code cannot be negative" }
         require(accountNo.isNotBlank()) { "Account number cannot be blank" }
@@ -80,7 +89,10 @@ public class TransferDeposit(public val bankCode: Int, public val accountNo: Str
  * @property transferId 송금 ID. [success]가 false여도 들어 있으며 [TransferApi.getResult]에 쓴다.
  */
 @ConsistentCopyVisibility
-public data class TransferRequestResult internal constructor(val success: Boolean, val transferId: String)
+public data class TransferRequestResult internal constructor(
+    val success: Boolean,
+    val transferId: String,
+)
 
 /**
  * 송금의 현재 상태다. 시각은 시간대 없는 한국 시간(KST) 문자열이다.

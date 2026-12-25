@@ -26,10 +26,11 @@ kotlin {
         }
     }
 }
-val webBridgeResourcesJar = tasks.register<Jar>("webBridgeResourcesJar") {
-    archiveClassifier.set("web-resources")
-    from("src/webMain/resources")
-}
+val webBridgeResourcesJar =
+    tasks.register<Jar>("webBridgeResourcesJar") {
+        archiveClassifier.set("web-resources")
+        from("src/webMain/resources")
+    }
 configurations.create("webBridgeResources") {
     isCanBeConsumed = true
     isCanBeResolved = false
