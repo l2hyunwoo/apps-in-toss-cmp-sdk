@@ -2,6 +2,14 @@
 
 Kotlin SDK(`io.github.l2hyunwoo:apps-in-toss-sdk`)와 생성 CLI(`create-ait-cmp-app`)는 같은 버전으로 배포합니다. 코드를 바꿔야 하는 변경은 [이전 가이드](docs/MIGRATION.md)에 있습니다.
 
+## 1.0.0
+
+첫 정식 버전입니다. Kotlin SDK의 공개 API는 1.0.0-beta05와 같고, 기존 코드는 바꾸지 않아도 됩니다. 이 버전부터 [Semantic Versioning](https://semver.org/lang/ko/)을 따르며, 1.x 안에서는 공개 API를 제거하지 않습니다. 자세한 약속은 [호환성 정책](README.md#호환성-정책)에 있습니다.
+
+### 생성 CLI
+
+- `yarn dlx create-ait-cmp-app`이 정식 버전을 설치합니다. `@beta`를 붙이지 않아도 됩니다.
+
 ## 1.0.0-beta05
 
 ### 추가
