@@ -6,6 +6,8 @@ import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.*
 
 @OptIn(ExperimentalCoroutinesApi::class)
+// AdMob 별칭은 공식 SDK 3.13에서 deprecated지만 호환을 위해 계속 검사한다.
+@Suppress("DEPRECATION")
 class AdsApiTest {
     @Test fun `전면 광고 로드는 loaded 이벤트를 기다린다`() = runTest {
         val t = FakeTransport()
@@ -77,15 +79,24 @@ class AdsApiTest {
         assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.ads.admob.isAppsInTossAdMobLoaded("ad") }.code)
     }
 
-    @Test fun `토스 광고 호출은 payload를 보낸다`() = runTest {
+    @Test fun `배너 호출은 payload를 보낸다`() = runTest {
+        val t = FakeTransport()
+        val c = AppsInTossClient(t)
+        c.ads.initializeBanner()
+        c.ads.destroyBanner("slot")
+        c.ads.destroyAllBanners()
+        assertEquals(listOf("bannerInitialize" to "{}", "bannerDestroy" to """{"slotId":"slot"}""", "bannerDestroyAll" to "{}"), t.calls)
+        assertFailsWith<IllegalArgumentException> { c.ads.destroyBanner("") }
+        assertFailsWith<IllegalArgumentException> { BannerBounds(0.0, 0.0, -1.0, 10.0) }
+    }
+
+    @Test fun `deprecated tossAds 별칭은 같은 브리지 method를 쓴다`() = runTest {
         val t = FakeTransport()
         val c = AppsInTossClient(t)
         c.ads.tossAds.initialize()
         c.ads.tossAds.destroy("slot")
         c.ads.tossAds.destroyAll()
         assertEquals(listOf("bannerInitialize" to "{}", "bannerDestroy" to """{"slotId":"slot"}""", "bannerDestroyAll" to "{}"), t.calls)
-        assertFailsWith<IllegalArgumentException> { c.ads.tossAds.destroy("") }
-        assertFailsWith<IllegalArgumentException> { BannerBounds(0.0, 0.0, -1.0, 10.0) }
     }
 
     @Test fun `배너 핸들은 위치를 갱신하고 배너를 제거한다`() = runTest {
@@ -93,7 +104,7 @@ class AdsApiTest {
         val c = AppsInTossClient(t)
         val events = mutableListOf<BannerEvent>()
         val errors = mutableListOf<AppsInTossException>()
-        val handle = c.ads.tossAds.attachBanner(this, "ad", BannerBounds(1.0, 2.0, 300.0, 96.0), variant = BannerVariant.CARD, onError = { errors += it }) { events += it }
+        val handle = c.ads.attachBanner(this, "ad", BannerBounds(1.0, 2.0, 300.0, 96.0), variant = BannerVariant.CARD, onError = { errors += it }) { events += it }
         runCurrent()
         assertEquals(
             "bannerAttach" to """{"adGroupId":"ad","bounds":{"left":1.0,"top":2.0,"width":300.0,"height":96.0},"variant":"card"}""",
@@ -120,17 +131,17 @@ class AdsApiTest {
         val t = FakeTransport()
         val c = AppsInTossClient(t)
         val errors = mutableListOf<ErrorCode>()
-        c.ads.tossAds.attachBanner(this, "ad", BannerBounds(0.0, 0.0, 1.0, 1.0), onError = { errors += it.code })
+        c.ads.attachBanner(this, "ad", BannerBounds(0.0, 0.0, 1.0, 1.0), onError = { errors += it.code })
         runCurrent()
         t.onEvent("""{"type":"destroyed"}""")
         runCurrent()
         assertEquals(1, t.cleaned)
 
-        c.ads.tossAds.attachBanner(this, "ad", BannerBounds(0.0, 0.0, 1.0, 1.0), onError = { errors += it.code })
+        c.ads.attachBanner(this, "ad", BannerBounds(0.0, 0.0, 1.0, 1.0), onError = { errors += it.code })
         runCurrent()
         t.onEvent("""{"type":"rendered","slotId":"s"}""")
         runCurrent()
-        c.ads.tossAds.attachBanner(this, "ad", BannerBounds(0.0, 0.0, 1.0, 1.0), onError = { errors += it.code })
+        c.ads.attachBanner(this, "ad", BannerBounds(0.0, 0.0, 1.0, 1.0), onError = { errors += it.code })
         runCurrent()
         t.streamFailure("""{"code":"UNSUPPORTED"}""")
         runCurrent()

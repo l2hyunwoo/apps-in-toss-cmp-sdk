@@ -99,11 +99,13 @@ final enum class io.github.l2hyunwoo.ait/Capability : kotlin/Enum<io.github.l2hy
     enum entry ADMOB // io.github.l2hyunwoo.ait/Capability.ADMOB|null[0]
     enum entry ALBUM // io.github.l2hyunwoo.ait/Capability.ALBUM|null[0]
     enum entry ANALYTICS // io.github.l2hyunwoo.ait/Capability.ANALYTICS|null[0]
+    enum entry APPS_IN_TOSS_GLOBALS // io.github.l2hyunwoo.ait/Capability.APPS_IN_TOSS_GLOBALS|null[0]
     enum entry APP_UPDATE_DIALOG // io.github.l2hyunwoo.ait/Capability.APP_UPDATE_DIALOG|null[0]
     enum entry BANNER_AD // io.github.l2hyunwoo.ait/Capability.BANNER_AD|null[0]
     enum entry CAMERA // io.github.l2hyunwoo.ait/Capability.CAMERA|null[0]
     enum entry CLIPBOARD // io.github.l2hyunwoo.ait/Capability.CLIPBOARD|null[0]
     enum entry CLOSE // io.github.l2hyunwoo.ait/Capability.CLOSE|null[0]
+    enum entry CODE_SCANNER // io.github.l2hyunwoo.ait/Capability.CODE_SCANNER|null[0]
     enum entry CONSENTED_DATA // io.github.l2hyunwoo.ait/Capability.CONSENTED_DATA|null[0]
     enum entry CONTACTS // io.github.l2hyunwoo.ait/Capability.CONTACTS|null[0]
     enum entry DECLARED_AGE_RANGE // io.github.l2hyunwoo.ait/Capability.DECLARED_AGE_RANGE|null[0]
@@ -113,6 +115,8 @@ final enum class io.github.l2hyunwoo.ait/Capability : kotlin/Enum<io.github.l2hy
     enum entry FULL_SCREEN_AD // io.github.l2hyunwoo.ait/Capability.FULL_SCREEN_AD|null[0]
     enum entry GAME_INFO_OVERLAY // io.github.l2hyunwoo.ait/Capability.GAME_INFO_OVERLAY|null[0]
     enum entry GAME_PROFILE // io.github.l2hyunwoo.ait/Capability.GAME_PROFILE|null[0]
+    enum entry GRAVITY // io.github.l2hyunwoo.ait/Capability.GRAVITY|null[0]
+    enum entry GYROSCOPE // io.github.l2hyunwoo.ait/Capability.GYROSCOPE|null[0]
     enum entry HAPTIC // io.github.l2hyunwoo.ait/Capability.HAPTIC|null[0]
     enum entry HINGE_STATE // io.github.l2hyunwoo.ait/Capability.HINGE_STATE|null[0]
     enum entry HOST_EVENTS // io.github.l2hyunwoo.ait/Capability.HOST_EVENTS|null[0]
@@ -136,6 +140,7 @@ final enum class io.github.l2hyunwoo.ait/Capability : kotlin/Enum<io.github.l2hy
     enum entry REVIEW // io.github.l2hyunwoo.ait/Capability.REVIEW|null[0]
     enum entry SAVE_FILE // io.github.l2hyunwoo.ait/Capability.SAVE_FILE|null[0]
     enum entry SCREEN_AWAKE // io.github.l2hyunwoo.ait/Capability.SCREEN_AWAKE|null[0]
+    enum entry SCREEN_BRIGHTNESS // io.github.l2hyunwoo.ait/Capability.SCREEN_BRIGHTNESS|null[0]
     enum entry SECURE_SCREEN // io.github.l2hyunwoo.ait/Capability.SECURE_SCREEN|null[0]
     enum entry SERVER_TIME // io.github.l2hyunwoo.ait/Capability.SERVER_TIME|null[0]
     enum entry SHARE // io.github.l2hyunwoo.ait/Capability.SHARE|null[0]
@@ -472,6 +477,40 @@ final enum class io.github.l2hyunwoo.ait/RuntimeHost : kotlin/Enum<io.github.l2h
 
     final fun valueOf(kotlin/String): io.github.l2hyunwoo.ait/RuntimeHost // io.github.l2hyunwoo.ait/RuntimeHost.valueOf|valueOf#static(kotlin.String){}[0]
     final fun values(): kotlin/Array<io.github.l2hyunwoo.ait/RuntimeHost> // io.github.l2hyunwoo.ait/RuntimeHost.values|values#static(){}[0]
+}
+
+final enum class io.github.l2hyunwoo.ait/ScanCodeType : kotlin/Enum<io.github.l2hyunwoo.ait/ScanCodeType> { // io.github.l2hyunwoo.ait/ScanCodeType|null[0]
+    enum entry AZTEC // io.github.l2hyunwoo.ait/ScanCodeType.AZTEC|null[0]
+    enum entry CODABAR // io.github.l2hyunwoo.ait/ScanCodeType.CODABAR|null[0]
+    enum entry CODE_128 // io.github.l2hyunwoo.ait/ScanCodeType.CODE_128|null[0]
+    enum entry CODE_39 // io.github.l2hyunwoo.ait/ScanCodeType.CODE_39|null[0]
+    enum entry CODE_93 // io.github.l2hyunwoo.ait/ScanCodeType.CODE_93|null[0]
+    enum entry DATA_MATRIX // io.github.l2hyunwoo.ait/ScanCodeType.DATA_MATRIX|null[0]
+    enum entry EAN_13 // io.github.l2hyunwoo.ait/ScanCodeType.EAN_13|null[0]
+    enum entry EAN_8 // io.github.l2hyunwoo.ait/ScanCodeType.EAN_8|null[0]
+    enum entry ITF // io.github.l2hyunwoo.ait/ScanCodeType.ITF|null[0]
+    enum entry PDF_417 // io.github.l2hyunwoo.ait/ScanCodeType.PDF_417|null[0]
+    enum entry QR_CODE // io.github.l2hyunwoo.ait/ScanCodeType.QR_CODE|null[0]
+    enum entry UNKNOWN // io.github.l2hyunwoo.ait/ScanCodeType.UNKNOWN|null[0]
+    enum entry UPC_A // io.github.l2hyunwoo.ait/ScanCodeType.UPC_A|null[0]
+    enum entry UPC_E // io.github.l2hyunwoo.ait/ScanCodeType.UPC_E|null[0]
+
+    final val entries // io.github.l2hyunwoo.ait/ScanCodeType.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.l2hyunwoo.ait/ScanCodeType> // io.github.l2hyunwoo.ait/ScanCodeType.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.l2hyunwoo.ait/ScanCodeType // io.github.l2hyunwoo.ait/ScanCodeType.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.l2hyunwoo.ait/ScanCodeType> // io.github.l2hyunwoo.ait/ScanCodeType.values|values#static(){}[0]
+}
+
+final enum class io.github.l2hyunwoo.ait/ScanSource : kotlin/Enum<io.github.l2hyunwoo.ait/ScanSource> { // io.github.l2hyunwoo.ait/ScanSource|null[0]
+    enum entry ALBUM // io.github.l2hyunwoo.ait/ScanSource.ALBUM|null[0]
+    enum entry CAMERA // io.github.l2hyunwoo.ait/ScanSource.CAMERA|null[0]
+
+    final val entries // io.github.l2hyunwoo.ait/ScanSource.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<io.github.l2hyunwoo.ait/ScanSource> // io.github.l2hyunwoo.ait/ScanSource.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): io.github.l2hyunwoo.ait/ScanSource // io.github.l2hyunwoo.ait/ScanSource.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<io.github.l2hyunwoo.ait/ScanSource> // io.github.l2hyunwoo.ait/ScanSource.values|values#static(){}[0]
 }
 
 final enum class io.github.l2hyunwoo.ait/TransferStatus : kotlin/Enum<io.github.l2hyunwoo.ait/TransferStatus> { // io.github.l2hyunwoo.ait/TransferStatus|null[0]
@@ -890,7 +929,11 @@ final class io.github.l2hyunwoo.ait/AdsApi { // io.github.l2hyunwoo.ait/AdsApi|n
     final val tossAds // io.github.l2hyunwoo.ait/AdsApi.tossAds|{}tossAds[0]
         final fun <get-tossAds>(): io.github.l2hyunwoo.ait/TossAdsApi // io.github.l2hyunwoo.ait/AdsApi.tossAds.<get-tossAds>|<get-tossAds>(){}[0]
 
+    final fun attachBanner(kotlinx.coroutines/CoroutineScope, kotlin/String, io.github.l2hyunwoo.ait/BannerBounds, io.github.l2hyunwoo.ait/BannerTheme? = ..., io.github.l2hyunwoo.ait/BannerTone? = ..., io.github.l2hyunwoo.ait/BannerVariant? = ..., kotlin/Function1<io.github.l2hyunwoo.ait/AppsInTossException, kotlin/Unit> = ..., kotlin/Function1<io.github.l2hyunwoo.ait/BannerEvent, kotlin/Unit> = ...): io.github.l2hyunwoo.ait/BannerHandle // io.github.l2hyunwoo.ait/AdsApi.attachBanner|attachBanner(kotlinx.coroutines.CoroutineScope;kotlin.String;io.github.l2hyunwoo.ait.BannerBounds;io.github.l2hyunwoo.ait.BannerTheme?;io.github.l2hyunwoo.ait.BannerTone?;io.github.l2hyunwoo.ait.BannerVariant?;kotlin.Function1<io.github.l2hyunwoo.ait.AppsInTossException,kotlin.Unit>;kotlin.Function1<io.github.l2hyunwoo.ait.BannerEvent,kotlin.Unit>){}[0]
     final fun showFullScreenAd(kotlin/String): kotlinx.coroutines.flow/Flow<io.github.l2hyunwoo.ait/FullScreenAdEvent> // io.github.l2hyunwoo.ait/AdsApi.showFullScreenAd|showFullScreenAd(kotlin.String){}[0]
+    final suspend fun destroyAllBanners() // io.github.l2hyunwoo.ait/AdsApi.destroyAllBanners|destroyAllBanners(){}[0]
+    final suspend fun destroyBanner(kotlin/String) // io.github.l2hyunwoo.ait/AdsApi.destroyBanner|destroyBanner(kotlin.String){}[0]
+    final suspend fun initializeBanner() // io.github.l2hyunwoo.ait/AdsApi.initializeBanner|initializeBanner(){}[0]
     final suspend fun loadFullScreenAd(kotlin/String) // io.github.l2hyunwoo.ait/AdsApi.loadFullScreenAd|loadFullScreenAd(kotlin.String){}[0]
 }
 
@@ -998,6 +1041,25 @@ final class io.github.l2hyunwoo.ait/AppsInTossException : kotlin/Exception { // 
         final fun <get-code>(): io.github.l2hyunwoo.ait/ErrorCode // io.github.l2hyunwoo.ait/AppsInTossException.code.<get-code>|<get-code>(){}[0]
     final val reason // io.github.l2hyunwoo.ait/AppsInTossException.reason|{}reason[0]
         final fun <get-reason>(): kotlin/String? // io.github.l2hyunwoo.ait/AppsInTossException.reason.<get-reason>|<get-reason>(){}[0]
+}
+
+final class io.github.l2hyunwoo.ait/AppsInTossGlobals { // io.github.l2hyunwoo.ait/AppsInTossGlobals|null[0]
+    final val brandDisplayName // io.github.l2hyunwoo.ait/AppsInTossGlobals.brandDisplayName|{}brandDisplayName[0]
+        final fun <get-brandDisplayName>(): kotlin/String // io.github.l2hyunwoo.ait/AppsInTossGlobals.brandDisplayName.<get-brandDisplayName>|<get-brandDisplayName>(){}[0]
+    final val brandIcon // io.github.l2hyunwoo.ait/AppsInTossGlobals.brandIcon|{}brandIcon[0]
+        final fun <get-brandIcon>(): kotlin/String // io.github.l2hyunwoo.ait/AppsInTossGlobals.brandIcon.<get-brandIcon>|<get-brandIcon>(){}[0]
+    final val brandPrimaryColor // io.github.l2hyunwoo.ait/AppsInTossGlobals.brandPrimaryColor|{}brandPrimaryColor[0]
+        final fun <get-brandPrimaryColor>(): kotlin/String // io.github.l2hyunwoo.ait/AppsInTossGlobals.brandPrimaryColor.<get-brandPrimaryColor>|<get-brandPrimaryColor>(){}[0]
+    final val deploymentId // io.github.l2hyunwoo.ait/AppsInTossGlobals.deploymentId|{}deploymentId[0]
+        final fun <get-deploymentId>(): kotlin/String // io.github.l2hyunwoo.ait/AppsInTossGlobals.deploymentId.<get-deploymentId>|<get-deploymentId>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/AppsInTossGlobals.component1|component1(){}[0]
+    final fun component2(): kotlin/String // io.github.l2hyunwoo.ait/AppsInTossGlobals.component2|component2(){}[0]
+    final fun component3(): kotlin/String // io.github.l2hyunwoo.ait/AppsInTossGlobals.component3|component3(){}[0]
+    final fun component4(): kotlin/String // io.github.l2hyunwoo.ait/AppsInTossGlobals.component4|component4(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/AppsInTossGlobals.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/AppsInTossGlobals.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/AppsInTossGlobals.toString|toString(){}[0]
 }
 
 final class io.github.l2hyunwoo.ait/AuthApi { // io.github.l2hyunwoo.ait/AuthApi|null[0]
@@ -1135,9 +1197,12 @@ final class io.github.l2hyunwoo.ait/DeclaredAgeRange { // io.github.l2hyunwoo.ai
 }
 
 final class io.github.l2hyunwoo.ait/DeviceApi { // io.github.l2hyunwoo.ait/DeviceApi|null[0]
+    final fun gravity(kotlin/Int? = ...): kotlinx.coroutines.flow/Flow<io.github.l2hyunwoo.ait/MotionReading> // io.github.l2hyunwoo.ait/DeviceApi.gravity|gravity(kotlin.Int?){}[0]
+    final fun gyroscope(kotlin/Int? = ...): kotlinx.coroutines.flow/Flow<io.github.l2hyunwoo.ait/MotionReading> // io.github.l2hyunwoo.ait/DeviceApi.gyroscope|gyroscope(kotlin.Int?){}[0]
     final fun hingeStates(): kotlinx.coroutines.flow/Flow<io.github.l2hyunwoo.ait/HingeState> // io.github.l2hyunwoo.ait/DeviceApi.hingeStates|hingeStates(){}[0]
     final suspend fun getFoldableDisplayInfo(): io.github.l2hyunwoo.ait/FoldableDisplayInfo // io.github.l2hyunwoo.ait/DeviceApi.getFoldableDisplayInfo|getFoldableDisplayInfo(){}[0]
     final suspend fun locale(): kotlin/String // io.github.l2hyunwoo.ait/DeviceApi.locale|locale(){}[0]
+    final suspend fun openScanner(io.github.l2hyunwoo.ait/ScanSource = ...): io.github.l2hyunwoo.ait/ScanResult // io.github.l2hyunwoo.ait/DeviceApi.openScanner|openScanner(io.github.l2hyunwoo.ait.ScanSource){}[0]
     final suspend fun openURL(kotlin/String) // io.github.l2hyunwoo.ait/DeviceApi.openURL|openURL(kotlin.String){}[0]
     final suspend fun os(): io.github.l2hyunwoo.ait/DeviceOs // io.github.l2hyunwoo.ait/DeviceApi.os|os(){}[0]
     final suspend fun triggerHaptic(io.github.l2hyunwoo.ait/HapticType) // io.github.l2hyunwoo.ait/DeviceApi.triggerHaptic|triggerHaptic(io.github.l2hyunwoo.ait.HapticType){}[0]
@@ -1147,6 +1212,7 @@ final class io.github.l2hyunwoo.ait/EnvironmentApi { // io.github.l2hyunwoo.ait/
     final suspend fun deploymentId(): kotlin/String // io.github.l2hyunwoo.ait/EnvironmentApi.deploymentId|deploymentId(){}[0]
     final suspend fun deviceId(): kotlin/String // io.github.l2hyunwoo.ait/EnvironmentApi.deviceId|deviceId(){}[0]
     final suspend fun environment(): io.github.l2hyunwoo.ait/OperationalEnvironment // io.github.l2hyunwoo.ait/EnvironmentApi.environment|environment(){}[0]
+    final suspend fun getAppsInTossGlobals(): io.github.l2hyunwoo.ait/AppsInTossGlobals // io.github.l2hyunwoo.ait/EnvironmentApi.getAppsInTossGlobals|getAppsInTossGlobals(){}[0]
     final suspend fun getNetworkStatus(): io.github.l2hyunwoo.ait/NetworkStatus // io.github.l2hyunwoo.ait/EnvironmentApi.getNetworkStatus|getNetworkStatus(){}[0]
     final suspend fun getServerTime(): kotlin/Long? // io.github.l2hyunwoo.ait/EnvironmentApi.getServerTime|getServerTime(){}[0]
     final suspend fun groupId(): kotlin/String // io.github.l2hyunwoo.ait/EnvironmentApi.groupId|groupId(){}[0]
@@ -1399,6 +1465,25 @@ final class io.github.l2hyunwoo.ait/MigrationApi { // io.github.l2hyunwoo.ait/Mi
     final suspend fun getOriginStorage(): io.github.l2hyunwoo.ait/OriginStorage // io.github.l2hyunwoo.ait/MigrationApi.getOriginStorage|getOriginStorage(){}[0]
 }
 
+final class io.github.l2hyunwoo.ait/MotionReading { // io.github.l2hyunwoo.ait/MotionReading|null[0]
+    final val timestamp // io.github.l2hyunwoo.ait/MotionReading.timestamp|{}timestamp[0]
+        final fun <get-timestamp>(): kotlin/Long // io.github.l2hyunwoo.ait/MotionReading.timestamp.<get-timestamp>|<get-timestamp>(){}[0]
+    final val x // io.github.l2hyunwoo.ait/MotionReading.x|{}x[0]
+        final fun <get-x>(): kotlin/Double // io.github.l2hyunwoo.ait/MotionReading.x.<get-x>|<get-x>(){}[0]
+    final val y // io.github.l2hyunwoo.ait/MotionReading.y|{}y[0]
+        final fun <get-y>(): kotlin/Double // io.github.l2hyunwoo.ait/MotionReading.y.<get-y>|<get-y>(){}[0]
+    final val z // io.github.l2hyunwoo.ait/MotionReading.z|{}z[0]
+        final fun <get-z>(): kotlin/Double // io.github.l2hyunwoo.ait/MotionReading.z.<get-z>|<get-z>(){}[0]
+
+    final fun component1(): kotlin/Double // io.github.l2hyunwoo.ait/MotionReading.component1|component1(){}[0]
+    final fun component2(): kotlin/Double // io.github.l2hyunwoo.ait/MotionReading.component2|component2(){}[0]
+    final fun component3(): kotlin/Double // io.github.l2hyunwoo.ait/MotionReading.component3|component3(){}[0]
+    final fun component4(): kotlin/Long // io.github.l2hyunwoo.ait/MotionReading.component4|component4(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/MotionReading.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/MotionReading.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/MotionReading.toString|toString(){}[0]
+}
+
 final class io.github.l2hyunwoo.ait/NavigationBarApi { // io.github.l2hyunwoo.ait/NavigationBarApi|null[0]
     final fun accessoryButtonClicks(): kotlinx.coroutines.flow/Flow<kotlin/Unit> // io.github.l2hyunwoo.ait/NavigationBarApi.accessoryButtonClicks|accessoryButtonClicks(){}[0]
     final suspend fun addAccessoryButton(kotlin/String, kotlin/String) // io.github.l2hyunwoo.ait/NavigationBarApi.addAccessoryButton|addAccessoryButton(kotlin.String;kotlin.String){}[0]
@@ -1572,9 +1657,24 @@ final class io.github.l2hyunwoo.ait/SafeAreaInsets { // io.github.l2hyunwoo.ait/
     }
 }
 
+final class io.github.l2hyunwoo.ait/ScanResult { // io.github.l2hyunwoo.ait/ScanResult|null[0]
+    final val type // io.github.l2hyunwoo.ait/ScanResult.type|{}type[0]
+        final fun <get-type>(): io.github.l2hyunwoo.ait/ScanCodeType // io.github.l2hyunwoo.ait/ScanResult.type.<get-type>|<get-type>(){}[0]
+    final val value // io.github.l2hyunwoo.ait/ScanResult.value|{}value[0]
+        final fun <get-value>(): kotlin/String // io.github.l2hyunwoo.ait/ScanResult.value.<get-value>|<get-value>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.l2hyunwoo.ait/ScanResult.component1|component1(){}[0]
+    final fun component2(): io.github.l2hyunwoo.ait/ScanCodeType // io.github.l2hyunwoo.ait/ScanResult.component2|component2(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.l2hyunwoo.ait/ScanResult.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.l2hyunwoo.ait/ScanResult.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.l2hyunwoo.ait/ScanResult.toString|toString(){}[0]
+}
+
 final class io.github.l2hyunwoo.ait/ScreenApi { // io.github.l2hyunwoo.ait/ScreenApi|null[0]
     final suspend fun close() // io.github.l2hyunwoo.ait/ScreenApi.close|close(){}[0]
+    final suspend fun getBrightness(): kotlin/Double // io.github.l2hyunwoo.ait/ScreenApi.getBrightness|getBrightness(){}[0]
     final suspend fun setAwakeMode(kotlin/Boolean): kotlin/Boolean // io.github.l2hyunwoo.ait/ScreenApi.setAwakeMode|setAwakeMode(kotlin.Boolean){}[0]
+    final suspend fun setBrightness(kotlin/Double) // io.github.l2hyunwoo.ait/ScreenApi.setBrightness|setBrightness(kotlin.Double){}[0]
     final suspend fun setIosSwipeBack(kotlin/Boolean) // io.github.l2hyunwoo.ait/ScreenApi.setIosSwipeBack|setIosSwipeBack(kotlin.Boolean){}[0]
     final suspend fun setOrientation(io.github.l2hyunwoo.ait/DeviceOrientation) // io.github.l2hyunwoo.ait/ScreenApi.setOrientation|setOrientation(io.github.l2hyunwoo.ait.DeviceOrientation){}[0]
     final suspend fun setSecure(kotlin/Boolean): kotlin/Boolean // io.github.l2hyunwoo.ait/ScreenApi.setSecure|setSecure(kotlin.Boolean){}[0]

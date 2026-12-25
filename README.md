@@ -71,7 +71,7 @@ beta부터 공개 API를 제거하거나 이름·시그니처를 바꿀 때는 �
 
 ### 지원하는 공식 SDK 버전
 
-`@apps-in-toss/web-framework` 3.0.1부터 현재 고정 버전(3.12.1)까지 CI에서 확인합니다. 3.0.1에 없는 API는 `ErrorCode.UNSUPPORTED`로 실패하고, 해당 capability는 `false`입니다. 실제 사용 가능 여부는 공식 `isSupported()`와 토스앱 버전에 따릅니다.
+`@apps-in-toss/web-framework` 3.0.1부터 현재 고정 버전(3.13.0)까지 CI에서 확인합니다. 3.0.1에 없는 API는 `ErrorCode.UNSUPPORTED`로 실패하고, 해당 capability는 `false`입니다. 실제 사용 가능 여부는 공식 `isSupported()`와 토스앱 버전에 따릅니다.
 
 - 고정 버전은 새 공식 버전을 확인한 뒤 올립니다.
 - 최소 버전은 minor 릴리스에서만 올리고, 한 릴리스 전에 릴리스 노트로 알립니다.

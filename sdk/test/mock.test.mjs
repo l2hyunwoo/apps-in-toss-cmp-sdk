@@ -62,3 +62,27 @@ test('mock bridge는 폴더블·힌지·업데이트 다이얼로그를 감지 �
     console.info = info;
   }
 });
+
+test('mock bridge는 3.13 스캐너·센서·화면 밝기·전역 값을 지원한다', async () => {
+  const info = console.info; console.info = () => {};
+  try {
+    const {bridge} = await import('../src/webMain/resources/ait-cmp-bridge/mock.mjs');
+    for (const capability of ['CODE_SCANNER', 'GYROSCOPE', 'GRAVITY', 'SCREEN_BRIGHTNESS', 'APPS_IN_TOSS_GLOBALS']) assert.equal(bridge.supports(capability), true, capability);
+    const call = (method, payload) => new Promise((resolve, reject) => bridge.call(method, JSON.stringify(payload), s => resolve(JSON.parse(s)), e => reject(JSON.parse(e))));
+    assert.deepEqual(await call('openScanner', {source: 'camera'}), {value: 'https://toss.im', type: 'QR_CODE'});
+    await call('screenSetBrightness', {brightness: 0.8});
+    assert.equal(await call('screenGetBrightness', {}), 0.8);
+    assert.equal((await call('appsInTossGlobals', {})).deploymentId, 'local');
+    const events = [];
+    const stop = bridge.stream('gravity', '{"frequency":60}', e => events.push(JSON.parse(e)), () => assert.fail());
+    await new Promise(resolve => setTimeout(resolve, 40));
+    stop();
+    const count = events.length;
+    assert.ok(count > 0);
+    assert.equal(events[0].z, 9.81);
+    await new Promise(resolve => setTimeout(resolve, 40));
+    assert.equal(events.length, count, '해제 후에는 보내지 않는다');
+  } finally {
+    console.info = info;
+  }
+});

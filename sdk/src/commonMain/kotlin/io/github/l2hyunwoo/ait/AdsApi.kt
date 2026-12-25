@@ -11,13 +11,15 @@ import kotlinx.coroutines.flow.transformWhile
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.*
 
-/** 광고 API다. 전면 광고는 이 클래스에서, AdMob 호환 별칭은 [admob]에서, 배너는 [tossAds]에서 쓴다. */
+/** 광고 API다. 공식 3.13 `Ads`처럼 전면 광고와 배너를 이 클래스에서 쓴다. */
 public class AdsApi internal constructor(private val client: AppsInTossClient) {
-    /** AdMob용 공식 v2 호환 별칭이다. */
+    /** AdMob용 공식 v2 호환 별칭이다. 공식 SDK 3.13에서 deprecated가 되었다. */
+    @Deprecated("Official GoogleAdMob is deprecated. Use loadFullScreenAd and showFullScreenAd; they serve Toss ads and AdMob.")
     public val admob: AdMobApi = AdMobApi(client)
 
-    /** 토스 배너 광고 API다. */
-    public val tossAds: TossAdsApi = TossAdsApi(client)
+    /** 공식 v2 `TossAds` 호환 별칭이다. 공식 SDK 3.13에서 deprecated가 되었다. */
+    @Deprecated("Official TossAds is deprecated. Use initializeBanner, attachBanner, destroyBanner and destroyAllBanners on AdsApi.")
+    public val tossAds: TossAdsApi = TossAdsApi(this)
 
     /** 전면 광고를 미리 불러오고 `loaded` 이벤트 뒤에 반환한다. [Capability.FULL_SCREEN_AD]가 필요하다. */
     public suspend fun loadFullScreenAd(adGroupId: String) {
@@ -30,49 +32,15 @@ public class AdsApi internal constructor(private val client: AppsInTossClient) {
      * [Capability.FULL_SCREEN_AD]가 필요하다.
      */
     public fun showFullScreenAd(adGroupId: String): Flow<FullScreenAdEvent> = client.adEvents("showFullScreenAd", adGroupPayload(adGroupId))
-}
 
-/** AdMob용 공식 v2 호환 별칭이다. [AdsApi.loadFullScreenAd]와 [AdsApi.showFullScreenAd]를 우선 쓴다. */
-public class AdMobApi internal constructor(private val client: AppsInTossClient) {
-    /** AdMob 광고를 미리 불러오고 `loaded` 이벤트 뒤에 반환한다. [Capability.ADMOB]가 필요하다. */
-    public suspend fun loadAppsInTossAdMob(adGroupId: String, referrer: String? = null): AdMobLoadResult {
-        val payload = JsonObject(adGroupPayload(adGroupId) + ("referrer" to JsonPrimitive(referrer)))
-        val event = client.stream("admobLoad", payload).first { decode("AdMob load") { it.string("type") } == "loaded" }
-        return decode("AdMob load") {
-            val data = event.getValue("data").jsonObject
-            val info = data.getValue("responseInfo").jsonObject
-            AdMobLoadResult(
-                adGroupId = data.string("adGroupId"),
-                adUnitId = data.string("adUnitId"),
-                responseInfo = AdMobResponseInfo(
-                    adNetworkInfoArray = info.getValue("adNetworkInfoArray").jsonArray.map { it.jsonObject.toAdNetworkInfo() },
-                    loadedAdNetworkInfo = info.getValue("loadedAdNetworkInfo").let { if (it is JsonNull) null else it.jsonObject.toAdNetworkInfo() },
-                    responseId = info.optionalString("responseId"),
-                ),
-            )
-        }
-    }
-
-    /** 미리 불러온 AdMob 광고를 보여 준다. 완료 규칙은 [AdsApi.showFullScreenAd]와 같다. [Capability.ADMOB]가 필요하다. */
-    public fun showAppsInTossAdMob(adGroupId: String): Flow<FullScreenAdEvent> = client.adEvents("admobShow", adGroupPayload(adGroupId))
-
-    /** [Capability.ADMOB]가 필요하다. */
-    public suspend fun isAppsInTossAdMobLoaded(adGroupId: String): Boolean {
-        val result = client.call("admobLoaded", adGroupPayload(adGroupId))
-        return decode("AdMob loaded") { Json.parseToJsonElement(result).jsonPrimitive.also { require(!it.isString) }.boolean }
-    }
-}
-
-/** 토스 배너 광고 API다. */
-public class TossAdsApi internal constructor(private val client: AppsInTossClient) {
     /** [attachBanner] 전에 배너 SDK를 한 번 초기화한다. [Capability.BANNER_AD]가 필요하다. */
-    public suspend fun initialize() {
+    public suspend fun initializeBanner() {
         client.call("bannerInitialize")
     }
 
     /**
      * 배너를 붙인다. bridge는 자체 HTML 요소를 [bounds] 위치의 Compose canvas 위에 올리며, 그 요소만
-     * 포인터 입력을 받는다. 배너는 [BannerHandle.destroy], 해당 slot의 [destroy], [destroyAll] 또는 [scope]
+     * 포인터 입력을 받는다. 배너는 [BannerHandle.destroy], 해당 slot의 [destroyBanner], [destroyAllBanners] 또는 [scope]
      * 취소 때까지 유지된다. [onEvent]와 [onError]는 [scope]에서 실행되고, bridge가 실패하면 배너가 끝난다.
      * [Capability.BANNER_AD]가 필요하다.
      */
@@ -110,18 +78,73 @@ public class TossAdsApi internal constructor(private val client: AppsInTossClien
     }
 
     /** [BannerEvent]의 [slotId]에 해당하는 배너 slot을 제거한다. [Capability.BANNER_AD]가 필요하다. */
-    public suspend fun destroy(slotId: String) {
+    public suspend fun destroyBanner(slotId: String) {
         require(slotId.isNotEmpty()) { "slotId is required" }
         client.call("bannerDestroy", buildJsonObject { put("slotId", slotId) })
     }
 
     /** 모든 배너 slot을 제거한다. [Capability.BANNER_AD]가 필요하다. */
-    public suspend fun destroyAll() {
+    public suspend fun destroyAllBanners() {
         client.call("bannerDestroyAll")
     }
 }
 
-/** [TossAdsApi.attachBanner]로 붙인 배너다. 호스트 UI 스레드에서 호출한다. */
+/** AdMob용 공식 v2 호환 별칭이다. [AdsApi.loadFullScreenAd]와 [AdsApi.showFullScreenAd]를 우선 쓴다. */
+public class AdMobApi internal constructor(private val client: AppsInTossClient) {
+    /** AdMob 광고를 미리 불러오고 `loaded` 이벤트 뒤에 반환한다. [Capability.ADMOB]가 필요하다. */
+    public suspend fun loadAppsInTossAdMob(adGroupId: String, referrer: String? = null): AdMobLoadResult {
+        val payload = JsonObject(adGroupPayload(adGroupId) + ("referrer" to JsonPrimitive(referrer)))
+        val event = client.stream("admobLoad", payload).first { decode("AdMob load") { it.string("type") } == "loaded" }
+        return decode("AdMob load") {
+            val data = event.getValue("data").jsonObject
+            val info = data.getValue("responseInfo").jsonObject
+            AdMobLoadResult(
+                adGroupId = data.string("adGroupId"),
+                adUnitId = data.string("adUnitId"),
+                responseInfo = AdMobResponseInfo(
+                    adNetworkInfoArray = info.getValue("adNetworkInfoArray").jsonArray.map { it.jsonObject.toAdNetworkInfo() },
+                    loadedAdNetworkInfo = info.getValue("loadedAdNetworkInfo").let { if (it is JsonNull) null else it.jsonObject.toAdNetworkInfo() },
+                    responseId = info.optionalString("responseId"),
+                ),
+            )
+        }
+    }
+
+    /** 미리 불러온 AdMob 광고를 보여 준다. 완료 규칙은 [AdsApi.showFullScreenAd]와 같다. [Capability.ADMOB]가 필요하다. */
+    public fun showAppsInTossAdMob(adGroupId: String): Flow<FullScreenAdEvent> = client.adEvents("admobShow", adGroupPayload(adGroupId))
+
+    /** [Capability.ADMOB]가 필요하다. */
+    public suspend fun isAppsInTossAdMobLoaded(adGroupId: String): Boolean {
+        val result = client.call("admobLoaded", adGroupPayload(adGroupId))
+        return decode("AdMob loaded") { Json.parseToJsonElement(result).jsonPrimitive.also { require(!it.isString) }.boolean }
+    }
+}
+
+/** 공식 v2 `TossAds` 호환 별칭이다. [AdsApi]의 배너 메서드와 같은 동작을 한다. */
+public class TossAdsApi internal constructor(private val ads: AdsApi) {
+    /** [AdsApi.initializeBanner]와 같다. */
+    public suspend fun initialize(): Unit = ads.initializeBanner()
+
+    /** [AdsApi.attachBanner]와 같다. */
+    public fun attachBanner(
+        scope: CoroutineScope,
+        adGroupId: String,
+        bounds: BannerBounds,
+        theme: BannerTheme? = null,
+        tone: BannerTone? = null,
+        variant: BannerVariant? = null,
+        onError: (AppsInTossException) -> Unit = {},
+        onEvent: (BannerEvent) -> Unit = {},
+    ): BannerHandle = ads.attachBanner(scope, adGroupId, bounds, theme, tone, variant, onError, onEvent)
+
+    /** [AdsApi.destroyBanner]와 같다. */
+    public suspend fun destroy(slotId: String): Unit = ads.destroyBanner(slotId)
+
+    /** [AdsApi.destroyAllBanners]와 같다. */
+    public suspend fun destroyAll(): Unit = ads.destroyAllBanners()
+}
+
+/** [AdsApi.attachBanner]로 붙인 배너다. 호스트 UI 스레드에서 호출한다. */
 public class BannerHandle internal constructor(initial: BannerBounds) {
     internal val bounds = MutableStateFlow(initial)
     internal var job: Job? = null
@@ -160,9 +183,9 @@ public enum class BannerTone(internal val value: String) { BLACK_AND_WHITE("blac
 /** 배너 형태다. 공식 `attachBanner`의 `variant` 옵션으로 전달한다. */
 public enum class BannerVariant(internal val value: String) { CARD("card"), EXPANDED("expanded") }
 
-/** [TossAdsApi.attachBanner]로 붙인 배너의 slot 이벤트다. 공식 배너 콜백을 옮긴다. */
+/** [AdsApi.attachBanner]로 붙인 배너의 slot 이벤트다. 공식 배너 콜백을 옮긴다. */
 public sealed interface BannerEvent {
-    /** 배너 slot ID다. [TossAdsApi.destroy]에 넘긴다. */
+    /** 배너 slot ID다. [AdsApi.destroyBanner]에 넘긴다. */
     public val slotId: String
 
     /** 광고 그룹 ID다. */

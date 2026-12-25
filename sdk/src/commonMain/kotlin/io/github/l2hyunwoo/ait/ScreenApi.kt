@@ -2,7 +2,7 @@ package io.github.l2hyunwoo.ait
 
 import kotlinx.serialization.json.*
 
-/** 화면 닫기·켜 두기·캡처 방지·방향 API다. */
+/** 화면 닫기·켜 두기·캡처 방지·방향·밝기 API다. */
 public class ScreenApi internal constructor(private val client: AppsInTossClient) {
     /** 미니앱 화면을 닫는다. [Capability.CLOSE]가 필요하다. */
     public suspend fun close() {
@@ -23,6 +23,21 @@ public class ScreenApi internal constructor(private val client: AppsInTossClient
     /** 앱 전체의 화면 방향을 정한다. 화면을 떠날 때 되돌린다. [Capability.ORIENTATION]가 필요하다. */
     public suspend fun setOrientation(type: DeviceOrientation) {
         client.call("screenOrientation", buildJsonObject { put("type", type.name.lowercase()) })
+    }
+
+    /**
+     * 화면 밝기를 [brightness]로 바꾼다. 0.0이 가장 어둡고 1.0이 가장 밝다.
+     * 토스앱 Android·iOS 5.287.0 이상에서 쓸 수 있다. [Capability.SCREEN_BRIGHTNESS]가 필요하다.
+     */
+    public suspend fun setBrightness(brightness: Double) {
+        require(brightness in 0.0..1.0) { "brightness must be from 0.0 to 1.0" }
+        client.call("screenSetBrightness", buildJsonObject { put("brightness", brightness) })
+    }
+
+    /** 현재 화면 밝기(0.0~1.0)다. 토스앱 Android·iOS 5.287.0 이상에서 쓸 수 있다. [Capability.SCREEN_BRIGHTNESS]가 필요하다. */
+    public suspend fun getBrightness(): Double {
+        val result = client.call("screenGetBrightness")
+        return decode("screen brightness") { Json.parseToJsonElement(result).jsonPrimitive.also { require(!it.isString) }.double }
     }
 
     private fun flag(key: String, value: Boolean) = buildJsonObject { put(key, value) }

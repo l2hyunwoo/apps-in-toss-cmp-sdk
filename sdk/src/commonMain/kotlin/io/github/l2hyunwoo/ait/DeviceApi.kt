@@ -4,7 +4,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.*
 
-/** 햅틱·기기 정보·URL 열기·폴더블 디스플레이 API다. */
+/** 햅틱·기기 정보·URL 열기·폴더블 디스플레이·코드 스캐너·모션 센서 API다. */
 public class DeviceApi internal constructor(private val client: AppsInTossClient) {
     /** [Capability.HAPTIC]가 필요하다. */
     public suspend fun triggerHaptic(type: HapticType) {
@@ -45,6 +45,41 @@ public class DeviceApi internal constructor(private val client: AppsInTossClient
      * 토스앱 Android 5.283.0, iOS 5.282.0 이상에서 쓸 수 있다. [Capability.HINGE_STATE]가 필요하다.
      */
     public fun hingeStates(): Flow<HingeState> = client.stream("hingeStates").map { decode("hinge state") { it.hingeState() } }
+
+    /**
+     * QR 코드나 바코드를 읽는다. [source]가 [ScanSource.CAMERA]면 카메라로, [ScanSource.ALBUM]이면 앨범 이미지에서 읽는다.
+     * 한 번 호출하면 코드 하나를 반환하고 스캔 화면이 닫힌다.
+     * 토스앱 Android·iOS 5.287.0 이상에서 쓸 수 있다. [Capability.CODE_SCANNER]가 필요하다.
+     */
+    public suspend fun openScanner(source: ScanSource = ScanSource.CAMERA): ScanResult {
+        val result = client.call("openScanner", buildJsonObject { put("source", source.wire) })
+        return decode("scan result") {
+            val obj = Json.parseToJsonElement(result).jsonObject
+            val type = obj.getValue("type").jsonPrimitive.also { require(it.isString) }.content
+            ScanResult(obj.getValue("value").jsonPrimitive.also { require(it.isString) }.content, ScanCodeType.entries.decodeOr(ScanCodeType.UNKNOWN, type))
+        }
+    }
+
+    /**
+     * 자이로스코프 값(rad/s)을 [frequencyHz]마다 내보낸다. null이면 공식 기본값 10Hz를 쓴다.
+     * 수집하는 동안만 구독한다. 토스앱 Android·iOS 5.287.0 이상에서 쓸 수 있다. [Capability.GYROSCOPE]가 필요하다.
+     */
+    public fun gyroscope(frequencyHz: Int? = null): Flow<MotionReading> = motion("gyroscope", frequencyHz)
+
+    /**
+     * 중력 가속도 값(m/s²)을 [frequencyHz]마다 내보낸다. null이면 공식 기본값 10Hz를 쓴다.
+     * 수집하는 동안만 구독한다. 토스앱 Android·iOS 5.287.0 이상에서 쓸 수 있다. [Capability.GRAVITY]가 필요하다.
+     */
+    public fun gravity(frequencyHz: Int? = null): Flow<MotionReading> = motion("gravity", frequencyHz)
+
+    private fun motion(method: String, frequencyHz: Int?): Flow<MotionReading> {
+        require(frequencyHz == null || frequencyHz in 1..60) { "frequencyHz must be from 1 to 60" }
+        return client.stream(method, buildJsonObject { frequencyHz?.let { put("frequency", it) } }).map {
+            decode("$method reading") { MotionReading(it.number("x"), it.number("y"), it.number("z"), it.getValue("timestamp").jsonPrimitive.also { p -> require(!p.isString) }.double.toLong()) }
+        }
+    }
+
+    private fun JsonObject.number(key: String): Double = getValue(key).jsonPrimitive.also { require(!it.isString) }.double
 
     private fun JsonObject.hingeState(): HingeState {
         val angle = getValue("angle")
@@ -122,3 +157,54 @@ public enum class HingeStatus(internal val wire: String) {
     /** 완전히 펼쳐져 있다. */
     FULLY_OPEN("fullyOpen"),
 }
+
+/** [DeviceApi.openScanner]가 코드를 읽을 곳이다. */
+public enum class ScanSource(internal val wire: String) {
+    /** 카메라로 읽는다. */
+    CAMERA("camera"),
+
+    /** 앨범 이미지에서 읽는다. */
+    ALBUM("album"),
+}
+
+/** [DeviceApi.openScanner]의 결과다. */
+@ConsistentCopyVisibility
+public data class ScanResult internal constructor(
+    /** 코드에 담긴 문자열이다. */
+    val value: String,
+    /** 읽은 코드 형식이다. */
+    val type: ScanCodeType,
+)
+
+/** 스캐너가 읽은 코드 형식이다. */
+public enum class ScanCodeType {
+    QR_CODE,
+    DATA_MATRIX,
+    PDF_417,
+    AZTEC,
+    EAN_13,
+    EAN_8,
+    UPC_A,
+    UPC_E,
+    CODE_128,
+    CODE_39,
+    CODE_93,
+    ITF,
+    CODABAR,
+
+    /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 형식을 추가하면 받을 수 있다. */
+    UNKNOWN,
+}
+
+/** [DeviceApi.gyroscope]와 [DeviceApi.gravity]의 측정값이다. */
+@ConsistentCopyVisibility
+public data class MotionReading internal constructor(
+    /** x축 값이다. */
+    val x: Double,
+    /** y축 값이다. */
+    val y: Double,
+    /** z축 값이다. */
+    val z: Double,
+    /** 측정 시각(Unix 밀리초)이다. */
+    val timestamp: Long,
+)

@@ -25,6 +25,16 @@ public class EnvironmentApi internal constructor(private val client: AppsInTossC
     /** 앱을 연 scheme URL이다. 이후 이동은 반영하지 않는다. [Capability.ENVIRONMENT_INFO]가 필요하다. */
     public suspend fun initialURL(): String = value("initialURL")
 
+    /** 배포 ID와 콘솔에 등록한 브랜드 정보다. [Capability.APPS_IN_TOSS_GLOBALS]가 필요하다. */
+    public suspend fun getAppsInTossGlobals(): AppsInTossGlobals {
+        val result = client.call("appsInTossGlobals")
+        return decode("apps in toss globals") {
+            val obj = Json.parseToJsonElement(result).jsonObject
+            fun text(key: String) = obj.getValue(key).jsonPrimitive.also { require(it.isString) }.content
+            AppsInTossGlobals(text("deploymentId"), text("brandDisplayName"), text("brandIcon"), text("brandPrimaryColor"))
+        }
+    }
+
     /** [Capability.NETWORK_STATUS]가 필요하다. */
     public suspend fun getNetworkStatus(): NetworkStatus {
         val result = client.call("networkStatus")
@@ -126,3 +136,16 @@ public enum class AppUpdateDialogResult {
     /** 이 SDK가 모르는 공식 값이다. 공식 SDK가 새 값을 추가하면 받을 수 있다. */
     UNKNOWN,
 }
+
+/** [EnvironmentApi.getAppsInTossGlobals]의 결과다. */
+@ConsistentCopyVisibility
+public data class AppsInTossGlobals internal constructor(
+    /** 현재 배포 ID다. 개발 중에는 `local`이다. */
+    val deploymentId: String,
+    /** 콘솔에 등록한 브랜드 표시 이름이다. */
+    val brandDisplayName: String,
+    /** 브랜드 아이콘 URL이다. */
+    val brandIcon: String,
+    /** 브랜드 기본 색상이다. 예: `#3182F6`. */
+    val brandPrimaryColor: String,
+)

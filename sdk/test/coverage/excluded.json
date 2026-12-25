@@ -59,9 +59,6 @@
   "createEventBridge": {
     "excluded": "framework internal helper"
   },
-  "getAppsInTossGlobals": {
-    "excluded": "framework internal helper"
-  },
   "onVisibilityChangedByTransparentServiceWeb": {
     "excluded": "not in the official API reference (llms.txt /documentation/sdk, 2026-10-29)"
   }

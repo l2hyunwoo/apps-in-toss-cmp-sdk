@@ -4,7 +4,29 @@ Kotlin SDK(`io.github.l2hyunwoo:apps-in-toss-sdk`)와 생성 CLI(`create-ait-cmp
 
 ## 다음 릴리스
 
+### 추가
+
+- 공식 `@apps-in-toss/web-framework` 3.13.0을 반영했습니다.
+- `device.openScanner(source)`: QR 코드·바코드 스캔. 결과는 `ScanResult(value, type)`이고, 모르는 코드 형식은 `ScanCodeType.UNKNOWN`입니다.
+- `device.gyroscope(frequencyHz?)`, `device.gravity(frequencyHz?)`: `Flow<MotionReading>`. 주기는 1~60Hz이고 생략하면 공식 기본값 10Hz입니다.
+- `screen.setBrightness(brightness)`, `screen.getBrightness()`: 화면 밝기(0.0~1.0).
+- `environment.getAppsInTossGlobals()`: 배포 ID와 브랜드 정보.
+- `ads.initializeBanner()`, `ads.attachBanner()`, `ads.destroyBanner()`, `ads.destroyAllBanners()`: 공식 `Ads` 배너 API.
+- capability `CODE_SCANNER`, `GYROSCOPE`, `GRAVITY`, `SCREEN_BRIGHTNESS`, `APPS_IN_TOSS_GLOBALS`. 앞의 네 기능은 토스앱 Android·iOS 5.287.0 이상에서 쓸 수 있습니다.
+
+### deprecated
+
+- `ads.tossAds`: 공식 `TossAds`가 deprecated가 되었습니다. `AdsApi`의 배너 메서드를 씁니다. 동작은 같습니다.
+- `ads.admob`: 공식 `GoogleAdMob`이 deprecated가 되었습니다. 토스 광고와 AdMob을 함께 다루는 `ads.loadFullScreenAd()`, `ads.showFullScreenAd()`를 씁니다.
+
+### 변경
+
+- bridge가 공식 3.13의 `Ads`, `Environment` 경로를 먼저 쓰고, 이전 공식 버전에서는 기존 경로를 씁니다.
+
 ### 생성 CLI
+
+- 생성 프로젝트가 `@apps-in-toss/web-framework` 3.13.0을 씁니다.
+- 샘플 배너가 `ads.attachBanner()`를 씁니다.
 
 - 생성 프로젝트의 CI가 Gradle 플러그인을 먼저 내려받고, 네트워크 오류로 실패하면 최대 3번 시도합니다.
 

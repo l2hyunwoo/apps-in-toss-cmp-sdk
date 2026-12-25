@@ -7,7 +7,7 @@ import {checkCoverage, loadManifest, officialNames} from './coverage.mjs';
 const bridge = createBridge(base());
 const bridgeMethods = [...bridge.methods.calls, ...bridge.methods.streams];
 
-test('공식 3.12.1 export를 모두 분류한다', async () => {
+test('공식 3.13.0 export를 모두 분류한다', async () => {
   const manifest = await loadManifest();
   const names = officialNames(await import('@apps-in-toss/web-framework'));
   assert.deepEqual(checkCoverage(manifest, names, bridgeMethods), []);

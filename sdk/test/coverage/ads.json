@@ -1,4 +1,28 @@
 {
+  "Ads.attachBanner": {
+    "bridge": "bannerAttach",
+    "capability": "BANNER_AD"
+  },
+  "Ads.destroyAllBanners": {
+    "bridge": "bannerDestroyAll",
+    "capability": "BANNER_AD"
+  },
+  "Ads.destroyBanner": {
+    "bridge": "bannerDestroy",
+    "capability": "BANNER_AD"
+  },
+  "Ads.initializeBanner": {
+    "bridge": "bannerInitialize",
+    "capability": "BANNER_AD"
+  },
+  "Ads.loadFullScreenAd": {
+    "bridge": "loadFullScreenAd",
+    "capability": "FULL_SCREEN_AD"
+  },
+  "Ads.showFullScreenAd": {
+    "bridge": "showFullScreenAd",
+    "capability": "FULL_SCREEN_AD"
+  },
   "GoogleAdMob.isAppsInTossAdMobLoaded": {
     "bridge": "admobLoaded",
     "capability": "ADMOB"
@@ -12,30 +36,24 @@
     "capability": "ADMOB"
   },
   "TossAds.attach": {
-    "replaced": "TossAds.attachBanner"
+    "replaced": "Ads.attachBanner"
   },
   "TossAds.attachBanner": {
-    "bridge": "bannerAttach",
-    "capability": "BANNER_AD"
+    "replaced": "Ads.attachBanner"
   },
   "TossAds.destroy": {
-    "bridge": "bannerDestroy",
-    "capability": "BANNER_AD"
+    "replaced": "Ads.destroyBanner"
   },
   "TossAds.destroyAll": {
-    "bridge": "bannerDestroyAll",
-    "capability": "BANNER_AD"
+    "replaced": "Ads.destroyAllBanners"
   },
   "TossAds.initialize": {
-    "bridge": "bannerInitialize",
-    "capability": "BANNER_AD"
+    "replaced": "Ads.initializeBanner"
   },
   "loadFullScreenAd": {
-    "bridge": "loadFullScreenAd",
-    "capability": "FULL_SCREEN_AD"
+    "replaced": "Ads.loadFullScreenAd"
   },
   "showFullScreenAd": {
-    "bridge": "showFullScreenAd",
-    "capability": "FULL_SCREEN_AD"
+    "replaced": "Ads.showFullScreenAd"
   }
 }

@@ -73,4 +73,13 @@ class EnvironmentApiTest {
             assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException>(reply) { environment.openAppUpdateDialog() }.code)
         }
     }
+
+    @Test fun `전역 값은 네 필드를 읽는다`() = runTest {
+        val t = FakeTransport().apply { reply = """{"deploymentId":"local","brandDisplayName":"가위바위보","brandIcon":"https://static.toss.im/icon.png","brandPrimaryColor":"#3182F6"}""" }
+        val c = AppsInTossClient(t)
+        assertEquals(AppsInTossGlobals("local", "가위바위보", "https://static.toss.im/icon.png", "#3182F6"), c.environment.getAppsInTossGlobals())
+        assertEquals("appsInTossGlobals" to "{}", t.calls.last())
+        t.reply = """{"deploymentId":"local"}"""
+        assertEquals(ErrorCode.INVALID_RESPONSE, assertFailsWith<AppsInTossException> { c.environment.getAppsInTossGlobals() }.code)
+    }
 }
