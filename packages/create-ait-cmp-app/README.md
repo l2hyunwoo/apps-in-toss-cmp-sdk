@@ -10,7 +10,13 @@
 
 ## 사용
 
-Node 24 이상과 Corepack이 필요합니다.
+Node 24 이상과 Corepack이 필요합니다. Node 25부터는 Corepack이 포함되지 않으므로 먼저 설치합니다.
+
+```sh
+npm install -g corepack
+```
+
+Corepack을 켜고 프로젝트를 만듭니다.
 
 ```sh
 corepack enable
