@@ -115,7 +115,13 @@ await writeFile(join(dest,'docs/development.md'),`# 개발 가이드
 
 ## 환경 준비
 
-Node 24 이상·Corepack·JDK 17이 필요합니다. \`packageManager\`에 지정한 Yarn 4를 사용합니다. 프로젝트 루트에서 실행합니다.
+Node 24 이상·Corepack·JDK 17이 필요합니다. \`packageManager\`에 지정한 Yarn 4를 사용합니다. Node 25부터는 Corepack이 포함되지 않으므로 먼저 설치합니다.
+
+\`\`\`sh
+npm install -g corepack
+\`\`\`
+
+프로젝트 루트에서 실행합니다.
 
 \`\`\`sh
 corepack enable
