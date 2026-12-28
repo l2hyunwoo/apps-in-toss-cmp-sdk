@@ -14,11 +14,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.insert
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.node.DrawModifierNode
@@ -168,6 +170,7 @@ fun TextAction(
         fontWeight = if (strong) FontWeight.SemiBold else FontWeight.Normal,
     ),
     modifier
+        .clip(RoundedCornerShape(12.dp))
         .clickable(role = Role.Button, onClick = onClick)
         .heightIn(min = 48.dp)
         .widthIn(min = 48.dp)
@@ -221,12 +224,19 @@ private const val WORD_JOINER = "\u2060"
 /** 입력칸에서 보이는 글에만 이음표를 넣는다. 저장되는 글은 그대로다. */
 internal val KeepWords = OutputTransformation {
     val text = asCharSequence().toString()
+    if (text.length > KEEP_WORDS_LIMIT) return@OutputTransformation
     for (index in text.lastIndex downTo 1) if (joinsWord(text, index)) insert(index, WORD_JOINER)
 }
 
-private fun String.keepWords() = buildString {
-    this@keepWords.forEachIndexed { index, char ->
-        if (index > 0 && joinsWord(this@keepWords, index)) append(WORD_JOINER)
-        append(char)
+/** 이음표를 넣는 시간은 글 길이의 제곱으로 는다. 이보다 긴 글은 글자 단위로 줄을 바꿔 입력이 느려지지 않게 한다. */
+private const val KEEP_WORDS_LIMIT = 2000
+
+private fun String.keepWords(): String {
+    if (length > KEEP_WORDS_LIMIT) return this
+    return buildString {
+        this@keepWords.forEachIndexed { index, char ->
+            if (index > 0 && joinsWord(this@keepWords, index)) append(WORD_JOINER)
+            append(char)
+        }
     }
 }

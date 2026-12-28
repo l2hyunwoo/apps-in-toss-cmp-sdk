@@ -42,9 +42,12 @@ class NotesState(
 
     val open: Note? get() = notes?.run { find { it.id == navigation.openId } ?: firstOrNull() }
 
-    private var saved: Pair<List<Note>, String?>? = null
+    private var saved: List<Note>? = null
+    private var savedOpenId: String? = null
     private var previousId: String? = null
-    private var saveFailed = false
+
+    var saveFailed by mutableStateOf(false)
+        private set
 
     /** 메모를 열자마자 키보드를 올릴지 */
     var writeOnOpen = false
@@ -54,9 +57,14 @@ class NotesState(
         if (notes != null) return
         try {
             val loaded = store.load()
-            if (navigation.openId == null) navigation.openId = store.loadOpenId()
+            savedOpenId = store.loadOpenId()
+            // 저장되지 않은 새 메모를 열어 둔 채 화면이 다시 만들어지면 목록부터 보인다.
+            if (loaded.none { it.id == navigation.openId }) {
+                navigation.openId = savedOpenId
+                navigation.expanded = false
+            }
             notes = loaded
-            saved = loaded to navigation.openId
+            saved = loaded
             notice = null
         } catch (e: CancellationException) {
             throw e
@@ -66,11 +74,16 @@ class NotesState(
     }
 
     fun save() {
-        val current = (notes ?: return) to navigation.openId
-        if (current == saved) return
+        val current = notes ?: return
         try {
-            store.save(current.first, current.second)
-            saved = current
+            if (current != saved) {
+                notes = current.filter { it.isBlank } + store.save(current)
+                saved = notes
+            }
+            if (navigation.openId != savedOpenId) {
+                store.saveOpenId(navigation.openId)
+                savedOpenId = navigation.openId
+            }
             if (saveFailed) notice = null
             saveFailed = false
         } catch (_: Exception) {
@@ -95,7 +108,9 @@ class NotesState(
         finish()
         val current = notes ?: return
         previousId = open?.id
-        val note = Note(((current.maxOfOrNull { it.id.toLongOrNull() ?: 0 } ?: 0) + 1).toString(), "", "", currentTimeMillis())
+        // 여러 창에서 만들어도 겹치지 않게 시각을 id로 쓴다.
+        val now = currentTimeMillis()
+        val note = Note(now.toString(), "", "", now)
         notes = listOf(note) + current
         navigation.openId = note.id
         if (!saveFailed) notice = null
@@ -106,7 +121,7 @@ class NotesState(
         notes = notes?.map { if (it.id == note.id) note else it }
     }
 
-    /** 다 쓴 메모를 저장한다. 아무것도 쓰지 않은 새 메모는 남기지 않는다. */
+    /** 다 쓴 메모를 저장한다. 제목과 본문이 모두 빈 메모는 남기지 않는다. */
     fun finish() {
         val blank = notes?.filter { it.isBlank }.orEmpty()
         if (blank.isNotEmpty()) {
@@ -118,8 +133,9 @@ class NotesState(
 
     fun delete(note: Note) {
         val current = notes ?: return
-        val index = current.indexOf(note)
-        notes = current - note
+        val index = current.indexOfFirst { it.id == note.id }
+        if (index < 0) return
+        notes = current.filter { it.id != note.id }
         navigation.openId = notes?.run { getOrNull(index) ?: lastOrNull() }?.id
         navigation.expanded = false
         save()

@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # main 푸시는 실행 중인 전체 검사를 끝내고, 대기 중인 최신 실행이 그 뒤 병합을 함께 검사한다.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   javascript:

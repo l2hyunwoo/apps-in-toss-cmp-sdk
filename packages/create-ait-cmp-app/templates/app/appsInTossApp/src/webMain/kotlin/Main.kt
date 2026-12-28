@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import io.github.l2hyunwoo.ait.*
 import __PACKAGE_NAME__.*
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 fun main() {
@@ -20,6 +21,7 @@ fun main() {
         val navigation = remember { ServiceNavigation() }
         val storage = remember { BrowserDraftStorage() }
         var status by remember { mutableStateOf<String?>(null) }
+        var login by remember { mutableStateOf("토스로 로그인") }
         var insets by remember { mutableStateOf(SafeAreaInsets.Zero) }
         DisposableEffect(client) { onDispose { client.close() } }
         LaunchedEffect(client) {
@@ -38,6 +40,10 @@ fun main() {
                     status = "호스트 이벤트를 연결하지 못했어요."
                 }
             }
+        }
+        LaunchedEffect(status) {
+            delay(5_000)
+            status = null
         }
         ServiceApp(
             navigation = navigation,
@@ -60,7 +66,23 @@ fun main() {
                     }
                 }
             },
-            headerAction = { if (client.supports(Capability.TOSS_LOGIN)) LoginButton(client) },
+            headerAction = {
+                if (client.supports(Capability.TOSS_LOGIN)) {
+                    TextAction(login, {
+                        scope.launch {
+                            login = try {
+                                // 받은 인가 코드는 서비스 서버에서 토큰으로 바꿔야 로그인이 끝난다.
+                                client.auth.login()
+                                "로그인했어요"
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (e: AppsInTossException) {
+                                "로그인하지 못했어요: ${e.code}"
+                            }
+                        }
+                    }, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, small = true)
+                }
+            },
             hostContent = {
                 // mock 호스트는 광고 그룹 ID 없이도 자리표시 배너를 그린다.
                 val bannerAdGroupId = BANNER_AD_GROUP_ID.ifEmpty { if (client.host == RuntimeHost.MOCK) "mock-banner" else "" }
@@ -70,25 +92,6 @@ fun main() {
             },
         )
     }
-}
-
-@Composable
-private fun LoginButton(client: AppsInTossClient) {
-    val scope = rememberCoroutineScope()
-    var label by remember { mutableStateOf("토스로 로그인") }
-    TextAction(label, {
-        scope.launch {
-            label = try {
-                // 받은 인가 코드는 서비스 서버에서 토큰으로 바꿔야 로그인이 끝난다.
-                client.auth.login()
-                "로그인했어요"
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: AppsInTossException) {
-                "로그인하지 못했어요: ${e.code}"
-            }
-        }
-    }, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, small = true)
 }
 
 // 앱인토스 콘솔에서 만든 배너 광고 그룹 ID를 넣으면 토스앱에서도 배너를 붙인다.

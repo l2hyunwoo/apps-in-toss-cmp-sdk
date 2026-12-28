@@ -154,7 +154,7 @@ private fun NoteEditor(
             val lines = changed.title.split('\n', limit = 2)
             if (lines.size == 1) return@collect state.change(changed)
             title.setTextAndPlaceCursorAtEnd(lines[0])
-            body.edit { insert(0, lines[1]) }
+            body.edit { insert(0, if (length > 0 && lines[1].isNotEmpty()) lines[1] + "\n" else lines[1]) }
             bodyFocus.requestFocus()
         }
     }

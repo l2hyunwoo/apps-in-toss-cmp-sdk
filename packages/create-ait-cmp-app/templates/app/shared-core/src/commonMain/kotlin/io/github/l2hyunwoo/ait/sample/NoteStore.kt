@@ -8,18 +8,36 @@ class NoteStore(
     private val repository: NotesRepository,
     private val storage: DraftStorage,
 ) {
-    suspend fun load(): List<Note> = storage.read(NOTES_KEY)?.let(::parseNotes)
-        // 메모마다 본문만 따로 저장하던 버전의 글을 이어받는다.
-        ?: repository.list().map { note -> storage.read(note.id)?.let { note.copy(body = it) } ?: note }
+    /** 이 창이 마지막으로 읽거나 쓴 목록. 다른 창에서 바뀐 메모를 가려내는 기준이다. */
+    private var base = emptyMap<String, Note>()
+
+    suspend fun load(): List<Note> {
+        val notes = stored()
+            // 메모마다 본문만 따로 저장하던 버전의 글을 이어받는다.
+            ?: repository.list().map { note -> storage.read(note.id)?.let { note.copy(body = it) } ?: note }
+        base = notes.associateBy { it.id }
+        return notes
+    }
+
+    /** 빈 메모를 빼고 저장한다. 다른 창에서 더하거나 고치거나 지운 메모를 합친 목록을 돌려준다. */
+    fun save(notes: List<Note>): List<Note> {
+        val mine = notes.filterNot { it.isBlank }
+        val stored = stored()?.associateBy { it.id }
+        val merged = if (stored == null) {
+            mine
+        } else {
+            val added = stored.values.filter { it.id !in base && notes.none { note -> note.id == it.id } }
+            added + mine.mapNotNull { if (it == base[it.id]) stored[it.id] else it }
+        }
+        storage.write(NOTES_KEY, encodeNotes(merged))
+        base = merged.associateBy { it.id }
+        return merged
+    }
 
     /** 마지막에 펼쳐 둔 메모 */
     fun loadOpenId(): String? = storage.read(OPEN_KEY)
 
-    fun save(
-        notes: List<Note>,
-        openId: String? = null,
-    ) {
-        storage.write(NOTES_KEY, encodeNotes(notes.filterNot { it.isBlank }))
-        storage.write(OPEN_KEY, openId.orEmpty())
-    }
+    fun saveOpenId(id: String?) = storage.write(OPEN_KEY, id.orEmpty())
+
+    private fun stored(): List<Note>? = storage.read(NOTES_KEY)?.let(::parseNotes)
 }

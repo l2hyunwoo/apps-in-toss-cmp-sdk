@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.conflate
 
 /**
  * 메모 앱. 마지막에 연 메모를 위에 펼쳐 두고 나머지를 아래 목록에 둔다.
@@ -31,10 +32,14 @@ fun ServiceApp(
     val state = remember(repository, storage, navigation) { NotesState(NoteStore(repository, storage), navigation) }
     var attempt by remember { mutableIntStateOf(0) }
     LaunchedEffect(state, attempt) { state.load(onRetry = { attempt++ }) }
-    LaunchedEffect(state.notes, navigation.openId) {
-        delay(400)
-        state.save()
+    // 쉬지 않고 써도 0.4초마다 저장한다.
+    LaunchedEffect(state) {
+        snapshotFlow { state.notes to navigation.openId }.conflate().collect {
+            state.save()
+            delay(400)
+        }
     }
+    DisposableEffect(state) { onDispose { state.save() } }
     LaunchedEffect(navigation.expanded) { if (!navigation.expanded) state.finish() }
 
     ServiceTheme(darkTheme, reduceMotion) {

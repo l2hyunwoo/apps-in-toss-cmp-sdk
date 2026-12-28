@@ -59,7 +59,7 @@ internal fun NotesScreen(
             previewHeight = leadHeight,
             onShare = onShare,
             insets = insets.only(WindowInsetsSides.Bottom),
-            notice = hostNotice,
+            notice = if (state.saveFailed) state.notice?.text else hostNotice,
             modifier = if (wide) Modifier.padding(start = ListWidth) else Modifier,
         )
         val travel = constraints.maxHeight - with(LocalDensity.current) { leadHeight.roundToPx() }
@@ -125,7 +125,7 @@ private fun Panel(
                     }, modifier = Modifier.animateItem(fadeInSpec = settle(), placementSpec = settle(), fadeOutSpec = settle()))
                 }
             }
-            val fade = remember(background) { Brush.verticalGradient(0f to background.copy(alpha = 0f), .55f to background) }
+            val fade = remember(background) { Brush.verticalGradient(0f to background.copy(alpha = 0f), .38f to background) }
             Box(
                 Modifier
                     .align(Alignment.BottomCenter)
