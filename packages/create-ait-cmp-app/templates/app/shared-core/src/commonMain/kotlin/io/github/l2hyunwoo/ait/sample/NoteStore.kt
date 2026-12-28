@@ -19,18 +19,18 @@ class NoteStore(
         return notes
     }
 
-    /** 빈 메모를 빼고 저장한다. 다른 창에서 더하거나 고치거나 지운 메모를 합친 목록을 돌려준다. */
+    /** 빈 메모를 빼고 저장한다. 다른 창에서 더하거나 고치거나 지운 메모를 합친 목록을 돌려준다. 빈 메모도 제자리에 남긴다. */
     fun save(notes: List<Note>): List<Note> {
-        val mine = notes.filterNot { it.isBlank }
         val stored = stored()?.associateBy { it.id }
         val merged = if (stored == null) {
-            mine
+            notes
         } else {
             val added = stored.values.filter { it.id !in base && notes.none { note -> note.id == it.id } }
-            added + mine.mapNotNull { if (it == base[it.id]) stored[it.id] else it }
+            added + notes.mapNotNull { if (it == base[it.id]) stored[it.id] else it }
         }
-        storage.write(NOTES_KEY, encodeNotes(merged))
-        base = merged.associateBy { it.id }
+        val written = merged.filterNot { it.isBlank }
+        storage.write(NOTES_KEY, encodeNotes(written))
+        base = written.associateBy { it.id }
         return merged
     }
 
@@ -39,5 +39,5 @@ class NoteStore(
 
     fun saveOpenId(id: String?) = storage.write(OPEN_KEY, id.orEmpty())
 
-    private fun stored(): List<Note>? = storage.read(NOTES_KEY)?.let(::parseNotes)
+    private fun stored(): List<Note>? = storage.read(NOTES_KEY)?.let(::parseNotes)?.distinctBy { it.id }
 }

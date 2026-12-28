@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.input.OutputTransformation
-import androidx.compose.foundation.text.input.insert
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -26,9 +24,6 @@ import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.text
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -144,12 +139,10 @@ fun Label(
     modifier: Modifier = Modifier,
     color: Color = ServiceTheme.colors.ink,
     maxLines: Int = Int.MAX_VALUE,
-    keepWords: Boolean = false,
     onLayout: (TextLayoutResult) -> Unit = {},
 ) = BasicText(
-    if (keepWords) text.keepWords() else text,
-    // 이음표가 든 글 대신 원래 글을 화면 낭독기에 알린다.
-    if (keepWords) modifier.semantics { this.text = AnnotatedString(text) } else modifier,
+    text,
+    modifier,
     style.copy(color = color),
     onTextLayout = onLayout,
     maxLines = maxLines,
@@ -204,39 +197,6 @@ private data class PressShade(
         override fun ContentDrawScope.draw() {
             drawContent()
             if (pressed) drawRect(color.copy(alpha = .06f))
-        }
-    }
-}
-
-/** 한글은 낱말 가운데서도 줄이 바뀌므로, 보이지 않는 이음표를 넣어 낱말 단위로만 바뀌게 한다. */
-private fun joinsWord(
-    text: CharSequence,
-    index: Int,
-): Boolean {
-    val (before, after) = text[index - 1] to text[index]
-    return !before.isWhitespace() && !after.isWhitespace() && (before.isHangul() || after.isHangul())
-}
-
-private fun Char.isHangul() = this in '가'..'힣' || this in 'ㄱ'..'ㅣ'
-
-private const val WORD_JOINER = "\u2060"
-
-/** 입력칸에서 보이는 글에만 이음표를 넣는다. 저장되는 글은 그대로다. */
-internal val KeepWords = OutputTransformation {
-    val text = asCharSequence().toString()
-    if (text.length > KEEP_WORDS_LIMIT) return@OutputTransformation
-    for (index in text.lastIndex downTo 1) if (joinsWord(text, index)) insert(index, WORD_JOINER)
-}
-
-/** 이음표를 넣는 시간은 글 길이의 제곱으로 는다. 이보다 긴 글은 글자 단위로 줄을 바꿔 입력이 느려지지 않게 한다. */
-private const val KEEP_WORDS_LIMIT = 2000
-
-private fun String.keepWords(): String {
-    if (length > KEEP_WORDS_LIMIT) return this
-    return buildString {
-        this@keepWords.forEachIndexed { index, char ->
-            if (index > 0 && joinsWord(this@keepWords, index)) append(WORD_JOINER)
-            append(char)
         }
     }
 }

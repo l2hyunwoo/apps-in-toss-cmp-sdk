@@ -16,4 +16,10 @@ JDK 17과 Android SDK 37.1을 준비하고 프로젝트 루트에서 빌드합�
 ./gradlew :androidApp:assembleDebug
 ```
 
+한글 조합이 끊기지 않는지는 기기나 에뮬레이터를 연결하고 확인합니다.
+
+```sh
+./gradlew :androidApp:connectedDebugAndroidTest
+```
+
 Android Studio에서 프로젝트 루트를 열고 Android 7.0(API 24) 이상 기기에 실행합니다. 시작점은 [MainActivity](src/main/kotlin/io/github/l2hyunwoo/ait/sample/android/MainActivity.kt)입니다.

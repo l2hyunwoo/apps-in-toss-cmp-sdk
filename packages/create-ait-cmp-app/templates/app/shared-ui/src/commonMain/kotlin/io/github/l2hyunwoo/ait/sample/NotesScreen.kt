@@ -125,7 +125,7 @@ private fun Panel(
                     }, modifier = Modifier.animateItem(fadeInSpec = settle(), placementSpec = settle(), fadeOutSpec = settle()))
                 }
             }
-            val fade = remember(background) { Brush.verticalGradient(0f to background.copy(alpha = 0f), .38f to background) }
+            val fade = remember(background) { Brush.verticalGradient(0f to background.copy(alpha = 0f), .28f to background) }
             Box(
                 Modifier
                     .align(Alignment.BottomCenter)
