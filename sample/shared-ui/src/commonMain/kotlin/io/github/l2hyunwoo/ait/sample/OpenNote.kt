@@ -90,7 +90,7 @@ private val Page = Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(horizon
 
 @Composable
 private fun EmptyNote(onCreate: () -> Unit) = Box(Modifier.fillMaxSize().clickable(null, null, onClick = onCreate).padding(24.dp)) {
-    Label("첫 메모를 적어 보세요", ServiceTheme.type.title, color = ServiceTheme.colors.softInk, keepWords = true)
+    Label("첫 메모를 적어 보세요", ServiceTheme.type.title, color = ServiceTheme.colors.softInk)
 }
 
 @Composable
@@ -112,11 +112,11 @@ private fun NotePreview(
             .padding(top = 24.dp, bottom = 8.dp),
     ) {
         if (note.title.isNotBlank()) {
-            Label(note.title, type.title, Modifier.padding(bottom = 10.dp).semantics { heading() }, maxLines = 2, keepWords = true)
+            Label(note.title, type.title, Modifier.padding(bottom = 10.dp).semantics { heading() }, maxLines = 2)
         }
         BoxWithConstraints(Modifier.weight(1f)) {
             val lines = with(LocalDensity.current) { (maxHeight / type.body.lineHeight.toDp()).toInt() }
-            if (lines > 0) Label(note.body, type.body, maxLines = lines, keepWords = true, onLayout = { cut = it.hasVisualOverflow })
+            if (lines > 0) Label(note.body, type.body, maxLines = lines, onLayout = { cut = it.hasVisualOverflow })
         }
     }
 }
@@ -154,7 +154,7 @@ private fun NoteEditor(
             val lines = changed.title.split('\n', limit = 2)
             if (lines.size == 1) return@collect state.change(changed)
             title.setTextAndPlaceCursorAtEnd(lines[0])
-            body.edit { insert(0, lines[1]) }
+            body.edit { insert(0, if (length > 0 && lines[1].isNotEmpty()) lines[1] + "\n" else lines[1]) }
             bodyFocus.requestFocus()
         }
     }
@@ -221,7 +221,6 @@ private fun Field(
 ) = BasicTextField(
     state,
     modifier.fillMaxWidth().semantics { contentDescription = name },
-    outputTransformation = KeepWords,
     textStyle = style.copy(color = ServiceTheme.colors.ink),
     keyboardOptions = KeyboardOptions(imeAction = imeAction),
     onKeyboardAction = onImeAction,
