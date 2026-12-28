@@ -2,6 +2,12 @@
 
 Kotlin SDK(`io.github.l2hyunwoo:apps-in-toss-sdk`)와 생성 CLI(`create-ait-cmp-app`)는 같은 버전으로 배포합니다. 코드를 바꿔야 하는 변경은 [이전 가이드](docs/MIGRATION.md)에 있습니다.
 
+## 다음 릴리스
+
+### 수정
+
+- 생성 CLI로 만든 iPhone 앱이 켜진 뒤 몇 초 만에 종료되던 문제를 고쳤습니다. 1.0.0과 그 이전 템플릿에는 Compose가 요구하는 `CADisableMinimumFrameDurationOnPhone` 항목이 `Info.plist`에 없었습니다. 앱인토스 앱과 Android 앱, 웹은 이 문제와 관계없습니다.
+
 ## 1.0.0
 
 첫 정식 버전입니다. Kotlin SDK의 공개 API는 1.0.0-beta05와 같고, 기존 코드는 바꾸지 않아도 됩니다. 이 버전부터 [Semantic Versioning](https://semver.org/lang/ko/)을 따르며, 1.x 안에서는 공개 API를 제거하지 않습니다. 자세한 약속은 [호환성 정책](README.md#호환성-정책)에 있습니다.
