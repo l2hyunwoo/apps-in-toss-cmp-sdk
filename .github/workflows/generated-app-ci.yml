@@ -71,6 +71,14 @@ jobs:
           test -f "$APP_DIR/.github/workflows/ci.yml"
           test ! -d "$APP_DIR/_github"
           cmp packages/create-ait-cmp-app/templates/app/_github/workflows/ci.yml "$APP_DIR/.github/workflows/ci.yml"
+      - name: 생성 앱 iOS Info.plist 확인
+        # 이 항목이 없으면 Compose가 iPhone 앱을 켠 뒤 몇 초 만에 종료한다. 빌드로는 드러나지 않는다.
+        if: contains(matrix.targets, 'ios')
+        working-directory: ${{ env.APP_DIR }}/iosApp
+        run: |
+          python3 -c 'import plistlib; assert plistlib.load(open("Info.plist", "rb"))["CADisableMinimumFrameDurationOnPhone"] is True'
+          # Debug와 Release가 모두 이 파일을 써야 한다.
+          test "$(grep -c 'INFOPLIST_FILE = Info.plist;' ServiceSample.xcodeproj/project.pbxproj)" = 2
       - name: 생성 앱 JS·TS 린트
         working-directory: ${{ env.APP_DIR }}
         run: yarn lint:js
