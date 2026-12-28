@@ -46,18 +46,19 @@ tasks.matching { it.name == "unpackSkikoRuntimeForJs" || it.name == "unpackSkiko
 2. 같은 모듈에 `webpack.config.d/global-this.js`를 만듭니다.
 
 ```js
+/* global config */
 config.output.environment = { ...config.output.environment, globalThis: true };
 ```
 
 3. `.ait`를 다시 만듭니다. 생성 프로젝트에서는 `yarn build`를 실행합니다.
 
-4. 결과를 검사합니다. 이 저장소의 [`scripts/check-ait.mjs`](../scripts/check-ait.mjs)를 프로젝트의 `scripts/`에 복사하고 실행합니다. 생성 프로젝트에는 필요한 패키지가 이미 있습니다. 직접 SDK를 넣은 프로젝트에는 `typescript`를 설치합니다.
+4. 결과를 검사합니다. 이 저장소의 [`scripts/check-ait.mjs`](../scripts/check-ait.mjs)를 프로젝트의 `scripts/`에 복사하고 실행합니다. 생성 프로젝트에는 필요한 패키지가 이미 있습니다. 직접 SDK를 넣은 프로젝트에는 `npm install -D typescript@6.0.3`으로 설치합니다. TypeScript 7에는 이 스크립트가 쓰는 API가 없습니다.
 
 ```sh
 node scripts/check-ait.mjs <appName>.ait
 ```
 
-`No dynamic code execution`이 나오면 JS에는 문자열을 실행하는 코드가 없습니다. 앱에 넣은 다른 라이브러리가 `eval`을 쓰면 파일 이름과 위치가 나옵니다.
+`No dynamic code execution`이 나오면 `eval`과 `new Function`처럼 문자열을 실행하는 알려진 형태가 JS에 없다는 뜻입니다. `Function`을 다른 변수에 담아 부르는 것 같은 우회 형태는 찾지 못합니다. 앱에 넣은 다른 라이브러리가 `eval`을 쓰면 파일 이름과 위치가 나옵니다.
 
 `skiko.wasm`에는 `child.eval(...)` 같은 문자열이 남습니다. Skia의 셰이더 언어(SkSL)가 쓰는 함수 이름이며 JavaScript로 실행되지 않습니다. 심사가 이 문자열을 어떻게 다루는지는 확인하지 못했습니다.
 

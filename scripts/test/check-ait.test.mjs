@@ -57,5 +57,7 @@ test('.ait 안의 JS와 HTML 인라인 스크립트를 파일 이름과 함께 �
   assert.deepEqual(found.blocked.map(item => item.file).sort(), ['web/a.mjs', 'web/index.html']);
   assert.equal(found.files, 2);
   assert.deepEqual((await write({ 'web/a.js': 'run()' })).blocked, []);
+  const html = '<script type="application/ld+json">{"a": 1}</script><script type="module">eval(x)</script><script type=text/javascript>eval(y)</script>';
+  assert.equal((await write({ 'web/index.html': html })).blocked.length, 2);
   await assert.rejects(write({ 'web/a.txt': 'eval(x)' }), /No JavaScript/);
 });

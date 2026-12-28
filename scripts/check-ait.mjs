@@ -66,7 +66,10 @@ export function findDynamicCode(source, name = 'script.js') {
 function scripts(name, content) {
   if (['.js', '.mjs', '.cjs'].includes(extname(name))) return [content];
   if (extname(name) !== '.html') return [];
-  return [...content.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map(match => match[1]);
+  // type이 ld+json이나 importmap인 스크립트는 실행되지 않는 데이터다.
+  return [...content.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
+    .filter(([, attributes]) => /^(?:|module|(?:text|application)\/(?:x-)?(?:java|ecma)script)$/i.test(attributes.match(/\btype\s*=\s*["']?([^"'\s]*)/i)?.[1] ?? ''))
+    .map(match => match[2]);
 }
 
 export async function checkAit(path) {
