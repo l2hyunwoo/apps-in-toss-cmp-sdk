@@ -169,7 +169,7 @@ fun ShareButton(client: AppsInTossClient) {
 | `UNSUPPORTED` | 앱인토스 밖에서 호출했거나, 토스앱 버전이 그 기능을 지원하지 않음 |
 | `PERMISSION_DENIED` | 토스앱이 권한 거부를 알림 |
 | `USER_CANCELLED` | 토스앱이 사용자 취소를 알림 |
-| `TIMEOUT` | 60초 안에 응답이 오지 않음. PDF 뷰어, 알림 동의, 광고 로드, 인앱 결제 주문에는 제한 시간이 없음 |
+| `TIMEOUT` | 제한 시간(기본 60초) 안에 응답이 오지 않음. PDF 뷰어, 알림 동의, 광고 로드, 인앱 결제 주문에는 제한 시간이 없음 |
 | `HOST_UNAVAILABLE` | 클라이언트를 닫았거나 토스앱과 연결할 수 없음 |
 | `INVALID_RESPONSE` | 응답이나 이벤트를 해석하지 못함 |
 | `IN_PROGRESS` | 로그인하는 중에 로그인을 또 요청함 |
@@ -290,9 +290,9 @@ fun ShareButton(client: AppsInTossClient) {
 
 ### 호출 방식
 
-- **결과가 한 번 오는 API는 `suspend` 함수입니다.** 사용자가 닫을 때까지 끝나지 않는 `file.openPDFViewer`와 `notification.requestAgreement`, 광고 로드도 마찬가지입니다. 알림 동의와 광고 로드는 코루틴을 취소하면 공식 SDK의 정리 함수도 호출합니다. 나머지는 취소한 뒤에 온 결과를 버리기만 합니다.
+- **결과가 한 번 오는 API는 `suspend` 함수입니다.** 사용자가 닫을 때까지 끝나지 않는 `file.openPDFViewer`와 `notification.requestAgreement`, 광고 로드도 마찬가지입니다. 알림 동의와 광고 로드, 인앱 결제 주문은 코루틴을 취소하면 공식 SDK의 정리 함수도 호출합니다. 나머지는 취소한 뒤에 온 결과를 버리기만 합니다.
 - **이벤트가 여러 번 오는 API는 cold `Flow`입니다.** `client.events`, `location.subscribeLocation`, `device.hingeStates` 등이 그렇습니다. 수집을 취소하면 구독도 해제됩니다. `ads.showFullScreenAd`는 광고가 닫히거나 표시에 실패하면 스스로 끝납니다.
-- **권한이 필요한 API는 `PermissionResult`를 반환합니다.** `media`, `contacts`, `location`, `clipboard`에서 `Granted`나 `Denied`를 받습니다. 권한이 이미 거부된 상태라면 공식 함수를 호출하지 않습니다.
+- **권한이 필요한 API는 `PermissionResult`를 반환합니다.** `media`, `contacts`, `location`, `clipboard`에서 `Granted`나 `Denied`를 받습니다. 권한이 이미 거부된 상태라면 공식 함수를 호출하지 않습니다. `media.getAlbumItems`만 예외로, 공식 함수를 호출한 뒤 거부된 것을 확인하면 `Denied`를 반환합니다.
 - **`when`에는 모르는 값도 넣으세요.** 공식 SDK가 더 새 버전이면 enum의 `UNKNOWN`이나 `GameProfile.Unknown`을 받을 수 있습니다. minor 버전에서 enum 값이나 `sealed` 하위 타입이 늘기도 하므로 `else`가 없는 `when`은 버전을 올린 뒤 컴파일 오류가 날 수 있습니다. 새로 생긴 값은 CHANGELOG에 적습니다.
 - **이미지와 파일은 base64 문자열입니다.** 공식 SDK가 준 값을 그대로 전달합니다.
 - **배너 광고는 Compose 화면 위에 놓이는 HTML 요소입니다.** `ads.attachBanner`에 CSS px로 위치를 넘기고, 화면이 움직이면 반환된 `BannerHandle`의 `updateBounds()`로 옮깁니다. 다 쓰면 `destroy()`로 없애세요. 요소에는 `data-ait-banner` 속성이 붙습니다.
@@ -305,7 +305,7 @@ SDK의 JVM 타깃은 계약 테스트용이라 JVM에서 앱인토스 기능이 
 
 ### 넣지 않은 공식 API
 
-공식 SDK에서 deprecated가 된 API와 호환용 별칭은 대신 쓸 API로만 제공합니다. 전부터 있던 `ads.admob`과 `ads.tossAds`만 deprecated로 표시해 남겨 두었습니다. 공식 레퍼런스에 없는 `partner`, `tdsEvent`, `Viral`, `Promotion.openContactsInvite`, `onVisibilityChangedByTransparentServiceWeb`, `TossPay.checkoutPayment`, `TossPay.requestTossPayPaysBilling`도 없습니다. 공식 API를 어떻게 나눴는지는 [커버리지 매니페스트](test/coverage)에서 모두 볼 수 있습니다.
+공식 SDK에서 deprecated가 된 API와 호환용 별칭은 넣지 않았으니 대신 쓰라고 안내하는 API를 쓰세요. 전부터 있던 `ads.admob`과 `ads.tossAds`만 deprecated로 표시해 남겨 두었습니다. 공식 레퍼런스에 없는 `partner`, `tdsEvent`, `Viral`, `Promotion.openContactsInvite`, `onVisibilityChangedByTransparentServiceWeb`, `TossPay.checkoutPayment`, `TossPay.requestTossPayPaysBilling`도 없습니다. 공식 API를 어떻게 나눴는지는 [커버리지 매니페스트](test/coverage)에서 모두 볼 수 있습니다.
 
 ## 버전 올리기
 
