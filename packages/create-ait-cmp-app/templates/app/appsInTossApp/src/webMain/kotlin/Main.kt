@@ -73,7 +73,7 @@ fun main() {
                             login = try {
                                 // 받은 인가 코드는 서비스 서버에서 토큰으로 바꿔야 로그인이 끝난다.
                                 client.auth.login()
-                                "로그인했어요"
+                                "인가 코드를 받았어요"
                             } catch (e: CancellationException) {
                                 throw e
                             } catch (e: AppsInTossException) {

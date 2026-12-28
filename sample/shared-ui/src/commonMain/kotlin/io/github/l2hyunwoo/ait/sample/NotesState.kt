@@ -90,15 +90,19 @@ class NotesState(
                 saved = notes
                 keepOpen()
             }
-            if (navigation.openId != savedOpenId) {
-                store.saveOpenId(navigation.openId)
-                savedOpenId = navigation.openId
-            }
             if (saveFailed) notice = null
             saveFailed = false
         } catch (_: Exception) {
             saveFailed = true
             notice = Notice("저장하지 못했어요", "다시 시도", ::save)
+            return
+        }
+        if (navigation.openId == savedOpenId) return
+        try {
+            store.saveOpenId(navigation.openId)
+            savedOpenId = navigation.openId
+        } catch (_: Exception) {
+            // 글은 저장됐다. 다시 켰을 때 펼칠 메모만 달라지므로 알리지 않고 다음 저장 때 다시 해 본다.
         }
     }
 
@@ -151,8 +155,9 @@ class NotesState(
         save()
         if (note.isBlank || saveFailed) return
         notice = Notice("메모를 지웠어요", "되돌리기") {
-            // 다른 창에서 고쳐 이미 되살아난 메모는 그대로 둔다.
-            notes = notes?.run { if (any { it.id == note.id }) this else take(index) + note + drop(index) }
+            // 다른 창에서 고쳐 이미 되살아난 메모는 지울 때의 글로 덮지 않는다.
+            val restored = runCatching { store.find(note.id) }.getOrNull() ?: note
+            notes = notes?.run { if (any { it.id == note.id }) this else take(index) + restored + drop(index) }
             select(note)
             save()
         }

@@ -101,22 +101,33 @@ private fun NotePreview(
 ) {
     val type = ServiceTheme.type
     // 잘린 글은 먼저 읽게 두고, 다 보이는 글은 바로 이어 쓰게 한다.
-    var cut by remember { mutableStateOf(false) }
+    var titleCut by remember { mutableStateOf(false) }
+    var bodyCut by remember { mutableStateOf(false) }
     Column(
         Modifier
             .fillMaxWidth()
             .height(height)
             .clickable(null, null, onClickLabel = "읽고 고치기") {
-                onOpen(!cut)
+                onOpen(!titleCut && !bodyCut)
             }.then(Page)
             .padding(top = 24.dp, bottom = 8.dp),
     ) {
         if (note.title.isNotBlank()) {
-            Label(note.title, type.title, Modifier.padding(bottom = 10.dp).semantics { heading() }, maxLines = 2)
+            Label(
+                note.title,
+                type.title,
+                Modifier.padding(bottom = 10.dp).semantics { heading() },
+                maxLines = 2,
+                onLayout = { titleCut = it.hasVisualOverflow },
+            )
         }
         BoxWithConstraints(Modifier.weight(1f)) {
             val lines = with(LocalDensity.current) { (maxHeight / type.body.lineHeight.toDp()).toInt() }
-            if (lines > 0) Label(note.body, type.body, maxLines = lines, onLayout = { cut = it.hasVisualOverflow })
+            if (lines > 0) {
+                Label(note.body, type.body, maxLines = lines, onLayout = { bodyCut = it.hasVisualOverflow })
+            } else {
+                bodyCut = note.body.isNotBlank()
+            }
         }
     }
 }

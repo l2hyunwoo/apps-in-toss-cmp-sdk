@@ -34,6 +34,9 @@ class NoteStore(
         return merged
     }
 
+    /** 지금 저장돼 있는 메모. 다른 창에서 고쳤을 수 있다. */
+    fun find(id: String): Note? = stored()?.find { it.id == id }
+
     /** 마지막에 펼쳐 둔 메모 */
     fun loadOpenId(): String? = storage.read(OPEN_KEY)
 
