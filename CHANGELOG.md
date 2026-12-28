@@ -12,6 +12,13 @@ Kotlin SDK(`io.github.l2hyunwoo:apps-in-toss-sdk`)와 생성 CLI(`create-ait-cmp
 
 이미 만든 프로젝트에는 `eval` 수정이 저절로 적용되지 않습니다. [이전 가이드](docs/MIGRATION.md#eval-때문에-반려되지-않게-하기)를 따라 직접 고칩니다.
 
+### 생성 CLI
+
+- 메모 화면을 새로 만들었습니다. 새 메모, 지우기와 되돌리기, 자동 저장, 날짜, 어두운 화면이 생겼습니다. 앱인토스 앱은 늘 밝은 화면입니다.
+- 화면이 Compose Material 3 대신 Compose Foundation을 씁니다. Material 3이 필요하면 의존성을 직접 추가합니다.
+- 글꼴이 Noto Sans KR에서 Pretendard로 바뀌었습니다.
+- Compose 웹에서 한글을 쓰다가 입력칸을 옮기면 마지막 글자가 두 번 들어가고, 줄을 바꾼 뒤 쓴 글자가 윗줄에 붙던 문제를 예제에서 막았습니다.
+
 ## 1.0.0
 
 첫 정식 버전입니다. Kotlin SDK의 공개 API는 1.0.0-beta05와 같고, 기존 코드는 바꾸지 않아도 됩니다. 이 버전부터 [Semantic Versioning](https://semver.org/lang/ko/)을 따르며, 1.x 안에서는 공개 API를 제거하지 않습니다. 자세한 약속은 [호환성 정책](README.md#호환성-정책)에 있습니다.
