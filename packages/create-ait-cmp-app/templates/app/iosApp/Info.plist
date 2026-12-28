@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 나머지 항목은 Xcode가 빌드 설정(INFOPLIST_KEY_*)으로 더한다. -->
+<plist version="1.0">
+<dict>
+	<!-- 120Hz iPhone에서 최대 주사율로 그린다. 없으면 Compose가 앱을 켠 뒤 몇 초 만에 종료한다. -->
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+</dict>
+</plist>

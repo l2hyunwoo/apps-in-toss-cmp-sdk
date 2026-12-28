@@ -14,4 +14,6 @@ macOS·Xcode·JDK 17이 필요합니다. [ServiceSample.xcodeproj](ServiceSample
 
 Xcode의 빌드 단계에서 Gradle로 `SharedUi`를 생성합니다. 최소 iOS 버전은 16.0으로 설정했고 Intel 시뮬레이터는 구성하지 않았습니다. ICU 객체의 빌드 대상과 최소 OS 버전 차이 경고가 있어 iOS 16 실행 지원은 미검증입니다.
 
+`Info.plist`의 `CADisableMinimumFrameDurationOnPhone`은 지우지 않습니다. 없으면 Compose가 앱을 켠 뒤 몇 초 만에 종료합니다.
+
 Swift 진입점은 [ServiceSampleApp.swift](iosApp/ServiceSampleApp.swift)입니다.
