@@ -1,8 +1,9 @@
 import { build } from 'esbuild';
 import { spawnSync } from 'node:child_process';
-import { cp, mkdir, readFile, writeFile, stat } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, writeFile, stat } from 'node:fs/promises';
 import { resolve, join, extname } from 'node:path';
 import { createServer } from 'node:http';
+import { reportAit } from './check-ait.mjs';
 
 const command = process.argv[2];
 if (!['build','dev','dev:toss','build:web','dev:web'].includes(command)) throw Error('Use build, dev, dev:toss, build:web or dev:web');
@@ -35,7 +36,13 @@ if (!standalone) {
   await writeFile(index, html.replace('<head>', '<head><script src="./ait-bridge.js"></script>'));
 }
 if (!development) {
-  if (!standalone) run(process.platform === 'win32' ? 'node_modules/.bin/ait.cmd' : 'node_modules/.bin/ait', ['build']);
+  if (!standalone) {
+    run(process.platform === 'win32' ? 'node_modules/.bin/ait.cmd' : 'node_modules/.bin/ait', ['build']);
+    const archives = await Promise.all((await readdir(root)).filter(name => name.endsWith('.ait')).map(async name => ({name, time:(await stat(join(root, name))).mtimeMs})));
+    const latest = archives.sort((a, b) => b.time - a.time)[0];
+    if (!latest) throw new Error('ait build did not create an .ait file');
+    if (!await reportAit(join(root, latest.name))) process.exit(1);
+  }
   console.log(`Built ${out}`);
 } else {
   const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.mjs':'text/javascript','.wasm':'application/wasm','.json':'application/json','.ttf':'font/ttf','.woff2':'font/woff2','.css':'text/css'};

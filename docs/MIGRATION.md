@@ -2,6 +2,68 @@
 
 버전을 올릴 때 앱 코드에서 바꿔야 하는 부분입니다. 버전별 전체 변경은 [CHANGELOG](../CHANGELOG.md)에 있습니다.
 
+## 1.0.0 → 1.0.1
+
+SDK를 부르는 코드는 바꾸지 않아도 됩니다. 1.0.0 이하의 생성 CLI로 만든 프로젝트와 직접 SDK를 넣은 프로젝트는 아래 내용을 적용합니다.
+
+### `eval` 때문에 반려되지 않게 하기
+
+앱인토스 심사는 문자열을 코드로 실행하는 함수가 `.ait`에 있으면 앱이 쓰지 않아도 반려합니다. Compose 1.13.0으로 만든 웹앱에는 두 가지가 들어갑니다.
+
+- Skiko 로더의 `eval`: 추가 Wasm 파일을 불러올 때 쓰는 코드이며 Compose 1.13.0에는 그런 파일이 없습니다.
+- webpack의 `new Function('return this')`: `globalThis`가 없는 브라우저에서만 실행됩니다.
+
+1. 웹 모듈(생성 프로젝트는 `appsInTossApp`)의 `build.gradle.kts` 끝에 붙여 넣습니다.
+
+```kotlin
+// 앱인토스 심사는 쓰지 않는 eval도 반려한다. Skiko 0.156.1 로더의 eval은 EM_ASM·EM_JS가 든 추가 Wasm을 불러올 때만 실행되므로,
+// 그런 Wasm이 없는지 확인한 뒤 Emscripten의 DYNAMIC_EXECUTION=0 빌드처럼 abort로 바꾼다. eval이 없는 Skiko에서는 바꾸지 않는다.
+tasks.matching { it.name == "unpackSkikoRuntimeForJs" || it.name == "unpackSkikoRuntimeForWasmJs" }.configureEach {
+    doLast {
+        val files = outputs.files.asFileTree.files
+        val evalCall = Regex("""\beval\s*\(""")
+        files.filter { it.extension == "mjs" }.forEach { loader ->
+            val source = loader.readText()
+            if (!evalCall.containsMatchIn(source)) return@forEach
+            files.filter { it.extension == "wasm" }.forEach { wasm ->
+                val content = wasm.readText(Charsets.ISO_8859_1)
+                check("__start_em_asm" !in content && "__em_js__" !in content) {
+                    "${wasm.name} contains EM_ASM or EM_JS code, so eval in ${loader.name} cannot be removed."
+                }
+            }
+            val patched =
+                listOf("ASM_CONSTS[start]=eval(func)", "moduleExports[name]=eval(func)").fold(source) { text, call ->
+                    check(text.split(call).size == 2) { "Unexpected Skiko loader: expected one `$call` in ${loader.name}." }
+                    text.replace(call, """abort("EM_ASM and EM_JS are not supported")""")
+                }
+            check(!evalCall.containsMatchIn(patched)) { "Unexpected Skiko loader: unknown eval call in ${loader.name}." }
+            loader.writeText(patched)
+        }
+    }
+}
+```
+
+2. 같은 모듈에 `webpack.config.d/global-this.js`를 만듭니다.
+
+```js
+/* global config */
+config.output.environment = { ...config.output.environment, globalThis: true };
+```
+
+3. `.ait`를 다시 만듭니다. 생성 프로젝트에서는 `yarn build`를 실행합니다.
+
+4. 결과를 검사합니다. 이 저장소의 [`scripts/check-ait.mjs`](../scripts/check-ait.mjs)를 프로젝트의 `scripts/`에 복사하고 실행합니다. 생성 프로젝트에는 필요한 패키지가 이미 있습니다. 직접 SDK를 넣은 프로젝트에는 `npm install -D typescript@6.0.3`으로 설치합니다. TypeScript 7에는 이 스크립트가 쓰는 API가 없습니다.
+
+```sh
+node scripts/check-ait.mjs <appName>.ait
+```
+
+`No dynamic code execution`이 나오면 `eval`과 `new Function`처럼 문자열을 실행하는 알려진 형태가 JS에 없다는 뜻입니다. `Function`을 다른 변수에 담아 부르는 것 같은 우회 형태는 찾지 못합니다. 앱에 넣은 다른 라이브러리가 `eval`을 쓰면 파일 이름과 위치가 나옵니다.
+
+`skiko.wasm`에는 `child.eval(...)` 같은 문자열이 남습니다. Skia의 셰이더 언어(SkSL)가 쓰는 함수 이름이며 JavaScript로 실행되지 않습니다. 심사가 이 문자열을 어떻게 다루는지는 확인하지 못했습니다.
+
+Skiko 0.156.2와 0.158.0에는 이 `eval`이 없습니다. 이런 버전을 쓰는 Compose로 올린 뒤에는 1번을 지워도 됩니다. 남겨 두어도 아무것도 바꾸지 않습니다.
+
 ## 1.0.0-alpha05 → 1.0.0-beta01
 
 beta01부터 [호환성 정책](../README.md#호환성-정책)을 적용합니다. alpha06·alpha07에서 추가된 API는 기존 코드를 바꾸지 않습니다. 아래 항목만 확인하면 됩니다.
