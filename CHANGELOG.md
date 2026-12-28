@@ -2,15 +2,17 @@
 
 Kotlin SDK(`io.github.l2hyunwoo:apps-in-toss-sdk`)와 생성 CLI(`create-ait-cmp-app`)는 같은 버전으로 배포합니다. 코드를 바꿔야 하는 변경은 [이전 가이드](docs/MIGRATION.md)에 있습니다.
 
-## 다음 릴리스
+## 1.0.1
+
+Kotlin SDK의 공개 API는 1.0.0과 같습니다. 이미 만든 프로젝트의 파일은 버전을 올려도 바뀌지 않습니다.
 
 ### 수정
 
 - 생성 CLI로 만든 iPhone 앱이 켜진 뒤 몇 초 만에 종료되던 문제를 고쳤습니다. 1.0.0과 그 이전 템플릿에는 Compose가 요구하는 `CADisableMinimumFrameDurationOnPhone` 항목이 `Info.plist`에 없었습니다. 앱인토스 앱과 Android 앱, 웹은 이 문제와 관계없습니다.
-- `yarn build`가 만드는 `.ait`에서 문자열을 코드로 실행하는 JS를 없앴습니다. 앱인토스 심사는 앱이 쓰지 않는 `eval`도 반려하는데, 1.0.0과 그 이전 템플릿으로 만든 `.ait`에는 Skiko 로더의 `eval`과 webpack의 `new Function`이 들어 있습니다. 심사 통과를 보장하지는 않습니다.
+- `yarn build`가 만드는 `.ait`에서 문자열을 코드로 실행하는 JS를 없앴습니다. 앱인토스 심사는 앱이 쓰지 않는 `eval`도 반려하는데, 1.0.0-beta01부터 1.0.0까지의 템플릿으로 만든 `.ait`에는 Skiko 로더의 `eval`과 webpack의 `new Function`이 들어 있습니다. 심사 통과를 보장하지는 않습니다.
 - `yarn build`가 만든 `.ait`를 검사합니다. 문자열을 코드로 실행하는 JS가 있으면 파일과 위치를 알리고 실패합니다.
 
-이미 만든 프로젝트에는 `eval` 수정이 저절로 적용되지 않습니다. [이전 가이드](docs/MIGRATION.md#eval-때문에-반려되지-않게-하기)를 따라 직접 고칩니다.
+이미 만든 프로젝트에는 이 수정이 저절로 적용되지 않습니다. [이전 가이드](docs/MIGRATION.md#100--101)를 따라 직접 고칩니다.
 
 ### 생성 CLI
 

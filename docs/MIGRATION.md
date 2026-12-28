@@ -6,6 +6,18 @@
 
 SDK를 부르는 코드는 바꾸지 않아도 됩니다. 1.0.0 이하의 생성 CLI로 만든 프로젝트와 직접 SDK를 넣은 프로젝트는 아래 내용을 적용합니다.
 
+### iPhone 앱이 종료되지 않게 하기
+
+1.0.0 이하의 생성 CLI로 만든 iPhone 앱은 켜진 뒤 몇 초 만에 종료됩니다. Compose가 요구하는 `Info.plist` 항목이 없기 때문입니다. iPhone 앱이 없는 프로젝트는 건너뜁니다.
+
+1. Xcode에서 `iosApp/ServiceSample.xcodeproj`를 엽니다.
+2. 왼쪽 목록에서 프로젝트를 누르고 **TARGETS**의 **ServiceSample**을 고릅니다.
+3. **Info** 탭의 **Custom iOS Target Properties**에서 아무 줄에 마우스를 올리고 **+**를 누릅니다.
+4. Key에 `CADisableMinimumFrameDurationOnPhone`을 넣습니다. Type은 **Boolean**, Value는 **YES**로 정합니다.
+5. 앱을 다시 실행하고 10초 넘게 켜져 있는지 봅니다.
+
+Xcode가 `Info.plist` 파일을 새로 만들면 함께 커밋합니다.
+
 ### `eval` 때문에 반려되지 않게 하기
 
 앱인토스 심사는 문자열을 코드로 실행하는 함수가 `.ait`에 있으면 앱이 쓰지 않아도 반려합니다. Compose 1.13.0으로 만든 웹앱에는 두 가지가 들어갑니다.
