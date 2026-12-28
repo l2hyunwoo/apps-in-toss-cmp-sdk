@@ -3,12 +3,13 @@ package io.github.l2hyunwoo.ait.sample.android
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import io.github.l2hyunwoo.ait.sample.DraftStorage
 import io.github.l2hyunwoo.ait.sample.ServiceApp
@@ -19,17 +20,18 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val state = rememberSaveable(
-                saver = Saver<ServiceNavigation, List<String>>(
-                    save = { listOfNotNull(it.selectedId) },
-                    restore = { ServiceNavigation().apply { selectedId = it.firstOrNull() } },
+            val navigation = rememberSaveable(
+                saver = listSaver(
+                    save = { listOf(it.openId, it.expanded) },
+                    restore = { ServiceNavigation(it[0] as String?, it[1] as Boolean) },
                 ),
             ) { ServiceNavigation() }
             val storage = remember {
                 PreferencesDraftStorage(getSharedPreferences("drafts", MODE_PRIVATE))
             }
-            BackHandler(enabled = state.selectedId != null) { state.back() }
-            ServiceApp(state = state, storage = storage, onShare = { text ->
+            BackHandler(enabled = navigation.expanded) { navigation.back() }
+            val reduceMotion = remember { Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
+            ServiceApp(navigation = navigation, storage = storage, reduceMotion = reduceMotion, onShare = { text ->
                 val send = Intent(Intent.ACTION_SEND).apply {
                     type = "text/plain"
                     putExtra(Intent.EXTRA_TEXT, text)

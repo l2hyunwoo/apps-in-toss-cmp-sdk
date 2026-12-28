@@ -25,6 +25,7 @@ android {
             .toInt()
         versionCode = 1
         versionName = "0.1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -38,4 +39,5 @@ kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarg
 dependencies {
     implementation(project(":sample:shared-ui"))
     implementation(libs.androidx.activity.compose)
+    androidTestImplementation(libs.androidx.test.runner)
 }

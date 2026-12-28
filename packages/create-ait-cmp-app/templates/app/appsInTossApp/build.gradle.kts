@@ -15,8 +15,8 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(project(":shared-ui"))
+            implementation(libs.compose.foundation)
             implementation(libs.compose.ui)
-            implementation(libs.compose.material3)
             implementation(libs.coroutines.core)
             implementation("io.github.l2hyunwoo:apps-in-toss-sdk:1.0.0")
         }
