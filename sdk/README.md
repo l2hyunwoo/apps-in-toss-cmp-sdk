@@ -18,14 +18,14 @@ JS와 Wasm 타깃이 있는 Compose Multiplatform 프로젝트에 넣는 방법�
 kotlin {
     sourceSets {
         webMain.dependencies {
-            implementation("io.github.l2hyunwoo:apps-in-toss-sdk:1.0.0")
+            implementation("io.github.l2hyunwoo:apps-in-toss-sdk:1.0.1")
         }
     }
 }
 
 val appsInTossBridge = configurations.create("appsInTossBridge")
 dependencies {
-    add(appsInTossBridge.name, "io.github.l2hyunwoo:apps-in-toss-sdk:1.0.0:web-resources@jar")
+    add(appsInTossBridge.name, "io.github.l2hyunwoo:apps-in-toss-sdk:1.0.1:web-resources@jar")
 }
 tasks.register<Sync>("prepareAppsInTossBridge") {
     from({ appsInTossBridge.map { zipTree(it) } })
