@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# CodeRabbit은 이 파일을 PR의 브랜치에서 읽습니다. 포크에서 온 PR은 base의 파일을 씁니다.
+
+language: "ko-KR"
+
+# 250자를 넘을 수 없습니다.
+tone_instructions: >-
+  이 SDK를 쓰는 앱이 실제로 겪을 결함을 지적하세요. 잘못된 결과, 멈춘 호출, 누수, 호환성 깨짐, 문서와 다른 동작이 먼저입니다.
+  어떤 입력이나 순서에서 생기는지 적으세요. 서식과 문체는 지적하지 마세요.
+
+reviews:
+  profile: "chill"
+  # 리뷰는 의견입니다. 병합을 막거나 승인하지 않습니다.
+  auto_approvals:
+    enabled: false
+
+  # lock 파일, 이미지, 글꼴, `.yarn/`은 CodeRabbit이 이미 건너뜁니다.
+  path_filters:
+    # ABI 덤프. CI의 `checkKotlinAbi`가 비교합니다.
+    - "!sdk/api/**"
+    # `yarn template`이 `sample/`과 루트 파일로 만듭니다. 배포할 때 새로 만듭니다.
+    - "!packages/create-ait-cmp-app/templates/**"
+    - "!sdk/test/reference-index.txt"
+    - "!**/*.pbxproj"
+    - "!**/*.xcscheme"
+    - "!**/gradlew"
+    - "!**/gradlew.bat"
+
+  path_instructions:
+    - path: "**"
+      instructions: |
+        - 린트, 서식, ABI, KDoc 누락, 공식 SDK 양 끝 버전의 지원 범위는 CI가 검사합니다. 다시 지적하지 마세요.
+        - 주석, KDoc, 테스트 이름은 한국어로 씁니다. 영어로 바꾸라고 하지 마세요.
+        - 실기기 확인을 요구하지 마세요. 테스트는 어떤 동작이 빠졌는지 말할 수 있을 때 하나만 요청하세요.
+
+    - path: "sdk/src/commonMain/**"
+      instructions: |
+        공개 Kotlin API입니다.
+        - 호환성: 1.x에서는 공개 API를 제거하거나 바꾸지 않습니다. 없앨 것은 `@Deprecated`로 알리고 2.0까지 둡니다.
+          README의 "호환성 정책"이 기준입니다.
+        - 공식 응답을 담는 타입의 생성자는 `internal`입니다. 앱이 값을 만들어야 하는 타입만 공개합니다.
+        - 모르는 값: 공식 SDK가 새 상태 값을 주면 `UNKNOWN`으로 받습니다. 형식이 틀린 응답은 `INVALID_RESPONSE`입니다.
+          `UNKNOWN`을 입력으로 받는 API는 호출 전에 거부합니다.
+        - 지원 여부: 새 기능에는 capability가 있어야 하고, 지원하지 않으면 `UNSUPPORTED`로 실패합니다.
+        - 권한이 거부되면 공식 함수를 부르지 않고 `PermissionResult.Denied`를 돌려줍니다.
+          `media.getAlbumItems`만 공식 함수를 부른 뒤에 거부를 확인합니다.
+        - 스트림은 수집이 끝나거나 취소되거나 `close()`를 부르면 공식 구독을 한 번만 해제합니다.
+
+    - path: "sdk/src/{webMain,jsMain,wasmJsMain}/**"
+      instructions: |
+        공식 웹 SDK와 Kotlin을 잇는 JS 브리지입니다.
+        - 메서드 이름과 JSON 필드는 Kotlin 쪽과 같아야 합니다. 한쪽만 바뀌면 실행할 때 실패합니다.
+        - 공식 SDK의 새 경로를 먼저 쓰고, 이전 버전에는 기존 경로를 씁니다. 지원 범위는 README에 있습니다.
+        - 앱의 답을 기다리는 질문은 예외, 취소, `close()`에서도 정한 기본값으로 끝나야 합니다. 상품 지급의 기본값은 `false`입니다.
+        - 오류는 허용한 코드만 Kotlin으로 넘깁니다. 공식 오류의 메시지나 다른 속성을 넘기지 않습니다.
+        - `mocks/`는 실제 브리지와 같은 응답 모양을 써야 합니다.
+        - JS와 Wasm 구현은 같은 결과를 내야 합니다.
+
+    - path: "{sample/**,scripts/template.mjs,packages/create-ait-cmp-app/**}"
+      instructions: |
+        `sample/`과 `scripts/template.mjs`가 새 앱의 템플릿이 됩니다.
+        - 생성한 앱에는 `:sdk` 모듈이 없습니다. 배포된 SDK에서 앱이 쓸 수 없는 API나 태스크를 쓰면 안 됩니다.
+        - 안전 영역의 `top`은 기본 내비게이션 바에서 적용하지 않습니다. 적용하면 여백이 두 번 생깁니다.
+
+    - path: "{scripts,.github/workflows}/**"
+      instructions: |
+        - 배포: Maven과 npm 중 한쪽만 올라간 뒤 다시 실행해도 이미 올라간 버전을 다시 올리지 않고 나머지를 끝내야 합니다.
+        - 요청 제한(429)이나 서버 오류를 "아직 배포되지 않음"으로 판단하면 안 됩니다.
+        - 실행 중인 `main` 검사와 배포는 다음 실행 때문에 취소되면 안 됩니다. 대기 중인 `main` 검사는 바뀌어도 됩니다.
+
+    - path: "{README.md,sdk/README.md,packages/create-ait-cmp-app/README.md,CHANGELOG.md,docs/**}"
+      instructions: |
+        - `main`의 문서는 바로 보입니다. 설치 버전과 설명은 배포된 버전과 같아야 합니다. 배포 준비 PR은 예외입니다.
+        - 예제는 컴파일돼야 하고, 필요한 토스앱 버전과 capability가 코드와 같아야 합니다.
+        - 앱 코드를 고쳐야 하는 변경은 CHANGELOG와 `docs/MIGRATION.md`에 있어야 합니다.
+
+  tools:
+    # JS는 CI의 ESLint가, Kotlin은 Spotless가 검사합니다. 문서 문체는 검사하지 않습니다.
+    eslint:
+      enabled: false
+    detekt:
+      enabled: false
+    markdownlint:
+      enabled: false
+    languagetool:
+      enabled: false
