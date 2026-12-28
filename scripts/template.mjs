@@ -15,7 +15,7 @@ await rm(join(root,'build/template-maven'),{recursive:true,force:true});
 run(process.platform==='win32'?'gradlew.bat':'./gradlew',[':sdk:publishAllPublicationsToTemplateRepository', ...(releaseVersion ? [`-PreleaseVersion=${releaseVersion}`] : []), '--console=plain']);
 const dest=join(root,'packages/create-ait-cmp-app/templates/app');
 await rm(dest,{recursive:true,force:true});await mkdir(dest,{recursive:true});
-for(const file of ['LICENSE','.editorconfig','eslint.config.mjs','scripts/lint-kotlin.mjs','.yarnrc.yml','licenses','gradlew','gradlew.bat','gradle','gradle.properties','build.gradle.kts','scripts/web.mjs']) {
+for(const file of ['LICENSE','.editorconfig','eslint.config.mjs','scripts/lint-kotlin.mjs','.yarnrc.yml','licenses','gradlew','gradlew.bat','gradle','gradle.properties','build.gradle.kts','scripts/web.mjs','scripts/check-ait.mjs']) {
   await cp(join(root,file),join(dest,file),{recursive:true});
 }
 await writeFile(join(dest,'_gitignore'), (await readFile('.gitignore','utf8')).replace('packages/create-ait-cmp-app/templates/app/vendor/\n',''));
@@ -141,6 +141,8 @@ yarn build
 \`dev\`는 명시적인 mock, \`dev:toss\`는 실제 브리지를 로컬 네트워크에 제공합니다. 자동 갱신은 없어 소스를 바꾸면 서버를 다시 시작해야 합니다. mock 인가 코드는 서버 인증에 사용하지 않습니다.
 
 \`build\`는 실제 브리지를 포함한 \`__APP_NAME__.ait\`를 만듭니다. 업로드 전에 \`apps-in-toss.config.ts\`의 appName·브랜드·권한 등 필수 정보를 콘솔과 맞춥니다. 콘솔 등록·업로드는 자동으로 수행하지 않습니다.
+
+앱인토스 심사는 앱이 쓰지 않는 \`eval\`도 반려합니다. \`build\`는 만든 \`.ait\`의 JS를 검사해, 문자열을 코드로 실행하는 자리가 있으면 파일과 위치를 알리고 실패합니다. 이 검사를 통과해도 심사 통과가 보장되지는 않습니다.
 
 생성 앱의 직접 npm 런타임 의존성은 \`@apps-in-toss/web-framework\` 하나입니다. JS 브리지는 Kotlin SDK와 같은 버전의 Maven 리소스에 포함되며 웹 빌드가 자동으로 추출합니다. 별도 npm 브리지 설치는 필요하지 않습니다. 정식 CLI 배포물은 같은 버전의 SDK를 Maven Central에서 가져오고, 로컬 개발용 CLI는 \`vendor/maven\`에 SDK를 포함합니다. TDS는 기본 포함하지 않으며, 사용하려면 앱인토스 호스트에 React/DOM 화면과 관련 의존성을 연결해야 합니다.
 
