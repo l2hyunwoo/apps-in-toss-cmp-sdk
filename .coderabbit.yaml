@@ -43,7 +43,7 @@ reviews:
         - 모르는 값: 공식 SDK가 새 상태 값을 주면 `UNKNOWN`으로 받습니다. 형식이 틀린 응답은 `INVALID_RESPONSE`입니다.
           `UNKNOWN`을 입력으로 받는 API는 호출 전에 거부합니다.
         - 지원 여부: 새 기능에는 capability가 있어야 하고, 지원하지 않으면 `UNSUPPORTED`로 실패합니다.
-        - 권한이 거부되면 공식 함수를 부르지 않고 `PermissionResult.Denied`를 돌려줍니다.
+        - 권한이 이미 거부된 상태면 공식 함수를 부르지 않고 `PermissionResult.Denied`를 돌려줍니다.
           `media.getAlbumItems`만 공식 함수를 부른 뒤에 거부를 확인합니다.
         - 스트림은 수집이 끝나거나 취소되거나 `close()`를 부르면 공식 구독을 한 번만 해제합니다.
 
