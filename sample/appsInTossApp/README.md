@@ -4,7 +4,7 @@
 
 ## 구성과 동작
 
-[공통 UI](../shared-ui/README.md)와 [공통 core](../shared-core/README.md)를 사용합니다. 초안은 브라우저 localStorage에 메모 ID별로 저장하며 출처(origin)별로 구분합니다. 로그인 결과는 화면 상태로 전달하며 서버의 인가 코드 교환은 구현하지 않았습니다.
+[공통 UI](../shared-ui/README.md)와 [공통 core](../shared-core/README.md)를 사용합니다. 메모는 브라우저 localStorage에 저장하며 출처(origin)별로 구분합니다. 로그인 결과는 화면 상태로 전달하며 서버의 인가 코드 교환은 구현하지 않았습니다.
 
 뒤로 가기 이벤트는 상세 화면에서 목록으로 이동하고 목록에서는 호스트 화면을 닫습니다. 홈 이벤트는 선택한 메모를 해제합니다. 클라이언트는 Compose 호스트가 해제될 때 닫습니다.
 

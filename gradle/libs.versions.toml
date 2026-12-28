@@ -9,7 +9,6 @@ android-compileSdk = "37"
 android-compileSdkMinor = "1"
 android-targetSdk = "37"
 activity = "1.13.0"
-material3 = "1.13.0"
 ktlint = "1.8.0"
 compose-rules = "0.6.10"
 spotless = "8.12.0"
@@ -25,7 +24,6 @@ compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.re
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose" }
 compose-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose" }
-compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "material3" }
 [plugins]
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

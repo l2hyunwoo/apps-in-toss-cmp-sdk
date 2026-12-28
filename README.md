@@ -44,7 +44,7 @@ if (client.supports(Capability.SHARE)) {
 | 폴더 | 들어 있는 것 |
 | --- | --- |
 | [shared-core](sample/shared-core/README.md) | 데이터 모델, API 클라이언트, 저장소 인터페이스 |
-| [shared-ui](sample/shared-ui/README.md) | 메모 목록과 상세 화면 |
+| [shared-ui](sample/shared-ui/README.md) | 메모를 읽고 쓰는 화면 |
 | [appsInTossApp](sample/appsInTossApp/README.md) | 토스 기능을 연결한 앱인토스 웹앱 |
 | [webApp](sample/webApp/README.md) | 토스 기능 없이 같은 화면을 쓰는 독립 웹 |
 | [androidApp](sample/androidApp/README.md) | 같은 화면을 쓰는 Android 앱 |
@@ -56,7 +56,7 @@ if (client.supports(Capability.SHARE)) {
 
 - 앱인토스 기능은 JS와 Wasm에서만 동작합니다. Android와 iOS에서는 화면과 서비스 로직만 함께 씁니다.
 - 프로젝트의 Kotlin 버전이 2.5.0 이상이어야 합니다.
-- 토스 디자인 시스템(TDS)의 패키지, 폰트, 에셋은 들어 있지 않습니다. 예제 화면은 Compose Material 3과 Noto Sans KR로 만들었습니다. TDS가 필요하면 사용 조건을 확인하고 앱인토스 앱에서만 쓰세요.
+- 토스 디자인 시스템(TDS)의 패키지, 폰트, 에셋은 들어 있지 않습니다. 예제 화면은 Compose Foundation과 Pretendard로 만들었습니다. TDS가 필요하면 사용 조건을 확인하고 앱인토스 앱에서만 쓰세요.
 - 토스앱 안에서 로그인과 WebView가 제대로 동작하는지, 검수를 통과하는지는 따로 확인해야 합니다.
 
 ## 호환성 정책
@@ -122,4 +122,4 @@ CI가 매주 공식 SDK `latest`의 export와 공식 레퍼런스 색인을 저�
 
 ## 라이선스
 
-코드는 [MIT](LICENSE), 예제에 넣은 Noto Sans KR 폰트는 [SIL Open Font License](licenses/NotoSansKR-OFL.txt)를 따릅니다.
+코드는 [MIT](LICENSE), 예제에 넣은 Pretendard 폰트는 [SIL Open Font License](licenses/Pretendard-OFL.txt)를 따릅니다.

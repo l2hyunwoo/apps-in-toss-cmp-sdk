@@ -6,6 +6,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.window.ComposeUIViewController
 import kotlin.native.ref.WeakReference
 import platform.Foundation.NSUserDefaults
+import platform.UIKit.UIAccessibilityIsReduceMotionEnabled
 import platform.UIKit.UIActivityViewController
 import platform.UIKit.UIViewController
 import platform.UIKit.popoverPresentationController
@@ -15,7 +16,7 @@ fun MainViewController(): UIViewController {
     var host: WeakReference<UIViewController>? = null
     val controller = ComposeUIViewController {
         val storage = remember { UserDefaultsDraftStorage(NSUserDefaults.standardUserDefaults) }
-        ServiceApp(storage = storage, onShare = { text ->
+        ServiceApp(storage = storage, reduceMotion = remember { UIAccessibilityIsReduceMotionEnabled() }, onShare = { text ->
             val presenter = host?.get()
             if (presenter != null && presenter.presentedViewController == null) {
                 val activity = UIActivityViewController(activityItems = listOf(text), applicationActivities = null)
