@@ -43,7 +43,7 @@ yarn build:web
 ./gradlew :androidApp:assembleDebug
 ```
 
-iOS는 Xcode에서 `iosApp/ServiceSample.xcodeproj`를 열고 서명 팀을 설정합니다. 독립 웹에는 토스 브리지·mock을 포함하지 않습니다. 초안은 기기·브라우저 출처별로 저장하며 계정별 분리·동기화·암호화는 포함하지 않습니다.
+iOS는 Xcode에서 `iosApp/ServiceSample.xcodeproj`를 열고 서명 팀을 설정합니다. 독립 웹에는 토스 브리지·mock을 포함하지 않습니다. 메모는 기기·브라우저 출처별로 저장하며 계정별 분리·동기화·암호화는 포함하지 않습니다.
 
 ## 검사와 GitHub Actions
 

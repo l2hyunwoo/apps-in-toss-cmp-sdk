@@ -1,10 +1,11 @@
-import androidx.compose.ui.ExperimentalComposeUiApi
-import androidx.compose.ui.window.ComposeViewport
+import androidx.compose.runtime.remember
 import __PACKAGE_NAME__.ServiceApp
+import __PACKAGE_NAME__.prefersReducedMotion
+import __PACKAGE_NAME__.serviceViewport
 
-@OptIn(ExperimentalComposeUiApi::class)
-fun main() {
-    ComposeViewport(
-        viewportContainerId = "compose-root",
-    ) { ServiceApp(storage = androidx.compose.runtime.remember { BrowserDraftStorage() }) }
+fun main() = serviceViewport {
+    ServiceApp(
+        storage = remember { BrowserDraftStorage() },
+        reduceMotion = remember { prefersReducedMotion() },
+    )
 }
