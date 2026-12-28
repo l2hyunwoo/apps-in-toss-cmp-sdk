@@ -33,6 +33,19 @@ class NoteStoreTest {
         assertEquals(listOf("2"), store.load().map { it.id })
     }
 
+    @Test fun `쓰다가 비운 메모는 목록에서 자리를 지킨다`() = runTest {
+        val notes = listOf(Note("1", "가", ""), Note("2", "나", ""))
+        store.save(notes)
+        val cleared = store.save(listOf(notes[0], notes[1].copy(title = "")))
+        assertEquals(listOf("1", "2"), cleared.map { it.id })
+        assertEquals(listOf("1"), store.load().map { it.id })
+    }
+
+    @Test fun `같은 메모가 두 번 저장돼 있으면 하나만 읽는다`() = runTest {
+        storage.write("notes", """[{"id":"1","title":"가","body":""},{"id":"1","title":"가","body":""}]""")
+        assertEquals(listOf("1"), store.load().map { it.id })
+    }
+
     @Test fun `마지막에 펼친 메모를 기억한다`() = runTest {
         store.saveOpenId("2")
         assertEquals("2", store.loadOpenId())

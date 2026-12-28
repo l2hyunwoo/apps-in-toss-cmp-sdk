@@ -65,6 +65,7 @@ class NotesState(
             }
             notes = loaded
             saved = loaded
+            keepOpen()
             notice = null
         } catch (e: CancellationException) {
             throw e
@@ -73,12 +74,21 @@ class NotesState(
         }
     }
 
+    /** 펼친 메모가 목록에 없으면 첫 메모를 펼친다. 정해 두지 않으면 다른 창이 더한 메모로 바뀐다. */
+    private fun keepOpen() {
+        val current = notes ?: return
+        if (current.any { it.id == navigation.openId }) return
+        navigation.openId = current.firstOrNull()?.id
+        navigation.expanded = false
+    }
+
     fun save() {
         val current = notes ?: return
         try {
             if (current != saved) {
-                notes = current.filter { it.isBlank } + store.save(current)
+                notes = store.save(current)
                 saved = notes
+                keepOpen()
             }
             if (navigation.openId != savedOpenId) {
                 store.saveOpenId(navigation.openId)
@@ -141,7 +151,8 @@ class NotesState(
         save()
         if (note.isBlank || saveFailed) return
         notice = Notice("메모를 지웠어요", "되돌리기") {
-            notes = notes?.toMutableList()?.apply { add(index.coerceAtMost(size), note) }
+            // 다른 창에서 고쳐 이미 되살아난 메모는 그대로 둔다.
+            notes = notes?.run { if (any { it.id == note.id }) this else take(index) + note + drop(index) }
             select(note)
             save()
         }
