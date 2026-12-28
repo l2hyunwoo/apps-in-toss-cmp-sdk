@@ -1,6 +1,6 @@
 # Kotlin SDK
 
-앱인토스 기능을 Kotlin JS와 Wasm에서 호출하는 라이브러리입니다. 토스가 만들거나 보증하지 않는 비공식 SDK이며, 안에서는 공식 웹 SDK `@apps-in-toss/web-framework`를 호출합니다.
+앱인토스 기능을 Kotlin JS와 Wasm에서 호출하는 라이브러리입니다. 안에서는 공식 웹 SDK `@apps-in-toss/web-framework`를 호출합니다. 이 SDK는 커뮤니티 SDK입니다.
 
 처음 시작한다면 [create-ait-cmp-app](../packages/create-ait-cmp-app/README.md)으로 프로젝트를 만드세요. 아래 설정이 모두 들어 있습니다.
 
