@@ -4,6 +4,8 @@
 
 이 SDK는 커뮤니티 SDK입니다.
 
+<!-- 메모 앱 소개 영상 -->
+
 ## 시작하기
 
 Node 24 이상, Corepack, JDK 17이 필요합니다. Node 25부터는 Corepack이 들어 있지 않으니 먼저 `npm install -g corepack`으로 설치하세요.
