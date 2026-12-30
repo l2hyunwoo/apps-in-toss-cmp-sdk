@@ -4,7 +4,7 @@
 
 이 SDK는 커뮤니티 SDK입니다.
 
-<!-- 메모 앱 소개 영상 -->
+https://github.com/user-attachments/assets/0f6154cf-2d6f-4b77-93df-fb61fbe6e047
 
 ## 시작하기
 
